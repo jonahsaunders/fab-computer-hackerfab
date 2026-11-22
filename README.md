@@ -2,9 +2,25 @@
 
 A reusable power and control backplane with plug-in boards for HackerFab tools.
 
-[Backplane](#backplane) · [Motion controller](#motion-controller) · [Encoder splitter](#encoder-splitter) · [Sputtering cards](#sputtering-cards) · [Plug-in assembly](#plug-in-assembly)
+[Revision 1](#revision-1) · [Backplane](#backplane) · [Motion controller](#motion-controller) · [Encoder splitter](#encoder-splitter) · [Sputtering cards](#sputtering-cards) · [Plug-in assembly](#plug-in-assembly)
 
-[Manufacturing guide, JLCPCB files, and part alternatives](docs/manufacturing/README.md)
+## Revision 1
+
+These five boards were ordered from the designs at [commit `b026dd1`](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50). [Download the complete revision (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/archive/b026dd1613977d3e2c2fa096ce1b872e2afbed50.zip) to open the KiCad projects with their local libraries.
+
+[Manufacturing guide, JLCPCB files, and part alternatives](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/README.md)
+
+### Design files
+
+| Board | Purpose | Open in KiCad 10 | Order files |
+| --- | --- | --- | --- |
+| Backplane | RP2350B host, three DIN96 slots, shared power and buses | [Project](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/hardware/backplane/HackerfabBackplane.kicad_pro) · [Schematics](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/schematics/README.md) | [Gerbers and drills](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/backplane/Gerbers.zip) · [BOM](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/backplane/BOM.csv) · [CPL](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/backplane/CPL.csv) |
+| Motion controller | Bare RP2350B; XYZ motion, rotation, heater, vacuum and USB-C; 100 × 60 mm | [Project](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/micromanipulator/hardware/daughterboard/FabNanoDaughterboard.kicad_pro) · [Schematic](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/micromanipulator/docs/schematic-review.pdf) | [Gerbers and drills](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/motion-controller/Gerbers.zip) · [BOM](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/motion-controller/BOM.csv) · [CPL](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/motion-controller/CPL.csv) |
+| Encoder splitter | Existing backplane SPI0 to three original PH6 sensor interfaces; 100 × 26 mm | [Project](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/micromanipulator/hardware/encoder-backplane/EncoderBackplane.kicad_pro) · [Schematic](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/micromanipulator/docs/encoder-backplane-schematic.pdf) | [Gerbers and drills](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/encoder-splitter/Gerbers.zip) · [BOM](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/encoder-splitter/BOM.csv) · [CPL](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/encoder-splitter/CPL.csv) |
+| Sputtering pump + gauge + USB | Pump, gauge and impedance-matcher USB; 100 × 65 mm | [Project](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/sputtering/hardware/pump-gauge-usb/sputtering-pump-gauge-usb.kicad_pro) · [Schematic](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/sputtering/docs/sputtering-pump-gauge-usb-schematic.pdf) | [Gerbers and drills](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-pump-gauge-usb/Gerbers.zip) · [BOM](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-pump-gauge-usb/BOM.csv) · [CPL](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-pump-gauge-usb/CPL.csv) |
+| Sputtering Alicat | Two Alicat flow controllers; 100 × 85 mm | [Project](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/sputtering/hardware/alicat/sputtering-alicat.kicad_pro) · [Schematic](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/sputtering/docs/sputtering-alicat-schematic.pdf) | [Gerbers and drills](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-alicat/Gerbers.zip) · [BOM](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-alicat/BOM.csv) · [CPL](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-alicat/CPL.csv) |
+
+The motion and encoder cards are four-layer designs with no development modules. The sputtering cards are two-layer designs controlled by the host.
 
 ## Boards
 
@@ -41,18 +57,6 @@ A reusable power and control backplane with plug-in boards for HackerFab tools.
 <a href="daughterboards/sputtering/docs/host-adjacent-front.png"><img src="daughterboards/sputtering/docs/host-adjacent-front.png" width="700" alt="The sputtering pump, gauge and USB card in J1 and the Alicat card in J2 on the backplane, with J3 empty"></a>
 
 *KiCad render with the pump, gauge and USB card in J1 and the Alicat card in J2.* [Reverse view](daughterboards/sputtering/docs/host-adjacent-back.png)
-
-## Design files
-
-| Board | Purpose | Open in KiCad 10 |
-| --- | --- | --- |
-| Backplane | RP2350B host, three DIN96 slots, shared power and buses | [Project](hardware/backplane/HackerfabBackplane.kicad_pro) · [Schematics](docs/schematics/README.md) |
-| Motion controller | Bare RP2350B; XYZ motion, rotation, heater, vacuum and USB-C; 100 × 60 mm | [Project](daughterboards/micromanipulator/hardware/daughterboard/FabNanoDaughterboard.kicad_pro) · [Schematic](daughterboards/micromanipulator/docs/schematic-review.pdf) |
-| Encoder splitter | Existing backplane SPI0 to three original PH6 sensor interfaces; 100 × 26 mm | [Project](daughterboards/micromanipulator/hardware/encoder-backplane/EncoderBackplane.kicad_pro) · [Schematic](daughterboards/micromanipulator/docs/encoder-backplane-schematic.pdf) |
-| Sputtering pump + gauge + USB | Pump, gauge and impedance-matcher USB; 100 × 65 mm | [Project](daughterboards/sputtering/hardware/pump-gauge-usb/sputtering-pump-gauge-usb.kicad_pro) · [Schematic](daughterboards/sputtering/docs/sputtering-pump-gauge-usb-schematic.pdf) |
-| Sputtering Alicat | Two Alicat flow controllers; 100 × 85 mm | [Project](daughterboards/sputtering/hardware/alicat/sputtering-alicat.kicad_pro) · [Schematic](daughterboards/sputtering/docs/sputtering-alicat-schematic.pdf) |
-
-Clone the entire repository and keep the local libraries together. The motion and encoder cards are four-layer designs with no development modules. The sputtering cards are two-layer designs controlled by the host.
 
 Use host **J1 or J2 for motion**, and another slot for the splitter. **The motion controller owns SPI0; host GPIO16–21 must remain inputs with no pulls.** Other cards must leave SPI0 undriven. See the [bus map and firmware requirements](daughterboards/micromanipulator/docs/backplane-encoder-bus.md).
 
