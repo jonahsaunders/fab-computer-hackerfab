@@ -197,7 +197,8 @@ def main():
     draw.rectangle((*xy(122, 85), *xy(191, 97)), fill="#bb784b")
     text(219, 58, "FAB COMPUTER   /   ENCLOSURE", 44, True, muted)
     text(116, 132, "Wired enclosure", 110, True)
-    text(123, 265, "166 × 186 × 112 mm  ·  Motion in J1  ·  Encoders in J3", 48, False, muted)
+    height = case.BODY_HEIGHT + case.LID_THICKNESS
+    text(123, 265, f"{case.WIDTH:g} × {case.DEPTH:g} × {height:g} mm  ·  Motion in J1  ·  Encoders in J3", 48, False, muted)
 
     panel(108, 365, 2290, 1635)
     text(168, 409, "Cable routing cutaway", 56, True)

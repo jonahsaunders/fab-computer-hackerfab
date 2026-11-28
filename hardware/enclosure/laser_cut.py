@@ -1,6 +1,6 @@
 """Generate the flat-panel FAB Computer case, 1:1 DXF/SVG cuts, and STEP."""
 from dataclasses import dataclass, field
-from math import cos, pi, sin
+from math import asin, cos, pi, sin
 from pathlib import Path
 import argparse
 
@@ -9,7 +9,7 @@ from OCP.TopLoc import TopLoc_Location
 import build_enclosure as printed
 import build_wired_assembly as wired
 
-LEFT, RIGHT, DEPTH, DECK = -2.0, 166.0, 186.0, 108.0
+LEFT, RIGHT, DEPTH, DECK = -2.0, 166.0, 186.0, printed.BODY_HEIGHT
 WIDTH = RIGHT - LEFT
 SCREW = 3.5
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
@@ -40,6 +40,12 @@ def slot(x, y, length, height):
     r = height / 2
     half = length / 2 - r
     return arc(x+half, y, r, -pi/2, pi/2) + arc(x-half, y, r, pi/2, 3*pi/2)
+
+
+def cradle(center, top, bottom, diameter):
+    """Trace an open-top gate from right to left for a cut outline."""
+    r = diameter / 2
+    return [(center+r, top), *arc(center, bottom+r, r, 0, -pi), (center-r, top)]
 
 
 @dataclass
@@ -126,10 +132,14 @@ def kit(t):
         attach("backplane", floor, (x, y, 0), NZ)
         bolts.append(Bolt("backplane", (x, y, 14.6+dz), Z))
 
-    for y in (28, 34, 40, 46, 78, 84, 90, 96, 134, 140, 146, 152):
-        for x in (42.5, 82.5, 122.5):
-            lid.holes.append(slot(x-LEFT, y, 30, 3.2))
+    for x, y, length, width in printed.lid_vents():
+        lid.holes.append(slot(x-LEFT, y, length, width))
     for panel in (front, back):
+        # Shallow finger access under the lid, centered on the outside shell.
+        r = printed.LIFT_RADIUS
+        angle = asin(printed.LIFT_HALF_WIDTH / r)
+        scoop = arc(end_w/2, panel.height+r-printed.LIFT_DEPTH, r, -pi/2+angle, -pi/2-angle)
+        panel.outline = panel.outline[:3] + scoop + panel.outline[3:]
         for x in (20, 26, 49, 55, 61, 67, 104, 110, 116, 122, 128, 134, 140, 146):
             panel.holes.append([(x-end_x-b, 14.8-t+a) for a, b in slot(0, 0, 12, 3)])
     front.holes.append(slot(printed.HOST_USB_X-end_x, printed.HOST_USB_Z+dz-t, 17, 9.8))
@@ -140,19 +150,28 @@ def kit(t):
     opening_low = 82-t
     outline = [(0, 0), (DEPTH, 0), (DEPTH, DECK-t)]
     for gate in reversed(printed.GATES):
-        a, b = gate.y-17, gate.y+17
-        outline += [(b, DECK-t), (b, opening_low), (a, opening_low), (a, DECK-t)]
+        # Keep at least 3.5 mm of acrylic beside each gate screw hole.
+        a, b = gate.y-15.25, gate.y+15.25
+        # R3 at both re-entrant corners of the open harness window.
+        outline += [(b, DECK-t)]
+        outline += arc(b-3, opening_low+3, 3, 0, -pi/2)
+        outline += arc(a+3, opening_low+3, 3, -pi/2, -pi)
+        outline += [(a, DECK-t)]
     right.outline = outline + [(0, DECK-t)]
 
     gates, shelves = [], []
     for label, gate in zip(("tool", "encoder"), printed.GATES):
-        z0, w = 74.0+dz, 50.4
+        z0, w = 74.0+dz, 51.6
         h = DECK-z0-0.2
         radius = gate.bundle/2
         notch_z = gate.notch_bottom+dz-z0
-        contour = [(0, 0), (w, 0), (w, h), (w/2+radius, h)]
-        contour += arc(w/2, notch_z+radius, radius, 0, -pi)
-        contour += [(w/2-radius, h), (0, h)]
+        r, shoulder = 2.5, 14.0
+        # Broad lower ears carry the gate screws. The upper shoulders clear
+        # the neighboring corner-block washers on the outside of the wall.
+        contour = (arc(r, r, r, pi, 3*pi/2) + arc(w-r, r, r, -pi/2, 0)
+                   + arc(w-shoulder, h-shoulder, shoulder, 0, pi/2)
+                   + cradle(w/2, h, notch_z, gate.bundle)
+                   + arc(shoulder, h-shoulder, shoulder, pi/2, pi))
         overlay = Plate(f"07-{label}-gate" if label == "tool" else "08-encoder-gate",
                         w, h, (RIGHT, gate.y-w/2, z0), Y, Z, X, contour)
         shelf_top = gate.tie_top+dz
@@ -237,11 +256,16 @@ def dxf(file, layout):
     file.write_text("".join(f"{key}\n{value}\n" for key, value in pairs), encoding="ascii")
 
 
-def cut_files(folder, plates):
+def cut_files(folder, plates, thickness=3.0):
     folder.mkdir(parents=True, exist_ok=True)
-    coupon = Plate("13-fit-coupon", 62, 27, (0, 0, 0), holes=[
-        Circle(8, 8, 3.5), Circle(19, 8, 3.5), Circle(36, 11, 12.5),
-        Circle(52, 8, 3.5), slot(17, 20, 16, 3.2),
+    # Use the top edge as the lid datum. A straightedge across it checks
+    # whether a real sleeved bundle will prevent the lid from seating.
+    contour = [(0, 0), (62, 0), (62, 27)]
+    for center, gate in zip((47, 13), reversed(printed.GATES), strict=True):
+        bottom = 27 - (DECK - gate.notch_bottom - (thickness - 3))
+        contour += cradle(center, 27, bottom, gate.bundle)
+    coupon = Plate("13-fit-coupon", 62, 27, (0, 0, 0), outline=contour+[(0, 27)], holes=[
+        Circle(5, 5, SCREW), Circle(30.5, 11, printed.DC_GLAND_DIA), slot(47, 5, 4.3, 2.4),
     ])
     all_parts = plates + [coupon]
     positions = [(8, 8), (184, 8), (363, 8), (363, 121), (8, 204), (180, 204),
@@ -339,7 +363,7 @@ def main():
     parser.add_argument("--kicad-cli", default="kicad-cli")
     args = parser.parse_args()
     plates, cubes, bolts = kit(args.thickness)
-    cut_files(args.output / "cut", plates)
+    cut_files(args.output / "cut", plates, args.thickness)
     scene = models(args.thickness, plates, cubes, bolts)
     if args.pcb_steps:
         wired.use_step_exports(args.pcb_steps, args.kicad_cli)

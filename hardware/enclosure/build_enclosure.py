@@ -37,8 +37,11 @@ from OCP.XCAFDoc import XCAFDoc_ColorGen, XCAFDoc_DocumentTool
 
 # Case shell and fit.
 WIDTH, DEPTH = 166.0, 186.0
-BODY_HEIGHT, LID_THICKNESS = 108.0, 4.0
+BODY_HEIGHT, LID_THICKNESS = 110.0, 4.0
 WALL, FLOOR, OUTER_RADIUS = 3.2, 3.6, 4.5
+# Circular finger relief in both end walls, shared with the acrylic profiles.
+LIFT_HALF_WIDTH, LIFT_DEPTH = 15.0, 5.0
+LIFT_RADIUS = (LIFT_HALF_WIDTH**2 + LIFT_DEPTH**2) / (2 * LIFT_DEPTH)
 BOARD_BOTTOM = 13.0
 BOARD_THICKNESS = 1.6
 INSERT_DIA, INSERT_DEPTH = 4.1, 6.3
@@ -87,6 +90,14 @@ GATES = [
     Gate("03-tools-gate", 94.0, 17.0, 90.0, 90.8),
     Gate("04-encoder-gate", 148.0, 13.0, 93.0, 93.7),
 ]
+
+
+def lid_vents():
+    """Three banks with 4 mm webs between rows; dimensions are full slot lengths."""
+    for bank in (37, 87, 143):
+        for offset, length in ((-10.8, 26), (-3.6, 34), (3.6, 34), (10.8, 26)):
+            for x in (42.5, 82.5, 122.5):
+                yield x, bank + offset, length, 3.2
 
 
 @dataclass(frozen=True)
@@ -249,6 +260,13 @@ def make_base():
     for k in KEEPERS:
         supports.append(box(k.anchor_x - 5.85, k.anchor_y - 7.3, FLOOR - EPS,
                             11.7, 14.6, k.deck_z - FLOOR + EPS))
+        if k.inward < 0:
+            # The left posts join the wall. Brace the two freestanding right
+            # posts on the side away from the PCB so the host can drop past.
+            root = k.anchor_x + 5.85 - EPS
+            y = k.anchor_y - 2.4
+            supports.append(prism([(root, y, FLOOR - EPS), (root + 12, y, FLOOR - EPS),
+                                   (root, y, k.deck_z - 12)], (0, 4.8, 0)))
         # The small locating pin prevents the keeper from turning with the screw.
         supports.append(cylinder(k.anchor_x, k.anchor_y + 4.6, k.deck_z - EPS, 1.0, 1.55))
         openings.extend(insert_cutters(k.anchor_x, k.anchor_y, k.deck_z))
@@ -269,6 +287,8 @@ def make_base():
                             4.3, 14.2, 3.15))
 
     for wall_y in (-EPS, DEPTH - WALL - EPS):
+        openings.append(cylinder(WIDTH / 2, wall_y, BODY_HEIGHT + LIFT_RADIUS - LIFT_DEPTH,
+                                 LIFT_RADIUS, WALL + 2 * EPS, (0, 1, 0)))
         for x in (20, 26, 49, 55, 61, 67, 104, 110, 116, 122, 128, 134, 140, 146):
             openings.append(box(x - 1.5, wall_y, 8.8, 3.0, WALL + 2 * EPS, 12.0))
 
@@ -294,13 +314,12 @@ def make_lid():
     for x, y in LID_SCREWS:
         openings.append(cylinder(x, y, BODY_HEIGHT - EPS, SCREW_CLEARANCE / 2, LID_THICKNESS + 2 * EPS))
         openings.append(cylinder(x, y, BODY_HEIGHT + LID_THICKNESS - 1.25, 3.35, 1.25 + EPS))
-    for y in (28, 34, 40, 46, 78, 84, 90, 96, 134, 140, 146, 152):
-        for x in (42.5, 82.5, 122.5):
-            r, half = 1.6, 13.4
-            z, h = BODY_HEIGHT - EPS, LID_THICKNESS + 2 * EPS
-            openings.append(fuse(box(x - half, y - r, z, 2 * half, 2 * r, h),
-                                 cylinder(x - half, y, z, r, h),
-                                 cylinder(x + half, y, z, r, h)))
+    for x, y, length, width in lid_vents():
+        r, half = width / 2, (length - width) / 2
+        z, h = BODY_HEIGHT - EPS, LID_THICKNESS + 2 * EPS
+        openings.append(fuse(box(x - half, y - r, z, 2 * half, 2 * r, h),
+                             cylinder(x - half, y, z, r, h),
+                             cylinder(x + half, y, z, r, h)))
     return cut(fuse(lid, *tabs), *openings)
 
 
@@ -407,6 +426,25 @@ def print_oriented(name, shape):
     return translate(shape, -x, -y, -z)
 
 
+def insert_coupon():
+    # Match the PCB boss and side-facing gate lug in their print orientations.
+    foot = rounded_box(0, 0, 0, 26, 13, 2, 2)
+    boss = cylinder(6, 6.5, 2 - EPS, 4.4, BOARD_BOTTOM - FLOOR + EPS)
+    lug = box(15, 6.5 - 3.05, 2 - EPS, 10, 6.1, 10 + EPS)
+    return cut(fuse(foot, boss, lug), *insert_cutters(6, 6.5, 2 + BOARD_BOTTOM - FLOOR),
+               *insert_cutters(25, 6.5, 7, (-1, 0, 0)))
+
+
+def write_stl(path, shape):
+    if not BRepCheck_Analyzer(shape).IsValid() or len(list(shapes_of_type(shape, TopAbs_SOLID))) != 1:
+        raise RuntimeError(f"{path.stem} should be one valid solid")
+    BRepMesh_IncrementalMesh(shape, 0.055, False, 0.12, True)
+    stl = StlAPI_Writer()
+    stl.ASCIIMode = False
+    if not stl.Write(shape, str(path)):
+        raise RuntimeError(f"STL export failed for {path.stem}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -415,16 +453,12 @@ def main():
     (folder / "STL").mkdir(parents=True, exist_ok=True)
     parts = build_parts()
     for name, shape in parts.items():
-        if not BRepCheck_Analyzer(shape).IsValid() or len(list(shapes_of_type(shape, TopAbs_SOLID))) != 1:
-            raise RuntimeError(f"{name} should be one valid solid")
         printable = print_oriented(name, shape)
-        BRepMesh_IncrementalMesh(printable, 0.055, False, 0.12, True)
-        stl = StlAPI_Writer()
-        stl.ASCIIMode = False
-        if not stl.Write(printable, str(folder / "STL" / f"{name}.stl")):
-            raise RuntimeError(f"STL export failed for {name}")
+        write_stl(folder / "STL" / f"{name}.stl", printable)
         print(f"{name:<25} {volume(shape) / 1000:6.1f} cm^3  {tuple(round(n, 2) for n in bounds(printable)[3:])}")
     write_assembly(folder / "FAB-Computer-Enclosure.step", parts)
+    (folder / "fit").mkdir(exist_ok=True)
+    write_stl(folder / "fit" / "insert-coupon.stl", insert_coupon())
 
 
 if __name__ == "__main__":
