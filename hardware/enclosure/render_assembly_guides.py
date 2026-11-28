@@ -65,9 +65,9 @@ def printed_steps(model):
     ]
     return [
         Step("Print the kit", "One base, one lid, two cable gates, and four keepers.",
-             show(base)+show(lid, (158, -16, -106))+show(gates, (28,0,0))+lift(keepers, 19), []),
+             show(base)+show(lid, (158, -16, 2-printed.BODY_HEIGHT))+show(gates, (28,0,0))+lift(keepers, 19), []),
         Step("Fit the 16 inserts", "Four each at the base, lid, keepers, and gates.",
-             show(base)+raised_inserts, down([(19, 9.2, 13), (158.8, 178.8, 108)], 11)+gate_inserts,
+             show(base)+raised_inserts, down([(19, 9.2, 13), (158.8, 178.8, printed.BODY_HEIGHT)], 11)+gate_inserts,
              (1.02, 0.61, 1.95)),
         Step("Mount the backplane", "Fit the DC gland first. Seat the PCB on its four standoffs.",
              show(board_step)+lift(host+screws, 22), down(pcb_points, 21), (1.02, 0.61, 1.95)),
@@ -77,7 +77,7 @@ def printed_steps(model):
              show(cutaway(model, routing=True)), [], TOP),
         Step("Close the lid", "Check both cable openings, then install the four lid screws.",
              show([p for p in model if p not in lid+lid_screws])+lift(lid, 20)+lift(lid_screws, 30),
-             down([(7.2,7.2,112), (158.8,7.2,112)], 17), FRONT),
+             down([(x, 7.2, printed.BODY_HEIGHT+printed.LID_THICKNESS) for x in (7.2, 158.8)], 17), FRONT),
     ]
 
 
@@ -132,7 +132,7 @@ def laser_steps(shell, electronics):
              show(installed+electronics), [], TOP),
         Step("Fasten the lid", "Check the USB plugs and sleeved bundles, then install four lid screws.",
              show([p for p in shell if p not in [lid,*lid_screws]]+electronics)+lift([lid],20)+lift(lid_screws,30),
-             down([(7,9,111),(157,9,111)], 18), FRONT),
+             down([(x, 9, printed.bounds(lid.solid)[5]) for x in (7, 157)], 18), FRONT),
     ]
 
 
