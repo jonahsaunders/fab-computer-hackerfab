@@ -2,7 +2,7 @@
 
 A reusable power and control backplane with plug-in boards for HackerFab tools.
 
-[Revision 1](#revision-1) · [Backplane](#backplane) · [Motion controller](#motion-controller) · [Encoder splitter](#encoder-splitter) · [Sputtering cards](#sputtering-cards) · [Plug-in assembly](#plug-in-assembly)
+[Revision 1](#revision-1) · [Bring-up](#bring-up) · [Backplane](#backplane) · [Motion controller](#motion-controller) · [Encoder splitter](#encoder-splitter) · [Sputtering cards](#sputtering-cards) · [Plug-in assembly](#plug-in-assembly)
 
 ## Revision 1
 
@@ -21,6 +21,18 @@ These five boards were ordered from the designs at [commit `b026dd1`](https://gi
 | Sputtering Alicat | Two Alicat flow controllers; 100 × 85 mm | [Project](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/sputtering/hardware/alicat/sputtering-alicat.kicad_pro) · [Schematic](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/daughterboards/sputtering/docs/sputtering-alicat-schematic.pdf) | [Gerbers and drills](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-alicat/Gerbers.zip) · [BOM](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-alicat/BOM.csv) · [CPL](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/sputtering-alicat/CPL.csv) |
 
 The motion and encoder cards are four-layer designs with no development modules. The sputtering cards are two-layer designs controlled by the host.
+
+## Bring-up
+
+Start with the **bare backplane**, all external loads and USB disconnected. Check for rail-to-ground shorts with power off, then apply current-limited 24 V at J4. The maps identify the exact red probe pad, the black ground reference and the expected voltage for each step.
+
+| Assembly | Bench procedure and marked probe locations |
+| --- | --- |
+| Backplane, both systems | [Unpowered checks, first power and rail fault isolation](docs/bring-up/README.md) · [Backplane probe map](docs/bring-up/images/backplane.png) |
+| Sputtering | [Sputtering bring-up](daughterboards/sputtering/README.md#bring-up) · [Pump, gauge and USB map](docs/bring-up/images/sputtering-pump-gauge-usb.png) · [Alicat map](docs/bring-up/images/sputtering-alicat.png) |
+| Nanopositioner | [Nanopositioner bring-up](daughterboards/micromanipulator/README.md#bring-up) · [Motion controller map](docs/bring-up/images/motion-controller.png) · [Encoder splitter map](docs/bring-up/images/encoder-splitter.png) |
+
+[Functional tests and CMU firmware port](tools/bringup/README.md) · [Parts, instruments and supplier links](docs/bring-up/parts/README.md)
 
 ## Boards
 
