@@ -7,7 +7,9 @@ Two Rev 03 enclosures fit the [nanopositioner](../../daughterboards/micromanipul
 | 3D-printed PETG | 166 × 186 × 114 mm | [Download eight STLs and STEP models (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Enclosure-CAD.zip) | [Print parts](#cad-and-print-parts) · [Assembly](#assembly-and-fit-check) · [BOM](../../hardware/enclosure/mechanical-bom.csv) |
 | Laser-cut cast acrylic | 168 × 186 × 113 mm with 3 mm stock | [Download DXF, SVG and STEP (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Laser-Cut.zip) | [Cut panels](#cut-the-panels) · [Assembly](#laser-cut-assembly-guide) · [BOM](../../hardware/enclosure/laser-cut-bom.csv) |
 
-<a href="images/wired-case.webp"><img src="images/wired-case.webp" width="700" alt="Cutaway of the printed enclosure with the host USB-C at the front and the two harness exits on the right"></a>
+<a href="images/enclosure-overview.webp"><img src="images/enclosure-overview.webp" width="700" alt="Illustration of the light-gray nanopositioner enclosure with the lid removed, showing the two plug-in cards and side cable exits"></a>
+
+*Rev 03 printed case, lid removed.* [CAD cutaway and service ports](images/wired-case.webp)
 
 Open the STEP assembly in [FreeCAD](https://github.com/FreeCAD/FreeCAD/releases/latest), prepare the STLs in [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/releases/latest), or import the DXF/SVG into your laser software at 1:1 in millimetres.
 
