@@ -92,9 +92,9 @@ The motion and encoder cards pass ERC, DRC, connectivity and schematic parity. P
 
 The Rev 03 case holds the nanopositioner backplane with the motion controller in **J1** and the encoder splitter in **J3**. Both versions leave J2 open and route the tool and encoder harnesses through separate side gates.
 
-<a href="docs/enclosure/images/enclosure-overview.webp"><img src="docs/enclosure/images/enclosure-overview.webp" width="700" alt="Illustration of the light-gray nanopositioner enclosure with the lid removed, showing the two plug-in cards and side cable exits"></a>
+<a href="docs/enclosure/images/wired-exploded.webp"><img src="docs/enclosure/images/wired-exploded.webp" width="740" alt="Exploded animation of the wired nanopositioner. The lid, base, cable gates, card keepers and fasteners move apart, then return to their assembled positions."></a>
 
-*Rev 03 printed case, lid removed.* [CAD cutaway and service ports](docs/enclosure/images/wired-case.webp)
+*Rev 03 wired assembly. The motion card in J1 and the encoder splitter in J3 stay seated in the backplane, with their harnesses attached.* [Still exploded view](docs/enclosure/images/exploded-still.webp) · [CAD cutaway and service ports](docs/enclosure/images/wired-case.webp)
 
 | Build | Download | Assembly and parts |
 | --- | --- | --- |

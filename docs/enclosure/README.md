@@ -7,9 +7,9 @@ Two Rev 03 enclosures fit the [nanopositioner](../../daughterboards/micromanipul
 | 3D-printed PETG | 166 × 186 × 114 mm | [Download eight STLs and STEP models (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Enclosure-CAD.zip) | [Print parts](#cad-and-print-parts) · [Assembly](#assembly-and-fit-check) · [BOM](../../hardware/enclosure/mechanical-bom.csv) |
 | Laser-cut cast acrylic | 168 × 186 × 113 mm with 3 mm stock | [Download DXF, SVG and STEP (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Laser-Cut.zip) | [Cut panels](#cut-the-panels) · [Assembly](#laser-cut-assembly-guide) · [BOM](../../hardware/enclosure/laser-cut-bom.csv) |
 
-<a href="images/enclosure-overview.webp"><img src="images/enclosure-overview.webp" width="700" alt="Illustration of the light-gray nanopositioner enclosure with the lid removed, showing the two plug-in cards and side cable exits"></a>
+<a href="images/wired-exploded.webp"><img src="images/wired-exploded.webp" width="740" alt="Exploded animation of the wired nanopositioner. The lid, base, cable gates, card keepers and fasteners move apart, then return to their assembled positions."></a>
 
-*Rev 03 printed case, lid removed.* [CAD cutaway and service ports](images/wired-case.webp)
+*Rev 03 wired assembly. The motion card in J1 and the encoder splitter in J3 stay seated in the backplane, with their harnesses attached.* [Still exploded view](images/exploded-still.webp) · [CAD cutaway and service ports](images/wired-case.webp)
 
 Open the STEP assembly in [FreeCAD](https://github.com/FreeCAD/FreeCAD/releases/latest), prepare the STLs in [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/releases/latest), or import the DXF/SVG into your laser software at 1:1 in millimetres.
 
