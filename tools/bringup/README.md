@@ -4,22 +4,34 @@ These tools target the [ordered Rev 1 design at b026dd1](https://github.com/jona
 
 [Backplane first power](../../docs/bring-up/README.md) · [Sputtering procedure](../../daughterboards/sputtering/README.md#bring-up) · [Nanopositioner procedure](../../daughterboards/micromanipulator/README.md#bring-up) · [Part lists](../../docs/bring-up/parts/README.md)
 
-## Run the checks
+## Download and first run
 
-From the repository root, change to `tools/bringup`, then run the protocol tests using Python 3.9 or later.
+**[Download the Rev 1 software (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Computer-Rev1-software-f94e7d8.zip)** · [Browse the current firmware](firmware) · [Python downloads](https://www.python.org/downloads/)
+
+The archive contains the Python scripts and the six firmware roles from [source revision `f94e7d8`](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/f94e7d840a1602cfc4107908a744096088c2e1f5/tools/bringup). Extract the ZIP and open the folder containing `functional_test.py`. If you cloned the full repository, enter `tools/bringup` instead. Use Python 3.9 or later.
 
 ```sh
 python functional_test.py selftest
 ```
 
-For bench work, install Arduino CLI on PATH and install the PC serial library. The build helper installs the pinned Arduino-Pico core with the install flag. Building the USB matcher role also installs Pico PIO USB. Each firmware image goes in its own build directory. Follow the individual guide to select the correct programming port and role.
+This offline check runs six protocol tests using the Python standard library. Install `pyserial` when you are ready to connect to the board over USB.
 
 ```sh
 python -m pip install pyserial==3.5
-python build_firmware.py --install sputter_host matcher_host
-python build_firmware.py --install nano_host nano_card xyz_bridge cmu_xyz
-python functional_test.py --help
 ```
+
+## Build firmware
+
+Install [Arduino CLI](https://arduino.github.io/arduino-cli/latest/installation/) and confirm `arduino-cli version` runs in your terminal. From the same software folder, run the build for your system. The helper installs the pinned Arduino-Pico core and adds Pico PIO USB when building the matcher role.
+
+| System | Build command |
+| --- | --- |
+| Sputtering | `python build_firmware.py --install sputter_host matcher_host` |
+| Nanopositioner | `python build_firmware.py --install nano_host nano_card xyz_bridge cmu_xyz` |
+
+The build writes each UF2 to `build/<role>/<role>.ino.uf2`. Use the system guide to match the role to the board and USB port before flashing. The firmware is distributed as source and awaits target-build and bench verification.
+
+## Run the checks
 
 | Test suite | PC connection | Required evidence |
 | --- | --- | --- |

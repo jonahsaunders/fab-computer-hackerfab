@@ -2,11 +2,23 @@
 
 A reusable power and control backplane with plug-in boards for HackerFab tools.
 
-[Revision 1](#revision-1) · [Bring-up](#bring-up) · [Backplane](#backplane) · [Motion controller](#motion-controller) · [Encoder splitter](#encoder-splitter) · [Sputtering cards](#sputtering-cards) · [Plug-in assembly](#plug-in-assembly)
+[Software](#software) · [Revision 1](#revision-1) · [Bring-up](#bring-up) · [Backplane](#backplane) · [Motion controller](#motion-controller) · [Encoder splitter](#encoder-splitter) · [Sputtering cards](#sputtering-cards) · [Plug-in assembly](#plug-in-assembly) · [Enclosure](#enclosure)
+
+## Software
+
+**[Download the Rev 1 firmware and test scripts (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Computer-Rev1-software-f94e7d8.zip)** · [Setup and firmware builds](tools/bringup/README.md) · [Browse the source](tools/bringup)
+
+The ZIP contains the Python bench tests and firmware source for the sputtering controller and nanopositioner. Extract it, open a terminal in the folder containing `functional_test.py`, and run the offline check with Python 3.9 or later.
+
+```sh
+python functional_test.py selftest
+```
+
+For hardware tests, follow the [sputtering](daughterboards/sputtering/README.md#bring-up) or [nanopositioner](daughterboards/micromanipulator/README.md#bring-up) guide. Both use UF2 images you build locally.
 
 ## Revision 1
 
-These five boards were ordered from the designs at [commit `b026dd1`](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50). [Download the complete revision (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/archive/b026dd1613977d3e2c2fa096ce1b872e2afbed50.zip) to open the KiCad projects with their local libraries.
+These five boards were ordered from the designs at [commit `b026dd1`](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50). [Download the complete revision (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/archive/b026dd1613977d3e2c2fa096ce1b872e2afbed50.zip) to open the projects and their local libraries in [KiCad 10](https://www.kicad.org/download/).
 
 [Manufacturing guide, JLCPCB files, and part alternatives](https://github.com/jonahsaunders/fab-computer-hackerfab/blob/b026dd1613977d3e2c2fa096ce1b872e2afbed50/docs/manufacturing/README.md)
 
@@ -76,8 +88,17 @@ The motion and encoder cards pass ERC, DRC, connectivity and schematic parity. P
 
 [Card details and renders](daughterboards/micromanipulator/README.md) · [Card validation](daughterboards/micromanipulator/docs/validation.md) · [Architecture](docs/architecture.md) · [Connector pinout](docs/connector-pinout.md) · [Contributing](CONTRIBUTING.md)
 
-Backplane sources: **Jonah Saunders**. Project background: **Jonah Saunders and Jacob Rohozen**. [Source history](docs/provenance.md) and [upstream licenses](daughterboards/micromanipulator/licenses/) are retained; no overall project license has been specified.
-
 ## Enclosure
 
-[![Wired enclosure cutaway with both harness exits and the connected DC and USB ports](docs/enclosure/images/wired-case.webp)](docs/enclosure/README.md)
+The Rev 03 case holds the nanopositioner backplane with the motion controller in **J1** and the encoder splitter in **J3**. Both versions leave J2 open and route the tool and encoder harnesses through separate side gates.
+
+<a href="docs/enclosure/images/wired-case.webp"><img src="docs/enclosure/images/wired-case.webp" width="700" alt="Cutaway of the wired nanopositioner case showing the plug-in cards, USB and DC connections, and two harness exits"></a>
+
+| Build | Download | Assembly and parts |
+| --- | --- | --- |
+| 3D-printed PETG | [STLs and STEP models (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Enclosure-CAD.zip) | [Printed assembly](docs/enclosure/README.md#assembly-and-fit-check) · [BOM](hardware/enclosure/mechanical-bom.csv) |
+| Laser-cut 3 mm cast acrylic | [DXF, SVG and STEP (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Laser-Cut.zip) | [Laser-cut assembly](docs/enclosure/README.md#laser-cut-assembly-guide) · [BOM](hardware/enclosure/laser-cut-bom.csv) |
+
+[Enclosure guide](docs/enclosure/README.md) · [Cable routing](docs/enclosure/README.md#cable-routing) · [Modeled clearances and bench checks](docs/enclosure/README.md#rev-03-fit-check)
+
+Backplane sources: **Jonah Saunders**. Project background: **Jonah Saunders and Jacob Rohozen**. [Source history](docs/provenance.md) and [upstream licenses](daughterboards/micromanipulator/licenses/) are retained; no overall project license has been specified.

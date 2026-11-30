@@ -1,14 +1,21 @@
 # FAB Computer enclosure
 
-Rev 03 is a **166 × 186 × 114 mm** top-loading PETG case for the FAB Computer backplane, motion controller in **J1**, and encoder splitter in **J3**. The wired layout leaves J2 open. A removable vented lid, keyed card keepers, and screw-on cable gates provide access to the cards and harnesses.
+Two Rev 03 enclosures fit the [nanopositioner](../../daughterboards/micromanipulator/README.md#bring-up). Both mount the backplane with the motion controller in **J1**, the encoder splitter in **J3**, and J2 open. The removable lid gives access to the cards and cable gates.
 
-[Download the CAD and print files](../../hardware/enclosure/FAB-Computer-Enclosure-CAD.zip) · [Mechanical BOM](../../hardware/enclosure/mechanical-bom.csv) · [Wired render](images/wired-case.webp) · [Parametric case source](../../hardware/enclosure/build_enclosure.py)
+| Build | Case size | Fabrication files | Assembly and parts |
+| --- | --- | --- | --- |
+| 3D-printed PETG | 166 × 186 × 114 mm | [Download eight STLs and STEP models (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Enclosure-CAD.zip) | [Print parts](#cad-and-print-parts) · [Assembly](#assembly-and-fit-check) · [BOM](../../hardware/enclosure/mechanical-bom.csv) |
+| Laser-cut cast acrylic | 168 × 186 × 113 mm with 3 mm stock | [Download DXF, SVG and STEP (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Laser-Cut.zip) | [Cut panels](#cut-the-panels) · [Assembly](#laser-cut-assembly-guide) · [BOM](../../hardware/enclosure/laser-cut-bom.csv) |
 
-[Printed case assembly guide](#assembly-and-fit-check) · [Laser-cut version and assembly guide](#laser-cut-version)
+<a href="images/wired-case.webp"><img src="images/wired-case.webp" width="700" alt="Cutaway of the printed enclosure with the host USB-C at the front and the two harness exits on the right"></a>
 
-![Wired motion and encoder cards with their mating housings, cable fan-outs, ties, and the two side gates](images/wired-routing.webp)
+Open the STEP assembly in [FreeCAD](https://github.com/FreeCAD/FreeCAD/releases/latest), prepare the STLs in [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/releases/latest), or import the DXF/SVG into your laser software at 1:1 in millimetres.
 
-## CAD and print parts
+[Cable routing](#cable-routing) · [Rev 03 fit check](#rev-03-fit-check) · [Rebuild the CAD](#rebuild-from-the-repository) · [Board firmware and tests](../../README.md#software)
+
+## Printed PETG case
+
+### CAD and print parts
 
 | Archive file | Contents |
 | --- | --- |
@@ -28,7 +35,7 @@ Print one of each part in PETG. The base and lid fit a 220 × 220 mm bed with a 
 | Left and right motion card keepers | `05-motion-keeper-left.stl`, `06-motion-keeper-right.stl` |
 | Left and right encoder card keepers | `07-encoder-keeper-left.stl`, `08-encoder-keeper-right.stl` |
 
-## Mechanical BOM
+### Mechanical BOM
 
 Quantities are per enclosure. Check pack sizes when ordering. The [CSV BOM](../../hardware/enclosure/mechanical-bom.csv) lists each printed component separately and includes part numbers and purchasing links.
 
@@ -46,25 +53,9 @@ Quantities are per enclosure. Check pack sizes when ordering. The [CSV BOM](../.
 
 The printed backplane mounts are on a **103.5 × 146 mm** pattern. Their height is **9.4 mm** above the inside floor. The lid has **Ø6.7 mm** head recesses and each insert pilot is **6.3 mm** deep. The keepers straddle bare PCB edges with a nominal **0.65 mm** gap over the top edge.
 
-## Cable routing
+### Assembly and fit check
 
-Front and left are defined with the backplane USB-C facing the front.
-
-| Opening | Connection in the wired model |
-| --- | --- |
-| Front USB-C | Host J7. The front access opening is 17 mm wide. |
-| Left USB-C | Motion J18. The socket face is about 20.5 mm behind the outer wall. The CAD uses a long 24.5 mm plug boot with a 12.3 × 7.3 mm section. |
-| Left DC gland | External 24 V lead to host J4. The cable gland fits a Ø12.5 mm opening. The modeled round jacket is Ø5.2 mm. |
-| Right tool gate | Motion J3–J5 for XYZ, J12 for rotation encoder, J13 for endstop, J14 for rotation motor, J15 for heater and temperature, J16 for vacuum, J17 for thermal cutoff, and the optional J19 tool PWM shown in this layout. |
-| Right encoder gate | Three six-position JST PH harnesses from the encoder splitter to the XYZ sensor boards. |
-
-The motion JST housings are **2 × PHR-2**, **1 × PHR-3**, **4 × PHR-4**, and **1 × PHR-5**. The splitter uses **3 × PHR-6**. These require 46 crimp contacts for the positions shown. Select the contacts for the actual wire gauge and insulation diameter. J12 and J19 use 2.54 mm and 1.27 mm mating socket envelopes, respectively. Pin order, debug access, and alternate power inputs are documented in the board sources. [JST PH housings and drawings](https://www.jst-mfg.com/product/index.php?lang=2&series=199) · [Example JST SPH-002T-P0.5S contact](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SPH-002T-P0-5S/527358) · [Motion connector review](../../daughterboards/micromanipulator/docs/connector-review.md) · [Encoder bus and wiring](../../daughterboards/micromanipulator/docs/backplane-encoder-bus.md)
-
-The split sleeves wrap around already terminated harnesses. With the lid lifted, each bundle drops into its gate from above. Keep the finished sleeved tool bundle within the **17 mm** cradle and the encoder bundle within the **13 mm** cradle. The ties pass through the built-in tunnels beneath the sleeved bundles and take the load off the PCB plugs.
-
-## Assembly and fit check
-
-[![Six illustrated steps for the printed case, from the PETG kit and inserts through the boards, keepers, cables, and lid](images/assemble-printed.webp)](images/assemble-printed.webp)
+<a href="images/assemble-printed.webp"><img src="images/assemble-printed.webp" width="700" alt="Six illustrated steps for the printed case, from the PETG kit and inserts through the boards, keepers, cables, and lid"></a>
 
 1. Print the base and lid flat in their exported orientations. Start with 0.2 mm layers, four perimeters, and at least five top and bottom layers. Inspect the bridges at the USB openings and tie tunnels in the slicer.
 2. Print the insert coupon in the same orientation and settings as the base. Test the vertical and horizontal 4.1 mm pilots with two spare inserts. Check for splitting and screw engagement after cooling. Install four inserts each in the PCB standoffs, lid bosses, keeper posts, and gate mounts. Check that the screws reach their clamping depth after the inserts cool.
@@ -75,40 +66,11 @@ The split sleeves wrap around already terminated harnesses. With the lid lifted,
 
 For card removal, power down, remove the four lid screws and lift at the front and rear finger notches. Unplug the card, including the side USB-C plug for the motion card, and remove its two keepers. Lift the card straight out by both edges.
 
-## CAD basis
-
-The CAD packages and illustrations use KiCad **10.0.6** STEP exports from [source commit ece3b87](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/ece3b87f3a44de35a516e9af08d517d4873455f3). The three PCB files match the [ordered Revision 1 designs](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50). The daughtercard positions follow the [nominal DIN96 mating transform](../../daughterboards/micromanipulator/docs/connector-review.md). The assembly converts the six box-based motion-card VRML component models to solid envelopes. Hardware models use the linked catalog dimensions, with simplified threads and crimp engagement. Cable lengths, individual wire colors, and outer-jacket shapes are routing examples. [Board model inventory](../../daughterboards/micromanipulator/docs/model-inventory.csv) · [Upstream notices](../../daughterboards/micromanipulator/licenses/)
-
-### Rev 03 fit check
-
-| Check | Printed PETG | Laser-cut acrylic |
-| --- | --- | --- |
-| Highest modeled harness feature to the closed lid | 3.16 mm above the tool tie, up from 1.16 mm | 3.54 mm at 3.00 mm stock, with 3.29 mm at the thickest tested stock |
-| Lid vents | 36 slots, 4.0 mm between rows, about 33.8 cm² total opening | Same vent pattern and opening area |
-| Mounts and service access | The four standoffs match the PCB’s 103.5 × 146 mm hole pattern. The populated host can lower into the shell. Both unplugged cards can lift out past the other wired card. Both USB boot envelopes pass through their openings. | Same checks at 2.80, 3.00, and 3.25 mm uniform stock |
-| Fabrication files | All eight part STLs and the optional coupon are single watertight, consistently wound meshes. PrusaSlicer 2.9.2 generated toolpaths for each. | DXF and SVG contours agree. Twelve panels and one coupon fit the 600 × 400 mm layout at all three thicknesses. |
-
-The [fit checker](../../hardware/enclosure/check_fit.py) also tests the enclosure parts against each other and against the installed board, hardware, and harness models. Screw threads and insert knurls are simplified. The remaining bench checks are connector seating with the actual USB cables, insert or sheet fit, harness slack and retention, and temperature with the lid installed.
-
-### Rebuild from the repository
-
-Use Python 3.12 and KiCad 10. Run the commands from the repository root. Replace the font paths with regular and semibold TrueType fonts available on your system.
-
-```sh
-python -m pip install cadquery-ocp==7.8.1.1 numpy pillow
-python hardware/enclosure/build_enclosure.py build/enclosure
-python hardware/enclosure/build_wired_assembly.py build/enclosure --pcb-steps build/enclosure/pcb
-python hardware/enclosure/check_fit.py --pcb-steps build/enclosure/pcb
-python hardware/enclosure/render_enclosure.py docs/enclosure/images --pcb-steps build/enclosure/pcb --font path/to/regular.ttf --bold-font path/to/semibold.ttf
-```
-
-[Wired assembly source](../../hardware/enclosure/build_wired_assembly.py) · [Render source](../../hardware/enclosure/render_enclosure.py)
-
 ## Laser-cut version
 
 The flat-panel option uses **3 mm cast acrylic** and off-the-shelf **12 mm M3 threaded blocks**. The Rev 03 shell is **168 × 186 × 113 mm** at nominal stock thickness, with two external cable gates and adhesive feet. The same backplane sits 10 mm above the floor on standoffs, with the motion card in J1 and the encoder splitter in J3. Two removable crossbars retain the cards. Separate flat shelves anchor the ties just below the sleeved bundles.
 
-[Download the DXF, SVG, and assembled STEP](../../hardware/enclosure/FAB-Computer-Laser-Cut.zip) · [Laser-cut BOM with part links](../../hardware/enclosure/laser-cut-bom.csv) · [Parametric laser-cut source](../../hardware/enclosure/laser_cut.py)
+[Laser-cut BOM](../../hardware/enclosure/laser-cut-bom.csv) · [Parametric panel source](../../hardware/enclosure/laser_cut.py)
 
 ### Cut the panels
 
@@ -141,7 +103,7 @@ The supplied files assume **3.00 mm** stock. If your uniform sheet measures diff
 
 ### Laser-cut assembly guide
 
-[![Six illustrated laser-cut assembly steps showing the floor hardware, four walls, DC gland and host, card keepers, cable gates and shelves, and lid](images/assemble-laser-cut.webp)](images/assemble-laser-cut.webp)
+<a href="images/assemble-laser-cut.webp"><img src="images/assemble-laser-cut.webp" width="700" alt="Six illustrated laser-cut assembly steps showing the floor hardware, four walls, DC gland and host, card keepers, cable gates and shelves, and lid"></a>
 
 Each screw uses one washer. The four M3 × 10 mm screws go through the two layers at the cable gates. The other screws are M3 × 6 mm.
 
@@ -153,6 +115,55 @@ Each screw uses one washer. The four M3 × 10 mm screws go through the two layer
 6. **Fasten the lid.** Seat both USB plugs, check cable clearance at the **17 mm tool** and **13 mm encoder** gates, and install lid `02` with the four remaining short screws. To remove a card, remove the lid screws, lift at the two finger notches, unplug that card and remove its keeper bar.
 
 The virtual assembly check caught interference between the motion keeper and the tool tie shelf. The supplied motion keeper turns forward at its right end to clear the shelf and still fasten to the side block. Check the actual acrylic thickness, harness fit, keeper clearance, and closed-case temperature on the bench.
+
+## Cable routing
+
+The host USB-C port faces the front panel. The two sleeved bundles exit on the right.
+
+<a href="images/wired-routing.webp"><img src="images/wired-routing.webp" width="700" alt="Wired motion and encoder cards with the tool and encoder harnesses routed to separate side gates"></a>
+
+| Opening | Connection in the wired model |
+| --- | --- |
+| Front USB-C | Host J7. The front access opening is 17 mm wide. |
+| Left USB-C | Motion J18. The socket face is about 20.5 mm behind the outer wall. The CAD uses a long 24.5 mm plug boot with a 12.3 × 7.3 mm section. |
+| Left DC gland | External 24 V lead to host J4. The cable gland fits a Ø12.5 mm opening. The modeled round jacket is Ø5.2 mm. |
+| Right tool gate | Motion J3–J5 for XYZ, J12 for rotation encoder, J13 for endstop, J14 for rotation motor, J15 for heater and temperature, J16 for vacuum, J17 for thermal cutoff, and the optional J19 tool PWM shown in this layout. |
+| Right encoder gate | Three six-position JST PH harnesses from the encoder splitter to the XYZ sensor boards. |
+
+The motion JST housings are **2 × PHR-2**, **1 × PHR-3**, **4 × PHR-4**, and **1 × PHR-5**. The splitter uses **3 × PHR-6**. These require 46 crimp contacts for the positions shown. Select the contacts for the actual wire gauge and insulation diameter. J12 and J19 use 2.54 mm and 1.27 mm mating socket envelopes, respectively. Pin order, debug access, and alternate power inputs are documented in the board sources. [JST PH housings and drawings](https://www.jst-mfg.com/product/index.php?lang=2&series=199) · [Example JST SPH-002T-P0.5S contact](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SPH-002T-P0-5S/527358) · [Motion connector review](../../daughterboards/micromanipulator/docs/connector-review.md) · [Encoder bus and wiring](../../daughterboards/micromanipulator/docs/backplane-encoder-bus.md)
+
+The split sleeves wrap around already terminated harnesses. With the lid lifted, each bundle drops into its gate from above. Keep the finished sleeved tool bundle within the **17 mm** cradle and the encoder bundle within the **13 mm** cradle. The ties pass through the built-in tunnels beneath the sleeved bundles and take the load off the PCB plugs.
+
+## CAD basis
+
+The CAD packages and illustrations use KiCad **10.0.6** STEP exports from [source commit ece3b87](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/ece3b87f3a44de35a516e9af08d517d4873455f3). The three PCB files match the [ordered Revision 1 designs](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50). The daughtercard positions follow the [nominal DIN96 mating transform](../../daughterboards/micromanipulator/docs/connector-review.md). The assembly converts the six box-based motion-card VRML component models to solid envelopes. Hardware models use the linked catalog dimensions, with simplified threads and crimp engagement. Cable lengths, individual wire colors, and outer-jacket shapes are routing examples. [Board model inventory](../../daughterboards/micromanipulator/docs/model-inventory.csv) · [Upstream notices](../../daughterboards/micromanipulator/licenses/)
+
+### Rev 03 fit check
+
+| Check | Printed PETG | Laser-cut acrylic |
+| --- | --- | --- |
+| Highest modeled harness feature to the closed lid | 3.16 mm above the tool tie, up from 1.16 mm | 3.54 mm at 3.00 mm stock, with 3.29 mm at the thickest tested stock |
+| Lid vents | 36 slots, 4.0 mm between rows, about 33.8 cm² total opening | Same vent pattern and opening area |
+| Mounts and service access | The four standoffs match the PCB’s 103.5 × 146 mm hole pattern. The populated host can lower into the shell. Both unplugged cards can lift out past the other wired card. Both USB boot envelopes pass through their openings. | Same checks at 2.80, 3.00, and 3.25 mm uniform stock |
+| Fabrication files | All eight part STLs and the optional coupon are single watertight, consistently wound meshes. PrusaSlicer 2.9.2 generated toolpaths for each. | DXF and SVG contours agree. Twelve panels and one coupon fit the 600 × 400 mm layout at all three thicknesses. |
+
+The [fit checker](../../hardware/enclosure/check_fit.py) also tests the enclosure parts against each other and against the installed board, hardware, and harness models. Screw threads and insert knurls are simplified. The remaining bench checks are connector seating with the actual USB cables, insert or sheet fit, harness slack and retention, and temperature with the lid installed.
+
+## Rebuild from the repository
+
+Use Python 3.12 and KiCad 10. Run the commands from the repository root. Replace the font paths with regular and semibold TrueType fonts available on your system.
+
+```sh
+python -m pip install cadquery-ocp==7.8.1.1 numpy pillow
+python hardware/enclosure/build_enclosure.py build/enclosure
+python hardware/enclosure/build_wired_assembly.py build/enclosure --pcb-steps build/enclosure/pcb
+python hardware/enclosure/check_fit.py --pcb-steps build/enclosure/pcb
+python hardware/enclosure/render_enclosure.py docs/enclosure/images --pcb-steps build/enclosure/pcb --font path/to/regular.ttf --bold-font path/to/semibold.ttf
+```
+
+[Parametric case source](../../hardware/enclosure/build_enclosure.py) · [Wired assembly source](../../hardware/enclosure/build_wired_assembly.py) · [Render source](../../hardware/enclosure/render_enclosure.py)
+
+To regenerate the acrylic profiles and illustrated assembly guides using the same board models, run the following from the repository root.
 
 ```sh
 python hardware/enclosure/laser_cut.py build/enclosure/laser --thickness 3.00 --pcb-steps build/enclosure/pcb
