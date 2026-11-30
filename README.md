@@ -92,15 +92,23 @@ The motion and encoder cards pass ERC, DRC, connectivity and schematic parity. P
 
 The Rev 03 case holds the nanopositioner backplane with the motion controller in **J1** and the encoder splitter in **J3**. Both versions leave J2 open and route the tool and encoder harnesses through separate side gates.
 
-<a href="docs/enclosure/images/wired-exploded.webp"><img src="docs/enclosure/images/wired-exploded.webp" width="740" alt="Eight-step animation of the printed enclosure build. Fit the inserts and DC gland, mount the backplane, seat the J1 motion and J3 encoder cards, fit the keepers and gates, connect the harnesses and USB, then fasten the lid."></a>
-
-*Rev 03 printed enclosure, in assembly order.* [Step-by-step instructions](docs/enclosure/README.md#assembly-and-fit-check) · [Still exploded view](docs/enclosure/images/exploded-still.webp) · [CAD cutaway and service ports](docs/enclosure/images/wired-case.webp)
-
 | Build | Download | Assembly and parts |
 | --- | --- | --- |
 | 3D-printed PETG | [STLs and STEP models (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Enclosure-CAD.zip) | [Printed assembly](docs/enclosure/README.md#assembly-and-fit-check) · [BOM](hardware/enclosure/mechanical-bom.csv) |
 | Laser-cut 3 mm cast acrylic | [DXF, SVG and STEP (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/hardware/enclosure/FAB-Computer-Laser-Cut.zip) | [Laser-cut assembly](docs/enclosure/README.md#laser-cut-assembly-guide) · [BOM](hardware/enclosure/laser-cut-bom.csv) |
 
 [Enclosure guide](docs/enclosure/README.md) · [Cable routing](docs/enclosure/README.md#cable-routing) · [Modeled clearances and bench checks](docs/enclosure/README.md#rev-03-fit-check)
+
+### Printed PETG assembly
+
+<a href="docs/enclosure/images/wired-exploded.webp"><img src="docs/enclosure/images/wired-exploded.webp" width="740" alt="Eight-step animation of the printed enclosure build. Fit the inserts and DC gland, mount the backplane, seat the J1 motion and J3 encoder cards, fit the keepers and gates, connect the harnesses and USB, then fasten the lid."></a>
+
+*Rev 03 printed enclosure, in assembly order.* [Step-by-step instructions](docs/enclosure/README.md#assembly-and-fit-check) · [Still exploded view](docs/enclosure/images/exploded-still.webp) · [CAD cutaway and service ports](docs/enclosure/images/wired-case.webp)
+
+### Laser-cut acrylic assembly
+
+<a href="docs/enclosure/images/laser-cut-assembly-order.webp"><img src="docs/enclosure/images/laser-cut-assembly-order.webp" width="740" alt="Assembly animation of the laser-cut acrylic case. The floor hardware and walls go in first, followed by the backplane, J1 and J3 cards, keeper bars, cable gates, tie shelves, harnesses, USB plugs and lid."></a>
+
+*Rev 03 laser-cut enclosure, in assembly order.* [Step-by-step instructions](docs/enclosure/README.md#laser-cut-assembly-guide) · [Illustrated steps (still)](docs/enclosure/images/assemble-laser-cut.webp)
 
 Backplane sources: **Jonah Saunders**. Project background: **Jonah Saunders and Jacob Rohozen**. [Source history](docs/provenance.md) and [upstream licenses](daughterboards/micromanipulator/licenses/) are retained; no overall project license has been specified.

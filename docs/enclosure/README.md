@@ -105,7 +105,9 @@ The supplied files assume **3.00 mm** stock. If your uniform sheet measures diff
 
 ### Laser-cut assembly guide
 
-<a href="images/assemble-laser-cut.webp"><img src="images/assemble-laser-cut.webp" width="700" alt="Six illustrated laser-cut assembly steps showing the floor hardware, four walls, DC gland and host, card keepers, cable gates and shelves, and lid"></a>
+<a href="images/laser-cut-assembly-order.webp"><img src="images/laser-cut-assembly-order.webp" width="740" alt="Assembly animation of the laser-cut acrylic case. The floor hardware and walls go in first, followed by the backplane, J1 and J3 cards, keeper bars, cable gates, tie shelves, harnesses, USB plugs and lid."></a>
+
+*Rev 03 laser-cut enclosure, in assembly order.* [Illustrated steps (still)](images/assemble-laser-cut.webp)
 
 Each screw uses one washer. The four M3 × 10 mm screws go through the two layers at the cable gates. The other screws are M3 × 6 mm.
 
