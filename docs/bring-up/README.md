@@ -1,5 +1,7 @@
 # Backplane bring-up and rail checks
 
+After the first-power checks, continue with the [illustrated USB flashing and individual board tests](flash-and-test.md).
+
 Use this procedure for the five [ordered Rev 1 boards](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50). Start with the **bare backplane**. Then follow the [sputtering](../../daughterboards/sputtering/README.md#bring-up) or [nanopositioner](../../daughterboards/micromanipulator/README.md#bring-up) guide. Each has marked maps for its two plug-in cards.
 
 ## Find the probes

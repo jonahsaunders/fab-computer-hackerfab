@@ -4,6 +4,12 @@ These tools target the [ordered Rev 1 design at b026dd1](https://github.com/jona
 
 [Backplane first power](../../docs/bring-up/README.md) · [Sputtering procedure](../../daughterboards/sputtering/README.md#bring-up) · [Nanopositioner procedure](../../daughterboards/micromanipulator/README.md#bring-up) · [Part lists](../../docs/bring-up/parts/README.md)
 
+## First-time USB flashing and individual PCB tests
+
+[Illustrated Windows tutorial](../../docs/bring-up/flash-and-test.md) · [Download compiled UF2s and the double-click checker](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Rev1-USB-Bringup.zip) · [PowerShell source](fab_usb_status.ps1)
+
+The kit targets backplane J7 and powered motion J18. Select a PCB in `Test-a-board.cmd`. Other cards are reached through J7 using the slots and fixtures in the tutorial. With a known COM port, `./fab_usb_status.ps1 -Board Backplane -Port COM4` runs one test; its exit code is 0 for a pass and 1 for an incomplete or failed check. Running the script without arguments watches for newly attached boards and reports bench firmware identity.
+
 ## Download and first run
 
 **[Download the Rev 1 software (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Computer-Rev1-software-f94e7d8.zip)** · [Browse the current firmware](firmware) · [Python downloads](https://www.python.org/downloads/)
@@ -29,7 +35,7 @@ Install [Arduino CLI](https://arduino.github.io/arduino-cli/latest/installation/
 | Sputtering | `python build_firmware.py --install sputter_host matcher_host` |
 | Nanopositioner | `python build_firmware.py --install nano_host nano_card xyz_bridge cmu_xyz` |
 
-The build writes each UF2 to `build/<role>/<role>.ino.uf2`. Use the system guide to match the role to the board and USB port before flashing. The firmware is distributed as source and awaits target-build and bench verification.
+The build writes each UF2 to `build/<role>/<role>.ino.uf2`. Use the system guide to match the role to the board and USB port before flashing. The USB kit includes compiled `nano_host`, `nano_card` and `sputter_host` images. The remaining roles can be built from source. Physical acceptance requires the target hardware.
 
 ## Run the checks
 
@@ -52,4 +58,4 @@ python functional_test.py sputter --port COM4 --serial-number SP01 --report SP01
 
 - **Sputtering.** The [CMU pressure controller](https://github.com/hacker-fab/Sputtering-Controls/tree/f35bffbb083644ea8d6c72212eb9dc6229ac0bb2) supplies the pump telegram and gas protocol baseline. The new host reads the differential ADS1115 gauge input. Pressure replay operates on two-second voltage recordings and exports proposed flow adjustments. The matcher image reads the [original matcher telemetry](https://github.com/hacker-fab/impedance-matcher/tree/11d9230cb22115130d1356c8dda31cf37bfe2770). RF operation, evacuation sequencing and live closed-loop gas commands remain outside the demonstrated port.
 - **Nanopositioner.** The directory contains the [CMU XYZ code at fa9a1f8](https://github.com/hacker-fab/MicroManipulatorStepper/tree/fa9a1f8e6d5365c6d5d5f31054d4f2c95aff8f6a) under firmware/libraries/FabStage, alongside its upstream license. The port changes pin assignments, SPI configuration, backplane UART handling, command reporting and driver-enable behavior. The default build exposes readback with XYZ drive disabled. Powered joint calibration, homing, travel and repeatability require the installed stage. The bench image covers the tool I/O. Rotation homing, live heater/vacuum regulation and the full tool protocol still require integration.
-- **Verification.** The Python protocol tests and simulated test-runner transactions were exercised. The guides derive connector details from the ordered boards' KiCad schematics. The target compiler and physical boards were unavailable. This directory contains source for six firmware roles. Build the selected roles and record physical acceptance independently for each assembly.
+- **Verification.** The Python protocol tests and simulated test-runner transactions were exercised. The guides derive connector details from the ordered boards' KiCad schematics. The USB kit build compiles three first-test roles with the pinned target core. Physical board acceptance remains outstanding. This directory contains source for six firmware roles. Build the selected roles and record physical acceptance independently for each assembly.

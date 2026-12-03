@@ -1,4 +1,4 @@
-name: Build Rev 1 bench firmware
+name: Build Rev 1 USB bring-up kit
 
 on:
   workflow_dispatch:
@@ -7,9 +7,13 @@ on:
       - '.github/workflows/bench-firmware.yml'
       - 'tools/bringup/build_firmware.py'
       - 'tools/bringup/firmware/**'
+      - 'tools/bringup/fab_usb_status.ps1'
+      - 'tools/bringup/Test-a-board.cmd'
+      - 'tools/bringup/USB-kit-readme.txt'
+      - 'tools/bringup/tests/usb_status.ps1'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -17,17 +21,41 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2
         with:
           version: 1.2.2
+      - name: Check USB test responses
+        run: pwsh -NoProfile -File tools/bringup/tests/usb_status.ps1
       - name: Compile the three first-test images
         run: python3 tools/bringup/build_firmware.py --install nano_host nano_card sputter_host
-      - name: Collect flashable files
+      - name: Collect the Windows kit
+        working-directory: tools/bringup
         run: |
-          mkdir bench-uf2
-          cp tools/bringup/build/{nano_host/nano_host,nano_card/nano_card,sputter_host/sputter_host}.ino.uf2 bench-uf2/
+          mkdir kit
+          cp build/{nano_host/nano_host,nano_card/nano_card,sputter_host/sputter_host}.ino.uf2 kit/
+          cp Test-a-board.cmd fab_usb_status.ps1 kit/
+          cp USB-kit-readme.txt kit/START-HERE.txt
+          cd kit
+          printf 'Firmware and test source commit: %s\nArduino-Pico core: 5.4.3\n\nSHA-256:\n' "$GITHUB_SHA" > BUILD.txt
+          sha256sum *.uf2 *.cmd *.ps1 START-HERE.txt >> BUILD.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: FAB-Rev1-bench-UF2
-          path: bench-uf2/*.uf2
+          name: FAB-Rev1-USB-Bringup
+          path: tools/bringup/kit/
           if-no-files-found: error
+      - name: Stage the checked download for the documentation commit
+        if: github.ref == 'refs/heads/rev1-usb-bringup'
+        working-directory: tools/bringup/kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -X -q /tmp/kit.zip *.uf2 *.cmd *.ps1 START-HERE.txt BUILD.txt
+          unzip -t /tmp/kit.zip
+          python3 - <<'PY' | gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha
+          import base64, json
+          from pathlib import Path
+          print(json.dumps({"encoding": "base64", "content": base64.b64encode(Path("/tmp/kit.zip").read_bytes()).decode()}))
+          PY
+          sha256sum /tmp/kit.zip

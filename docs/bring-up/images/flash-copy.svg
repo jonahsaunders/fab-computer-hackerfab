@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 320" role="img" aria-labelledby="title desc">
+<title id="title">Copy the UF2 to the boot drive</title><desc id="desc">Example motion firmware file in the extracted folder and the RP2350 drive in File Explorer.</desc>
+<g font-family="Segoe UI, Arial, sans-serif"><rect x="0" y="0" width="950" height="320" rx="14" fill="#f6f8f7" stroke="none" stroke-width="1"/>
+<text x="30" y="46" font-size="30" fill="#163436" font-weight="700">Copy one firmware file to the board</text>
+<text x="30" y="77" font-size="18" fill="#163436">File Explorer example for a motion controller</text>
+<rect x="30" y="111" width="365" height="151" rx="10" fill="white" stroke="#9bb0a8" stroke-width="1"/>
+<rect x="557" y="111" width="363" height="151" rx="10" fill="white" stroke="#9bb0a8" stroke-width="1"/>
+<text x="52" y="147" font-size="19" fill="#163436" font-weight="700">Extracted kit</text>
+<text x="52" y="182" font-size="25" fill="#0d6558" font-weight="700">nano_card.ino.uf2</text>
+<text x="52" y="225" font-size="17" fill="#163436">Select the file and press Ctrl+C.</text>
+<text x="579" y="147" font-size="19" fill="#163436" font-weight="700">This PC</text>
+<text x="579" y="182" font-size="25" fill="#0d6558" font-weight="700">RP2350 (E:)</text>
+<text x="579" y="225" font-size="17" fill="#163436">Open the drive and press Ctrl+V.</text>
+<path d="M424 186 L522 186" fill="none" stroke="#247368" stroke-width="5"/>
+<path d="M510 174 L524 186 L510 198" fill="none" stroke="#247368" stroke-width="5"/>
+<text x="32" y="299" font-size="17" fill="#163436">Your drive letter may differ. After the transfer finishes, the board restarts and this drive disappears.</text></g></svg>

@@ -6,6 +6,8 @@ A reusable power and control backplane with plug-in boards for HackerFab tools.
 
 ## Software
 
+**First board?** [Follow the illustrated USB flashing and per-board test guide](docs/bring-up/flash-and-test.md) or [download the Windows kit with three compiled UF2s and the board checker](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Rev1-USB-Bringup.zip).
+
 **[Download the Rev 1 firmware and test scripts (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Computer-Rev1-software-f94e7d8.zip)** · [Setup and firmware builds](tools/bringup/README.md) · [Browse the source](tools/bringup)
 
 The ZIP contains the Python bench tests and firmware source for the sputtering controller and nanopositioner. Extract it, open a terminal in the folder containing `functional_test.py`, and run the offline check with Python 3.9 or later.
@@ -14,7 +16,7 @@ The ZIP contains the Python bench tests and firmware source for the sputtering c
 python functional_test.py selftest
 ```
 
-For hardware tests, follow the [sputtering](daughterboards/sputtering/README.md#bring-up) or [nanopositioner](daughterboards/micromanipulator/README.md#bring-up) guide. Both use UF2 images you build locally.
+For hardware tests, follow the [sputtering](daughterboards/sputtering/README.md#bring-up) or [nanopositioner](daughterboards/micromanipulator/README.md#bring-up) guide. The USB kit contains the first-test firmware. The system guides cover the additional firmware roles and instrumented checks.
 
 ## Revision 1
 

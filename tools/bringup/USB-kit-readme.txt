@@ -1,0 +1,16 @@
+FAB Computer Rev 1 USB bring-up for Windows
+Open the illustrated instructions first:
+https://github.com/jonahsaunders/fab-computer-hackerfab/blob/main/docs/bring-up/flash-and-test.md
+
+Complete the linked first-power checks before attaching a new assembly to a PC.
+Use a data cable at backplane J7 or at powered motion J18.
+Pump/gauge J4 is a USB host for the matcher. Never connect the PC there.
+
+Backplane for motion/encoders: nano_host.ino.uf2
+Backplane for pump/gauge or Alicat: sputter_host.ino.uf2
+Motion board only, in a powered backplane: nano_card.ino.uf2
+
+After flashing, disconnect the PC data cable, double-click Test-a-board.cmd,
+choose a board and plug the cable into the port it names.
+The script uses Windows PowerShell. Keep it beside the launcher.
+Build information and file checksums are in BUILD.txt.
