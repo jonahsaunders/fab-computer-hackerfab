@@ -1,6 +1,7 @@
 #include <FabBench.h>
 #include <hardware/spi.h>
 #include <hardware/adc.h>
+#include <initializer_list>
 
 constexpr uint8_t selects[] = {44,45,46,23};
 constexpr uint8_t enables[] = {18,19,37,36,38,16,17};
