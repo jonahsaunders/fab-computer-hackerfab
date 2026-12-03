@@ -1,6 +1,6 @@
 # Flash and test your first FAB board
 
-Use this guide with the **five ordered Rev 1 PCBs** and a Windows 10 (version 1903 or later) or Windows 11 PC. You will copy a small program onto a board, then plug in a USB cable to check its reply. Two boards store programs: the backplane and the motion controller. The other three plug-in boards use a controller on the backplane or motion board.
+Use this guide with the **five ordered Rev 1 PCBs** and a Windows 10 (version 1903 or later) or Windows 11 PC. You will copy a small program onto a board, then plug in a USB cable to check its reply. The backplane and the motion controller store programs. The other three plug-in boards use a controller on the backplane or motion board.
 
 ## 1. Get the kit and identify your board
 
@@ -10,13 +10,13 @@ Use this guide with the **five ordered Rev 1 PCBs** and a Windows 10 (version 19
 2. Right-click the ZIP, choose **Extract All**, then **Extract**. Keep the files together in the extracted folder. File Explorer may hide extensions such as `.uf2` and `.cmd`. Turn on **View → Show → File name extensions** in Windows 11, or **View → File name extensions** in Windows 10.
 3. Get a USB cable that has transferred files before. A charging-only cable can power a light while leaving the PC unable to see the board.
 
-**First power on a new assembly:** have someone familiar with bench supplies complete the [bare-backplane rail checks](README.md) and the [motion-card](../../daughterboards/micromanipulator/README.md#bring-up) or [sputtering-card](../../daughterboards/sputtering/README.md#bring-up) checks before you connect your PC. Remove **both USB and external power** before inserting or removing a card or changing a fixture. Leave motors, heaters, pumps and process loads disconnected for the first flash. The Alicat and encoder checks below can use bench fixtures.
+**Before the first power-up of a new assembly**, have someone familiar with bench supplies complete the [bare-backplane rail checks](README.md) and the [motion-card](../../daughterboards/micromanipulator/README.md#bring-up) or [sputtering-card](../../daughterboards/sputtering/README.md#bring-up) checks before you connect your PC. Remove **both USB and external power** before inserting or removing a card or changing a fixture. Leave motors, heaters, pumps and process loads disconnected for the first flash. The Alicat and encoder checks below can use bench fixtures.
 
 | PCB in your hand | Where the PC cable goes | What to flash |
 | --- | --- | --- |
 | **Backplane** — the large board with three long sockets | **J7** on the backplane | Start with **nano_host.ino.uf2** for a bare backplane or a motion/splitter setup. Use **sputter_host.ino.uf2** for either sputtering card. |
 | **Motion controller** — has motor connectors and its own USB-C | **J18** on the motion card, installed in **J1** of a powered backplane | Flash **nano_host.ino.uf2** to the bare backplane first. Then flash **nano_card.ino.uf2** to the motion card. The cable on J18 alone cannot power the card. |
-| **Pump/gauge/USB** — screw terminals and USB-C | **J7** on the backplane, with the card in **J1** | Flash **sputter_host.ino.uf2** to the backplane. Leave the card's **J4** free; it supplies USB to the matcher. Never connect the PC to J4. |
+| **Pump/gauge/USB** — screw terminals and USB-C | **J7** on the backplane, with the card in **J1** | Flash **sputter_host.ino.uf2** to the backplane. Leave the card's **J4** free because it supplies USB to the matcher. Never connect the PC to J4. |
 | **Alicat** — two nine-pin instrument connectors | **J7** on the backplane, with the card in **J2** | Flash **sputter_host.ino.uf2** to the backplane. Both RS-232 test endpoints are needed for a two-port pass. |
 | **Encoder splitter** — three six-pin sensor connectors | **J7** on the backplane, with motion in **J1** and splitter in **J3** | Use **nano_host.ino.uf2** on the backplane and **nano_card.ino.uf2** on motion. The splitter routes signals to three sensors. |
 
@@ -62,7 +62,7 @@ Match the connector shape and printed switch numbers to the illustrations. For m
 | Alicat | Both ports return numeric telemetry, unit ID **A**, and the expected gas (**Ar** at card J2, **O2** at J3). | Two validated RS-232 fixtures or matching controllers, configured as documented at 19200 baud. Without endpoints you will get **INCONCLUSIVE**. See the [connector and fixture instructions](../../daughterboards/sputtering/README.md#bring-up) before connecting anything to the powered DB9 ports. |
 | EncoderSplitter | Each splitter port returns valid MT6835 frames and tracks movement on its own channel while the other two stay still. | Three known-good MT6835 sensors and independently movable magnets. Type **READY** only with this fixture fitted. With no fixture, press Enter for **NEEDS FIXTURE**. See the [encoder wiring map](../../daughterboards/micromanipulator/README.md#bring-up). |
 
-An example that confirms the **bare backplane** is communicating looks like this:
+An example that confirms the **bare backplane** is communicating looks like the line below.
 
 ```text
 [COM4] PASS - backplane J7 and host firmware responded (FAB1 NANO_HOST).
@@ -75,7 +75,7 @@ An example that confirms the **bare backplane** is communicating looks like this
 | No drive or **NO NEW MATCHING USB DEVICE** | Check the PC port and cable with a known data device. Verify J7 or powered J18, repeat BOOT and RESET, then look in **This PC** again. Check the rail measurements if the board stays invisible. |
 | **BOOTSEL** while the checker is waiting | The PC can see the bootloader. Copy the correct UF2 and wait for the board to restart. The checker can continue watching during the copy. |
 | The drive disappears after copying | This is the expected reboot. Run the checker to confirm the new program. If the drive returns repeatedly, release BOOT and recheck the file, PCB and power. |
-| **SETUP**, wrong role or no recognized identity | Check which board the cable reaches. Use a bench image from this kit; the XYZ bridge and CMU operating firmware use another protocol. Repeat the flash for the selected board. |
+| **SETUP**, wrong role or no recognized identity | Check which board the cable reaches. Use a bench image from this kit. The XYZ bridge and CMU operating firmware use another protocol. Repeat the flash for the selected board. |
 | Port busy, or the checker reports **CHECK STOPPED** | Close any Arduino Serial Monitor or other checker window, then retry. For an encoder message, check the named sensor, its cable and magnet. |
 | **FAIL**, **INCONCLUSIVE** or **NEEDS FIXTURE** | Read the detail after the status. Check the slot, required instrument or fixture, power and firmware for that row before declaring the PCB faulty. |
 | Windows blocks the launcher | Check that the ZIP came from this repository, unblock it in Properties, and extract it again. On a managed PC, follow your organization's script policy. |

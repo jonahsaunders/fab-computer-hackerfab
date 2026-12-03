@@ -8,7 +8,7 @@ These tools target the [ordered Rev 1 design at b026dd1](https://github.com/jona
 
 [Illustrated Windows tutorial](../../docs/bring-up/flash-and-test.md) · [Download compiled UF2s and the double-click checker](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Rev1-USB-Bringup.zip) · [PowerShell source](fab_usb_status.ps1)
 
-The kit targets backplane J7 and powered motion J18. Select a PCB in `Test-a-board.cmd`. Other cards are reached through J7 using the slots and fixtures in the tutorial. With a known COM port, `./fab_usb_status.ps1 -Board Backplane -Port COM4` runs one test; its exit code is 0 for a pass and 1 for an incomplete or failed check. Running the script without arguments watches for newly attached boards and reports bench firmware identity.
+The kit targets backplane J7 and powered motion J18. Select a PCB in `Test-a-board.cmd`. Other cards are reached through J7 using the slots and fixtures in the tutorial. With a known COM port, `./fab_usb_status.ps1 -Board Backplane -Port COM4` runs one test. Its exit code is 0 for a pass and 1 for an incomplete or failed check. Running the script without arguments watches for newly attached boards and reports bench firmware identity.
 
 ## Download and first run
 
