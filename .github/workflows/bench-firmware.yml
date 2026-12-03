@@ -1,0 +1,33 @@
+name: Build Rev 1 bench firmware
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bench-firmware.yml'
+      - 'tools/bringup/build_firmware.py'
+      - 'tools/bringup/firmware/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2
+        with:
+          version: 1.2.2
+      - name: Compile the three first-test images
+        run: python3 tools/bringup/build_firmware.py --install nano_host nano_card sputter_host
+      - name: Collect flashable files
+        run: |
+          mkdir bench-uf2
+          cp tools/bringup/build/{nano_host/nano_host,nano_card/nano_card,sputter_host/sputter_host}.ino.uf2 bench-uf2/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: FAB-Rev1-bench-UF2
+          path: bench-uf2/*.uf2
+          if-no-files-found: error
