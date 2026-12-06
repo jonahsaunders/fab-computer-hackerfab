@@ -1,0 +1,1127 @@
+FAB COMPUTER / HACKERFAB — REV 1 FUNCTIONAL ACCEPTANCE CHECKLIST
+
+Use one copy per unit or assembled system. This checklist maps the five active Rev 1 PCBs, their
+two operating configurations, and the motion enclosure options to 110 test entries. The archived 36
+× 36 mm splitter is a historical reference. The active splitter is the shallow DIN96 card. Hardware
+baseline b026dd1; software and dashboard baseline 5b00fd01. All entries start untested.
+
+UNIT RECORD
+Unit / assembly serial ____________________    PCB revision / lot ____________________
+Board serials and fitted options _____________________________________________________
+Build: bare host / motion / sputtering / individual card _____________________________
+Case or open bench _______________________    Harness IDs _____________________________
+Firmware roles / hashes ______________________________________________________________
+Fixture ID / revision ____________________    Operator / witness _____________________
+Started (date, time, UTC offset) __________    Finished (date, time, UTC offset) ______
+Instrument IDs / calibration dates __________  Acceptance limits or work order ________
+Evidence folder / report filenames ___________________________________________________
+
+WHICH CHECKS TO RUN
+Bare backplane — F, P, host entries in H, B and R.
+Motion assembly — Common host checks, motion entries in H, then B, M and O. Use A01–A08 for stage
+and tools. Use E for the delivered enclosure.
+Sputtering assembly — Common host checks, B, S and A09–A14 for applicable machine functions. Run
+the matcher under its separate host image.
+Individual daughtercard — Use a characterized host, complementary card and harness. Record their
+serials. Perform the applicable rows of H/M/O or S, then R. The host's qualification may be linked
+by revision.
+Design or fixture qualification — Include the station, new-fixture, qualification, commissioning
+and open rows for every claimed option. Retain their reports for subsequent units of the same
+configuration.
+
+HOW TO USE THE CHECKLIST
+
+1. Use the mode column to pick the method. Dashboard runs a supplied profile. Guided uses its
+   operator prompts. Unit or bench requires the stated physical observation. Station checks the
+   tester. New fixture calls for a proposed jig or diagnostic; it is additional coverage to
+   implement. Qualification and commissioning need engineering or machine-level evidence. Open
+   names a feature or acceptance requirement that still needs development.
+2. Complete the unpowered checks first. Remove 24 V, USB and external power and verify discharge
+   before changing cards or load wiring. Face the cards’ component sides toward the FAB Backplane
+   logo. For electronics tests leave actuators unplugged, RF inhibited and process gas isolated.
+   Use the numbered breakouts and the linked probe maps.
+3. From the extracted Windows kit open Board-test-dashboard.cmd, enter the unit and fixture IDs,
+   select the profile and COM port, and click Run tests. Reports folder contains timestamped TXT,
+   JSON and HTML files. Additional tests run the existing Python suite. For every row record a
+   measured value, trace, photo or report filename with its exact check name.
+4. Mark each applicable ID PASS, FAIL or OPEN. Use N/A only with a reason identifying the absent
+   option. A parent row covering multiple pins or directions requires evidence for every listed
+   case. Link independent qualification records where applicable. A simulation qualifies the
+   station logic only. A station PASS covers only the checks that actually ran.
+5. Where a limit is marked proposed, approximate or unspecified, enter the signed production value
+   and its source before using it as a release gate. The design has no universal idle-current,
+   positioning-accuracy, load-temperature or process-performance limit. Missing criteria or missing
+   physical evidence leave that function OPEN.
+
+FIRMWARE AND BENCH SETUP
+
+Host and motion feedback — Backplane J7: nano_host. Motion card in host J1: nano_card, flashed at
+powered J18. Splitter in J3. Return PC cable to J7. Full nano suite needs all four sensors plus
+endstop and analog fixtures.
+Motion outputs — PC to powered J18, nano_card. Motion / service port → Additional tests. Fit
+isolated dummy loads and scope before confirming any pulse.
+CMU readback — PC to J7, xyz_bridge on host, cmu_xyz on motion. Build both from source. CMU / XYZ
+bridge issues read-only position queries with the default drive-disabled configuration.
+Sputtering electronics — PC to J7, sputter_host. Pump/gauge in host J1 and Alicat in J2. For
+Additional tests fit the pump and both gas responders plus the isolated gauge substitute or
+installed gauge as appropriate.
+Matcher link — PC remains on J7, matcher_host. The RF-disabled matcher or CDC fixture plugs into
+pump-card J4. Restore sputter_host for pump/gauge/MFC tests.
+DMM and fixture shorthand — DMM is a digital multimeter. NC means an intentionally unconnected pin.
+A profile is the group of tests for the firmware and wiring selected. A fixture is a repeatable
+bench setup with known inputs and loads.
+
+SCRIPTS AT THE STATION
+
+Open Board-test-dashboard.cmd in the extracted kit. The instrumented runner is
+tools/bringup/functional_test.py in a checkout, or functional_test.py in the kit. Its six hardware
+suites are nano, outputs, xyz, sputter, sputter-live and matcher. Run python functional_test.py
+selftest for software-only protocol checks. Check-card-links.cmd runs the host-to-card probes.
+serial_fixture.py emulates the pump and two MFCs over three independent adapters. See FW and EMUL.
+
+For a firmware change, build the named roles with build_firmware.py and archive the image hashes.
+Exercise the timestamped report with the passing and corrupted inputs in tests/dashboard_fixture.ps1.
+Physical acceptance still needs the named measurements.
+
+F / FIXTURE AND REVISION CONTROL
+
+Complete these for the station and the hardware revision being released. Run the reference check
+again after changing the jig, software, adapters or measurement setup.
+
+[ ] F01   Design and order baseline   [Qualification]
+    Test    Match all five build variants to the ordered Rev 1 BOM, placement files, Gerbers and
+            schematics. Run board-specific ERC/DRC, schematic parity and the host DIN pin-map
+            checker.
+    Pass    All files identify the same design. Each design-rule finding has a reviewed
+            disposition. Archive the exports and issue list against the revision.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] F02   Station wiring, isolation and metrology   [Station]
+    Test    With power removed, ring out every jig connector, source return and fixture sense lead.
+            Check the supply, DMM, differential probe and three analog references against traceable
+            standards.
+    Pass    Every contact matches the fixture drawing. Equipment accuracy and uncertainty support
+            the limits on the station sheet. Record equipment IDs, calibration dates and
+            corrections.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] F03   Known-good control and repeatability   [Station]
+    Test    Run a physically characterized reference assembly in each serviced configuration.
+            Reseat and repeat using the operators and stations being compared.
+    Pass    Every required check passes and measurement spread stays inside the agreed
+            repeatability budget. File the reference serial, repetitions, results and budget.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] F04   Known-bad controls   [Station]
+    Test    With a switchable signal fixture, introduce one known fault per run: open UART, stuck
+            encoder data, offset gauge reference, wrong gas ID, corrupt pump checksum or a missing
+            matcher stream. Restore the good setup between cases.
+    Pass    Each named fault fails its own path or blocks its dependents. No faulty run earns a
+            unit pass. Save the fault-to-result log and subsequent clean rerun.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] F05   Dashboard records, interruption and holds   [Station]
+    Test    Run the repository fixture simulation, then use the physical station to try a missing
+            COM port, an absent required fixture and Stop run. Repeat with the same unit ID.
+    Pass    Simulation is labeled SIMULATION/UNTESTED. Real runs preserve PASS, FAIL, INCOMPLETE or
+            STOPPED, serial, fixture ID, revision, start/finish and per-check times. Retests create
+            distinct TXT/JSON/HTML records.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] F06   Receiving inspection and unpowered screening   [Unit]
+    Test    Match serial and fitted options to the traveler. Inspect polarization, fuses, solder
+            joints, connectors and missing parts. Remove USB, supply and loads, verify discharge,
+            then compare rail-to-ground resistance and fuse continuity with the board map.
+    Pass    Fuses read near shorted-lead resistance. No unexplained low resistance, shorted
+            adjacent rails, bent contacts or assembly discrepancy. Record ohms and inspected board
+            IDs.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: MFG, DASH, FW, SIM, CAD
+
+P / HOST POWER, PROTECTION AND DISTRIBUTION
+
+Use the bare backplane first. Black meter lead at J4.2, 24 V positive at J4.1. Start at 24.0 V and
+0.10 A with USB, cards and loads disconnected. Fit an insulated test lead while discharged before
+probing a small pad. The following DC windows are the project’s first-article screens. Establish
+factory limits from reviewed first articles and measurement uncertainty.
+
+[ ] P01   Input and returns   [Unit]
+    Test    Check continuity J4.2 to J5.2 and J6.2 with power off. At first power measure TP10 to
+            J4.2.
+    Pass    Returns match the drawing. TP10 is positive and agrees with measured J4 voltage. Record
+            voltage, ground resistance and polarity.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P02   Protected 24 V path   [Unit]
+    Test    Measure TP11 or TP1 against J4.2 and compare with TP10 at idle. Check continuity across
+            F1 with power removed.
+    Pass    Protected rail follows input with the expected idle drop. No sustained current limit or
+            unexplained heating. Record both volts and their difference.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P03   12 V buck and J5 outlet   [Unit]
+    Test    Read J5.1 to J5.2 at idle and the fitted host slot’s 12 V contacts at the breakout.
+    Pass    11.4–12.6 V on the named output and slot. Save readings. Verify the other slots in B01.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P04   5 V buck before selection   [Unit]
+    Test    Measure C37 pad 1 against J4.2 with the host powered by J4 only.
+    Pass    4.75–5.25 V. Record volts upstream of U6.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P05   Shared 5 V and J6 outlet   [Unit]
+    Test    Measure TP9 and J6.1 to return on J4 power only.
+    Pass    Both read 4.75–5.25 V. Record both readings.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P06   Host 3.3 V logic   [Unit]
+    Test    Measure TP5 against J4.2 after the shared 5 V rail passes.
+    Pass    3.14–3.47 V. Record idle and loaded values.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P07   Host MCU core   [Unit]
+    Test    Measure TP8 with the stock core-voltage setting and compare to a characterized first
+            article.
+    Pass    Approximately 1.1 V at the default setting. Record the actual value and setting. A
+            numeric production window requires characterization.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P08   Idle current and inrush   [Unit]
+    Test    Measure settled current at J4 with USB unplugged. Capture startup current and repeat
+            after installing each card individually, then each intended pair. Record firmware and
+            sensor population.
+    Pass    CV operation and all rails stay valid. The bare-host planning estimate is 15–40 mA. Use
+            the approved measured envelope for production rejection. Retain current and startup
+            trace per configuration.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P09   Buck loading, ripple and heating   [Qualification]
+    Test    Use electronic loads on J5 and J6 at the intended steady and stepped loads. Measure
+            voltage, ripple, recovery and temperature at the farthest powered card under the
+            intended enclosure conditions.
+    Pass    Each rail and component stays within the approved electrical and thermal limits. Record
+            load, droop, ripple and peak temperature. The 5 V budget through U6 is shared and
+            limited to 2.5 A continuous.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P10   USB-only power and dual-source handover   [Qualification]
+    Test    On the bare host use a protected USB supply/breakout at J7. Observe TP9, TP5, TP10 and
+            J5 with USB only, J4 only and both present. Switch sources with the fixture and monitor
+            input currents and reset.
+    Pass    Correct source supplies the shared 5 V rail according to U6's priority circuit.
+            Inactive inputs stay within reverse-current limits. No unwanted 12/24 V energization.
+            Record transition minima, current direction and any reset against the specified
+            ride-through requirement.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] P11   Input fault protection and rail recovery   [Qualification]
+    Test    Review F1, Q1, gate clamp and TVS population and direction. On a designated engineering
+            sample, use a protected, energy-limited qualification jig for the specified
+            reverse-input, overload and transient envelope.
+    Pass    Protected nodes and loads stay inside approved limits. Isolation or fuse operation
+            matches the fault case. After the prescribed recovery or fuse replacement, repeat
+            P01–P08. Archive traces and component inspection.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: POWER, CURRENT, HOST, MUX
+
+H / HOST CONTROLLER AND BOTH USB SERVICE INTERFACES
+
+For motion J18, apply backplane power. Its USB cable alone does not power the card. Run the
+controller tests once per named socket and capture a separate result for each. Start and finish
+with the firmware image identified on the traveler.
+
+[ ] H01   Host buttons, boot ROM, flash and restart   [Unit]
+    Test    At host J7 hold SW1 BOOT, press/release SW2 RESET, then release BOOT. Copy the selected
+            backplane UF2 to the RP2350 drive. Remove power and restart.
+    Pass    Drive enumerates, accepts the UF2, and the programmed role returns after cold boot and
+            RESET. Record UF2 name/hash and identity.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H02   Motion buttons, boot ROM, flash and restart   [Unit]
+    Test    At powered J18 hold motion SW2 BOOT and press/release SW1 RESET. Flash the motion UF2.
+            Cold boot and reset on the powered backplane.
+    Pass    Correct controller enumerates and retains the image. With nano_card, direct CARD
+            returns FAB1 NANO_CARD. Save the file hash and transcript.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H03   Host D9 user LED   [Guided]
+    Test    Flash backplane_blink to J7 and select Backplane / LED blink. Watch D9 for three
+            complete cycles.
+    Pass    D9 alternates on and off at about 0.5 s per state. Save the observed response or
+            photodetector trace.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H04   Host D10 independent user LED   [New fixture]
+    Test    On a bare host use a diagnostic that toggles GPIO33 and GPIO34 independently. Observe
+            D10 and D9 both ways.
+    Pass    GPIO33 changes only D10 and GPIO34 only D9. Record four observed output states. The
+            supplied blink image drives D9 only.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H05   Motion D3 user LED   [Guided]
+    Test    Flash motion_blink at powered J18 and select Motion / LED blink.
+    Pass    D3 alternates on and off at about 0.5 s per state for three cycles. Save observation or
+            optical trace.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H06   Power indicators   [Unit]
+    Test    With J4 powering the host, observe host D1 (protected 24 V), D3 (12 V), D5 (5 V buck)
+            and D6 (3.3 V) alongside their DMM readings. Add each sputtering card and observe its
+            local D1.
+    Pass    Each indicator follows its own rail as that rail appears and goes away. Log each LED
+            and rail. Controller user LEDs are covered separately.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H07   Host USB device data and reversible plug   [Dashboard]
+    Test    Flash backplane_serial. At J7 run Backplane / serial heartbeat in each USB-C plug
+            orientation. Use the board's port after each enumeration.
+    Pass    Both runs show FAB backplane J7 with consecutive counts. Save both reports and cable
+            ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H08   Motion USB device data and VBUS sense   [Dashboard + bench]
+    Test    Repeat Motion / serial heartbeat at powered J18 in both plug orientations. With
+            backplane power present, verify the VBUS-sense divider changes state on
+            insertion/removal. Use its PCB reference and a high-impedance meter.
+    Pass    Both runs show FAB motion J18 with advancing counts. VBUS sense changes between valid
+            logic states and stays within MCU input limits. Save the two reports and sense
+            voltages.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H09   SWD programming and recovery on both controllers   [Bench]
+    Test    Use the keyed adapter for each board. Host J9 is 1 SWCLK, 2 GND, 3 SWDIO. Motion J2 is
+            1 3.3 V sense, 2 SWDIO, 3 GND, 4 SWCLK, 5 RUN. Power the target as designed. Identify,
+            halt, resume and verify the diagnostic image.
+    Pass    Probe identifies the intended target and readback matches the image. Run/heartbeat
+            resumes after detach and reset. Save both debug logs.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] H10   Clock, reset and external flash margin   [Qualification]
+    Test    On each MCU, measure clock through a qualified monitor or buffered clock output. Check
+            reset release and supply ramp. On a dedicated test unit exercise the 16 MiB flash
+            address range with the flash manufacturer's program/readback method, then restore the
+            release image.
+    Pass    Clock/startup/reset meet the design settings. No address alias, readback error or lost
+            contents after power cycle. Save both logs, timing and restored firmware IDs.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: FLASH, DEBUG, HOSTPCB, MOTION, FW
+
+B / THREE EXPANSION SLOTS AND SHARED BUSES
+
+Use the numbered, keyed DIN96 breakout. Record a result by slot and contact in the fixture’s pin
+report. Power down between configurations. Only a dedicated single-master expansion test may drive
+the host SPI0 pins. With motion installed, the motion controller owns SPI0.
+
+[ ] B01   All 288 DIN contacts, power, returns and reserved positions   [New fixture]
+    Test    Map every contact on J1, J2 and J3 against the PCB/netlist using a mating breakout.
+            Check continuity, unexpected pairwise connections and isolation of NC positions while
+            unpowered. Power up and load each rail group separately at the breakout.
+    Pass    For all 3 × 96 positions, the recorded net or NC agrees. Power/GND contacts carry the
+            intended rail and acceptable loaded drop. C19 is NC on every slot. Save pin-by-pin
+            results including skipped contacts as open.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] B02   Both SPI buses and all chip selects at all three slots   [New fixture]
+    Test    On bare host with only a dedicated responder, send a known pattern and its complement
+            over SPI0 and SPI1. Exercise CS1, CS2 and CS3 independently on each slot. Verify CLK,
+            MOSI and MISO at the far end.
+    Pass    All 18 bus/slot/select combinations return the expected ID and payload. Only the
+            selected responder drives MISO. Record per-select results and timing at the qualified
+            clock.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] B03   I²C0 and I²C1 at every slot   [New fixture]
+    Test    At each slot use a known I²C target on one bus at a time. Write and read a changing
+            register. Observe idle high, START, address, ACK, data and STOP. Repeat on the other
+            bus.
+    Pass    Six bus/slot combinations pass the transaction without a response on the other bus.
+            High/low levels and rise time meet the specified speed. Save six traces or fixture
+            records.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] B04   J1 and J2 UARTs and J3 isolation   [New fixture]
+    Test    Use a bidirectional logic-level fixture on J1 UART0 and J2 UART1. Send independent
+            known data and verify TX/RX directions using A20/C20. Check J3 A20/C20 unpowered.
+    Pass    Both UARTs echo exact data in both directions and stay independent. Both J3 pins remain
+            NC. Save results per slot.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] B05   Nine slot-specific AUX signals   [New fixture]
+    Test    Toggle and sense one net at a time with a current-limited 3.3 V fixture. Exercise J1
+            AUX1–3, J2 AUX4–6 and J3 AUX7–9 in both supported GPIO directions. Monitor neighboring
+            and reserved positions.
+    Pass    Each intended pin alone changes state and is read back correctly. Other local signals
+            stay idle. No response at reserved AUX10. Save the nine-line walking-bit log.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] B06   SPI0 ownership across boot, reset and update   [Qualification]
+    Test    With nano_host and nano_card fitted, use high-impedance logic probes on host GPIO16–21,
+            the selects and MISO. Check host pin direction/pulls with debug readback through reset
+            and image startup.
+    Pass    Host pins remain inputs with pulls disabled where firmware controls them. Motion alone
+            clocks the bus, selects idle high, at most one is low, and nonselected sensors release
+            MISO. Save startup and transaction captures.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] B07   Alternate supported motion/encoder slot population   [Qualification]
+    Test    For a product using motion in J2, build nano_host with MOTION_IN_J2 enabled. Repeat
+            CARD, TOOL and encoder checks. Test the splitter in each remaining slot claimed by the
+            product.
+    Pass    Independent UART, I²C and all three encoder responses pass in every claimed placement.
+            Record slot map and build hash. Standard kit assumes motion J1 and splitter J3.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: PIN, PINS, BUS, CARD, ARCH
+
+M / MOTION CONTROLLER, SENSOR INPUTS AND ENCODER SPLITTER
+
+Standard build uses motion in host J1 and the shallow DIN splitter in J3. The optional rotation
+sensor is on motion J12. Fit uncoupled magnets for isolation tests; coupled stage movement can
+legitimately move more than one joint. For M05–M12 use Motion and encoders with Additional tests
+where specified.
+
+[ ] M01   Motion rail, branches and fuses   [Unit]
+    Test    With actuators unplugged check F1/F2 unpowered. Relative to TP3/TP4 record TP1, F1.2,
+            TP2, both ends of F2 and L2.2.
+    Pass    TP1 and F1.2 4.75–5.25 V, TP2 3.14–3.47 V, F2 both ends 11.4–12.6 V, L2.2 about 1.1 V
+            at default. Each fuse has continuity. Save all readings.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M02   Splitter regulator and each sensor supply   [Unit]
+    Test    Measure TP1 and TP2 relative to TP3/4. On J1, J2 and J3 individually measure pin 6
+            against pin 1 on a keyed PH6 pigtail. Repeat with qualified sensors.
+    Pass    TP1 4.75–5.25 V, TP2 and every sensor feed 3.14–3.47 V. All three returns have
+            continuity. Record free and loaded values per port.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M03   Motion tool and sensor harnesses   [Unit]
+    Test    Ring out motion J3–5, J12–19 and the splitter’s three PH6 cables against the connector
+            table. Check J12 power/ground on 1/6, opposite the splitter’s 6/1. Verify J13, J15 and
+            J19 logic supply and return at the load.
+    Pass    Every populated pin and winding pair matches the table, with no swapped supply, signal
+            or shield. Record cable IDs, continuity, sensor rail voltages and actual coil pair
+            resistance.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M04   Direct service port and input telemetry   [Dashboard]
+    Test    Use Motion / service port on powered J18 with nano_card. Read direct CARD and INPUTS
+            before moving the PC to J7.
+    Pass    Direct role is FAB1 NANO_CARD. Endstop is binary and both ADC values are 0–4095. Save
+            the direct-port report.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M05   Slot serial and tool register read   [Dashboard]
+    Test    Flash nano_host on J7 and nano_card on J18. Return PC to J7. Run Motion and encoders
+            and inspect the UART and I²C rows separately.
+    Pass    CARD returns FAB1 NANO_CARD over the 921600-baud slot UART. TOOL returns TOOL 1 3 via
+            the 0x10 target on I²C0. Both checks pass independently.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M06   Endstop input J13   [Guided]
+    Test    Release, press and release the switch. Use the nano suite for the first two states and
+            INPUTS for the return. If a harness is fitted, actuate its physical switch.
+    Pass    The endstop bit changes on actuation and returns to its initial state on release.
+            Record all three states and the physical active polarity.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M07   Temperature analog input J15   [Guided]
+    Test    Use nano Additional tests with heater unplugged. Apply DMM-verified 0.400 V and 1.180 V
+            to J15.5 relative to J15.4.
+    Pass    Reconstructed input is within 0.050 V of each target, approximately 496 and 1464
+            nominal counts. Save both fixture readings, ADC counts and errors.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M08   12 V supply sense   [Guided]
+    Test    Measure the fused motor branch with a DMM. Run the nano input test and compare the ADC
+            value converted using the fitted 100 kΩ/22 kΩ divider.
+    Pass    Branch is 11.4–12.6 V and each reconstructed voltage agrees with the meter within 0.5
+            V. Save counts, meter reading and residual.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M09   Encoder 1 on splitter J1   [Guided]
+    Test    Move only the magnet at splitter J1. Read all four encoders before and after with the
+            full nano fixture. For the three-port link check fit its three independent sensors.
+    Pass    Channel 1 changes by at least 2048 counts on the 21-bit circle. Other fitted channels
+            change by less than 1024 counts in the full suite. CRC and sensor-status checks pass.
+            Save before/after counts.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M10   Encoder 2 on splitter J2   [Guided]
+    Test    Move only the magnet at splitter J2. Read all four encoders before and after with the
+            full nano fixture. For the three-port link check fit its three independent sensors.
+    Pass    Channel 2 changes by at least 2048 counts on the 21-bit circle. Other fitted channels
+            change by less than 1024 counts in the full suite. CRC and sensor-status checks pass.
+            Save before/after counts.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M11   Encoder 3 on splitter J3   [Guided]
+    Test    Move only the magnet at splitter J3. Read all four encoders before and after with the
+            full nano fixture. For the three-port link check fit its three independent sensors.
+    Pass    Channel 3 changes by at least 2048 counts on the 21-bit circle. Other fitted channels
+            change by less than 1024 counts in the full suite. CRC and sensor-status checks pass.
+            Save before/after counts.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M12   Encoder 4 on motion J12   [Guided]
+    Test    Move only the magnet at motion J12. Read all four encoders before and after with the
+            full nano fixture. For the three-port link check fit its three independent sensors.
+    Pass    Channel 4 changes by at least 2048 counts on the 21-bit circle. Other fitted channels
+            change by less than 1024 counts in the full suite. CRC and sensor-status checks pass.
+            Save before/after counts.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M13   Encoder direction, angle scale, wrap and cable margin   [Qualification]
+    Test    Use a calibrated rotary fixture on each input. Move a known signed angle, cross zero
+            both ways and repeat with the longest intended harness. Capture clock, selected MISO
+            and errors at the operating speed.
+    Pass    Direction, scale and wrapped error meet the assembly drawing on each joint. No
+            unintended select or CRC/status error over the qualified sample count. Start at 1 MHz
+            mode 3. Qualify any higher claimed speed separately.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] M14   Output inhibit at startup, reset and loss of control   [Bench + qualification]
+    Test    With only dummy loads attached, monitor all enable groups through power-up, controller
+            resets and service/host disconnect. Run OFF while idle and after a pulse. Apply a
+            rejected command at the host port.
+    Pass    No unintended energization. Each bounded fixture pulse ends and outputs return off. An
+            invalid or host-proxied fixture command cannot create a new pulse. Save enable and load
+            traces; qualify fault response again under operating firmware.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: MOTION, CONN, BUS, NANOCODE, DASH, SUITES
+
+O / EVERY MOTION AND TOOL OUTPUT
+
+PC to powered motion J18. Select Motion / service port → Additional tests, or run the outputs
+suite. Remove all real actuators. With power disconnected, fit a 100 Ω, 5 W load to each of ten
+power-output pairs and 10 kΩ to each J19 logic output. Fit the correct J17 cutoff. Use a
+differential probe, or ground both scope probes at board GND and subtract channels. Keep ground
+clips off driven bridge pins. These are the existing runner’s ±15% amplitude, 90–115 ms width and
+±0.25 V idle windows.
+
+[ ] O01   Output 1A+   [Guided]
+    Test    In outputs, arm a single-shot capture at J3.4 / J3.3 (positive probe / negative probe).
+            Confirm the 1A+ step.
+    Pass    Signed flat top 10.2 to 13.8 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O02   Output 1A-   [Guided]
+    Test    In outputs, arm a single-shot capture at J3.4 / J3.3 (positive probe / negative probe).
+            Confirm the 1A- step.
+    Pass    Signed flat top -13.8 to -10.2 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O03   Output 1B+   [Guided]
+    Test    In outputs, arm a single-shot capture at J3.1 / J3.2 (positive probe / negative probe).
+            Confirm the 1B+ step.
+    Pass    Signed flat top 10.2 to 13.8 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O04   Output 1B-   [Guided]
+    Test    In outputs, arm a single-shot capture at J3.1 / J3.2 (positive probe / negative probe).
+            Confirm the 1B- step.
+    Pass    Signed flat top -13.8 to -10.2 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O05   Output 2A+   [Guided]
+    Test    In outputs, arm a single-shot capture at J4.4 / J4.3 (positive probe / negative probe).
+            Confirm the 2A+ step.
+    Pass    Signed flat top 10.2 to 13.8 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O06   Output 2A-   [Guided]
+    Test    In outputs, arm a single-shot capture at J4.4 / J4.3 (positive probe / negative probe).
+            Confirm the 2A- step.
+    Pass    Signed flat top -13.8 to -10.2 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O07   Output 2B+   [Guided]
+    Test    In outputs, arm a single-shot capture at J4.1 / J4.2 (positive probe / negative probe).
+            Confirm the 2B+ step.
+    Pass    Signed flat top 10.2 to 13.8 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O08   Output 2B-   [Guided]
+    Test    In outputs, arm a single-shot capture at J4.1 / J4.2 (positive probe / negative probe).
+            Confirm the 2B- step.
+    Pass    Signed flat top -13.8 to -10.2 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O09   Output 3A+   [Guided]
+    Test    In outputs, arm a single-shot capture at J5.4 / J5.3 (positive probe / negative probe).
+            Confirm the 3A+ step.
+    Pass    Signed flat top 10.2 to 13.8 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O10   Output 3A-   [Guided]
+    Test    In outputs, arm a single-shot capture at J5.4 / J5.3 (positive probe / negative probe).
+            Confirm the 3A- step.
+    Pass    Signed flat top -13.8 to -10.2 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O11   Output 3B+   [Guided]
+    Test    In outputs, arm a single-shot capture at J5.1 / J5.2 (positive probe / negative probe).
+            Confirm the 3B+ step.
+    Pass    Signed flat top 10.2 to 13.8 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O12   Output 3B-   [Guided]
+    Test    In outputs, arm a single-shot capture at J5.1 / J5.2 (positive probe / negative probe).
+            Confirm the 3B- step.
+    Pass    Signed flat top -13.8 to -10.2 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O13   Output RA+   [Guided]
+    Test    In outputs, arm a single-shot capture at J14.1 / J14.2 (positive probe / negative
+            probe). Confirm the RA+ step.
+    Pass    Signed flat top 4.25 to 5.75 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O14   Output RA-   [Guided]
+    Test    In outputs, arm a single-shot capture at J14.1 / J14.2 (positive probe / negative
+            probe). Confirm the RA- step.
+    Pass    Signed flat top -5.75 to -4.25 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O15   Output RB+   [Guided]
+    Test    In outputs, arm a single-shot capture at J14.3 / J14.4 (positive probe / negative
+            probe). Confirm the RB+ step.
+    Pass    Signed flat top 4.25 to 5.75 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O16   Output RB-   [Guided]
+    Test    In outputs, arm a single-shot capture at J14.3 / J14.4 (positive probe / negative
+            probe). Confirm the RB- step.
+    Pass    Signed flat top -5.75 to -4.25 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O17   Output HT+   [Guided]
+    Test    In outputs, arm a single-shot capture at J15.1 / J15.2 (positive probe / negative
+            probe). Confirm the HT+ step.
+    Pass    Signed flat top 4.25 to 5.75 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O18   Output VC+   [Guided]
+    Test    In outputs, arm a single-shot capture at J16.1 / J16.2 (positive probe / negative
+            probe). Confirm the VC+ step.
+    Pass    Signed flat top 4.25 to 5.75 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O19   Output T1+   [Guided]
+    Test    In outputs, arm a single-shot capture at J19.2 / J19.1 (positive probe / negative
+            probe). Confirm the T1+ step.
+    Pass    Signed flat top 2.805 to 3.795 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O20   Output T2+   [Guided]
+    Test    In outputs, arm a single-shot capture at J19.3 / J19.1 (positive probe / negative
+            probe). Confirm the T2+ step.
+    Pass    Signed flat top 2.805 to 3.795 V, 90–115 ms, then |idle| ≤0.25 V. Record signed volts,
+            width, idle volts and trace ID.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O21   Independent heater cutoff J17   [Bench]
+    Test    Keep a resistor on J15. With a functional cutoff fitted, verify HT+ once closed and
+            once in the open/tripped condition. Remove power before reconfiguring it.
+    Pass    Closed passes the HT+ pulse test. Open gives no measurable heater-load voltage under
+            command. Record both traces, cutoff part and meter resolution.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] O22   PWM modulation and flyback under representative load   [Qualification]
+    Test    After static pulse checks, use the applicable operating or engineering image and
+            characterized dummy/representative loads. Sweep specified PWM duty and frequency on J19
+            and each claimed modulated driver. Capture switching transients, including the J16
+            vacuum flyback path.
+    Pass    Frequency, duty, polarity, idle, turn-off transient and current meet the approved
+            load/driver specification. Attach waveforms and thermal readings. Stock 100 ms pulses
+            establish static switching only.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: MOTION, SUITES, SCOPE
+
+S / SPUTTERING PUMP, GAUGE, MATCHER AND ALICAT CARDS
+
+Place pump/gauge in host J1 and Alicat in J2. Use the numbered breakouts in the sputtering guide.
+Keep RF inhibited and process gas isolated for electronics tests. PC connects to host J7. Pump-card
+J4 is a USB host for the matcher. The two DB9s carry protected 24 V on pin 7 and data on pin 5.
+
+[ ] S01   Pump/gauge power and connector mapping   [Unit]
+    Test    With the gauge absent, check J2.4 to power return J2.3, C1.1 and C2.1. Ring out
+            separate analog signal J2.2 and analog return J2.1 on the disconnected harness. Check
+            pump J3 pins 1 B, 2 A, 3 reference, 4 NC.
+    Pass    J2.4 follows protected 24 V, C1.1 is 4.75–5.25 V, C2.1 is 3.14–3.47 V. Gauge signal and
+            return reach the intended contacts. J3 carries no pump supply. Save pin map and
+            voltages.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S02   Alicat supply, both powered DB9s and shields   [Unit]
+    Test    Check local C1.1/C2.1 against J2.8. At J2 and J3 separately verify 3 TX, 5 RX, 7
+            protected +24 V, 8/9 ground, shell ground and 1/2/4/6 NC. Use breakouts with
+            instruments unplugged.
+    Pass    C1.1 is 4.75–5.25 V and C2.1 is 3.14–3.47 V. Both pin-7 readings match the protected
+            rail. Every assigned/NC contact agrees with the drawing. Record both port results.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S03   Host identity and gauge converter communication   [Dashboard]
+    Test    With sputter_host on J7 run Sputter / bench fixture. Read ID and ADC before applying a
+            reference.
+    Pass    Host returns FAB1 SPUTTER. I²C0 reaches the differential ADS1115 at 0x48 and returns a
+            valid signed conversion. Save reply and raw count; conversion accuracy is checked
+            below.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S04   Gauge analog chain at 0.00 V   [Guided]
+    Test    Select Sputter / bench fixture → Additional tests. Disconnect the gauge, wire the
+            isolated source per the guide, positive to J2.2 and return to J2.1 with the prescribed
+            single reference to J2.3. Measure 0.00 V at the terminal.
+    Pass    Four reconstructed readings agree with the measured reference within the larger of 25
+            mV and 1%. Nominal raw count is 0. Save reference volts, four readings and residuals.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S05   Gauge analog chain at 3.20 V   [Guided]
+    Test    Select Sputter / bench fixture → Additional tests. Disconnect the gauge, wire the
+            isolated source per the guide, positive to J2.2 and return to J2.1 with the prescribed
+            single reference to J2.3. Measure 3.20 V at the terminal.
+    Pass    Four reconstructed readings agree with the measured reference within the larger of 25
+            mV and 1%. Nominal raw count is 8000. Save reference volts, four readings and
+            residuals.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S06   Gauge analog chain at 6.80 V   [Guided]
+    Test    Select Sputter / bench fixture → Additional tests. Disconnect the gauge, wire the
+            isolated source per the guide, positive to J2.2 and return to J2.1 with the prescribed
+            single reference to J2.3. Measure 6.80 V at the terminal.
+    Pass    Four reconstructed readings agree with the measured reference within the larger of 25
+            mV and 1%. Nominal raw count is 17000. Save reference volts, four readings and
+            residuals.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S07   Pump RS-485 transmit, receive and turn-around   [Dashboard + bench]
+    Test    Use an independent RS-485 fixture on J3 B/A/reference or a TC 110 in local control.
+            Request P309 at address 001, default 9600 8N1. Scope the last stop bit and GP40
+            direction release.
+    Pass    The addressed P309 reply carries the expected speed in Hz and a valid checksum. The
+            driver releases the pair before the reply. Save expected/actual speed, frame and scope
+            trace.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S08   Alicat argon TX/RX and physical assignment   [Dashboard]
+    Test    Connect a true RS-232 responder through the labeled DB9 J2 breakout. Use unit A at the
+            configured rate (stock 19200 8N1). Poll only the argon line on hardware UART1, with the
+            other endpoint distinguishable.
+    Pass    Reply has the correct ID, finite numeric telemetry and gas label Ar. It comes from J2
+            only. Save request, expected fixture response and returned frame.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S09   Alicat oxygen TX/RX and physical assignment   [Dashboard]
+    Test    Connect a true RS-232 responder through the labeled DB9 J3 breakout. Use unit A at the
+            configured rate (stock 19200 8N1). Poll only the oxygen line on PIO UART, with the
+            other endpoint distinguishable.
+    Pass    Reply has the correct ID, finite numeric telemetry and gas label O2. It comes from J3
+            only. Save request, expected fixture response and returned frame.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S10   Matcher USB-C VBUS, CC and current limit   [Unit + qualification]
+    Test    At unoccupied pump-card J4 measure C8.1 and breakout VBUS with both connector
+            orientations. Verify CC source behavior at CC1/CC2. On an engineering unit exercise the
+            AP22652 with a controlled electronic load using its fitted ILIM resistor and approved
+            range.
+    Pass    Unloaded VBUS 4.75–5.25 V. Both orientations detect the intended sink. Loaded
+            regulation, limiting and recovery meet the agreed envelope. Save VBUS/current traces.
+            The switch enable is hardwired; its overcurrent flag is unconnected.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S11   Matcher USB host, freshness and reconnect   [Dashboard]
+    Test    Flash matcher_host on backplane J7. Fit an RF-disabled CDC matcher or protocol fixture
+            to pump-card J4. Select Matcher USB. Repeat with the plug reversed and after reconnect,
+            then restore sputter_host.
+    Pass    Two valid VSWR_CSV frames with a forward tick difference greater than 0 and below 30000
+            in each run. Stale or malformed telemetry fails. Save frames, orientation and restored
+            host identity.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S12   Real gauge and pressure scale   [Commissioning]
+    Test    Using Sputter / installed gauge → Additional tests, compare the MPT 200 AR voltage and
+            reported hPa with an independent vacuum reference across the claimed range. Check a
+            simulated open or out-of-range input.
+    Pass    For this gauge, 6.80 V corresponds nominally to 1 hPa and 6.20 V to 0.1 hPa. Readings
+            meet the approved calibration tolerance. Out-of-range/disconnected input cannot be
+            accepted as a valid vacuum. Save reference, residuals and fault record.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S13   Installed pump and both actual MFCs   [Commissioning]
+    Test    In read-only mode compare the pump speed and both MFC identities, configured gases,
+            units and readings against their front panels or independent references. Use the
+            installed-gauge suite with RF and process gas inhibited.
+    Pass    Each reading tracks its own instrument within its accuracy and timing requirement,
+            including zero where applicable. Archive serials, frame formats and paired local/remote
+            readings. Flow calibration needs an independent flow standard.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S14   Instrument failures and isolation   [Bench]
+    Test    With outputs inhibited, prepare a disconnected endpoint or bad responder one case at a
+            time. Try absent pump, bad pump checksum, wrong gas ID, missing MFC, invalid gauge
+            reference, absent matcher and repeated matcher tick. Restore the normal fixture after
+            each case.
+    Pass    Correct path reports failure, invalid reading, timeout or blocked status. Other
+            independent paths still report their own result. Restoring the endpoint restores valid
+            data. Save one fault and recovery pair per case.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S15   Offline pressure-control replay   [Software]
+    Test    Run pressure_replay.py on recorded seconds,gauge_volts data. Include ten steady 2 s
+            samples, an in-deadband target, a step outside deadband, sustained error that reaches a
+            configured cap, a time gap and an invalid voltage.
+    Pass    CSV shows settling, deadband and bounded proposals matching a separately calculated
+            reference. Bad timing/voltage is rejected. Archive input/output and command line. This
+            test runs entirely offline.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] S16   Matcher telemetry values against a reference   [Commissioning]
+    Test    Feed a known telemetry sequence to pump-card J4, then compare a live, RF-inhibited
+            matcher's reported values and flags with its own logging interface under the same
+            conditions.
+    Pass    Each reported field, numeric scale, status bit and timestamp agrees with the known
+            frames or the instrument reference. Archive paired source/host records. Frame freshness
+            alone does not establish measurement accuracy.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: SPUTTER, SPUTPCB, ALIPCB, CARD, DASH, SUITES, EMUL, ADC
+
+A / OPERATING FIRMWARE AND END-TO-END MACHINE FUNCTIONS
+
+Use the system’s claimed product configuration. Read-only stage tests can run now. Items marked
+Open need a released implementation, a measurable specification or both. Assign an owner and keep
+an applicable item open until the installed system has supplied evidence.
+
+[ ] A01   XYZ bridge and reported pose   [Dashboard]
+    Test    Load xyz_bridge on J7 and cmu_xyz on motion. Use CMU / XYZ bridge with drive disabled.
+            Query M50, then M51 while moving the uncoupled joint-0 sensor as prompted. Repeat per
+            joint using a manual M51 comparison.
+    Pass    M50 returns finite X/Y/Z plus ok. M51 returns all three joint records plus ok. The
+            automated joint-0 change is ≥2048 raw counts. Independently moved joints 1 and 2 change
+            on their own rows. Save transcript.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A02   Drive inhibit and independent stop   [Bench + commissioning]
+    Test    With dummy loads, confirm the stock drive-disabled CMU build keeps enable inactive and
+            that M18 leaves it inactive. Qualify the installed machine stop, communication loss and
+            processor-reset responses using the approved no-load test before motion trials.
+    Pass    Output enable and physical stop behavior match the approved stop state and time. No
+            unintended restart after clearing the event. Save output/stop traces. Serial command
+            acknowledgement alone is insufficient.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A03   Per-joint calibration, persistence and homing   [Open]
+    Test    On the commissioned stage compare each encoder's reference, direction, calibration
+            table and home position with independent marks/metrology. Repeat after a power cycle;
+            try missing/invalid calibration and failed home sensing under the site's test
+            procedure.
+    Pass    Each joint retains valid calibration, reaches its specified home tolerance, and handles
+            invalid data or timeout in the prescribed state. Record tolerances, measured offsets
+            and fault behavior.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A04   XYZ accuracy, return error, travel and repeatability   [Open]
+    Test    Measure actual X, Y and Z with independent displacement metrology at representative
+            positions, both approach directions and repeated returns. Include travel limits,
+            payload and approved operating speeds.
+    Pass    Every axis meets signed positioning, repeatability and travel requirements with the
+            identified load. Record commanded vs measured positions, maximum error and repeats. The
+            repository supplies no released positioning tolerance.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A05   Rotation, homing and endstop handling   [Open]
+    Test    With a qualified rotation drive, exercise both directions, homing, approach to the J13
+            switch, a missing switch and stall response using the approved mechanism test.
+            Independently measure angle and current.
+    Pass    Direction, home angle, stop response, repeatability and current meet released
+            requirements. Capture angle, current and fault response. Bench images establish only
+            the underlying I/O.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A06   Complete tool command/status protocol   [Open]
+    Test    With the released tool firmware, exercise each specified I²C command/register, state
+            transition, parameter boundary, invalid command and recovery. Compare actuator/sensor
+            behavior with an independent fixture.
+    Pass    Every protocol item has an expected response and observed physical state, including
+            rejection and safe stop. The bench register test covers only version 1 and stopped
+            state 3.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A07   Heater regulation and independent overtemperature response   [Open]
+    Test    On the qualified thermal fixture verify the fitted sensor curve with independent
+            thermometry. Test setpoint tracking, sensor open/short, thermal cutoff and recovery at
+            approved operating conditions.
+    Pass    Temperature error, overshoot, cutoff trip, de-energization and reset satisfy the
+            released thermal limits. Save traces and cutoff part ID. Do not credit J15 resistor
+            pulses as a thermal-system pass.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A08   Vacuum tool and combined motion/tool load   [Open]
+    Test    On the qualified tool assembly separately run pickup, hold, release and a blocked/fault
+            case. Monitor vacuum with an independent sensor and 5 V current during
+            pump/rotation/heater combinations and cold start.
+    Pass    Vacuum level, release time, load current and temperature stay within the signed product
+            envelope. Combined 5 V demand has margin below U6’s shared ceiling. Save pressure,
+            current and duty traces.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A09   Evacuation, vent sequencing and interlock state machine   [Open]
+    Test    Exercise the released controller against a chamber simulator. Traverse each allowed
+            sequence, abort, sensor loss, interlock trip and restart, including transitions where
+            pressure is the decision input.
+    Pass    Each transition, timeout, command inhibit and restart matches the approved state table.
+            Compare measured pressure and target in consistent units. Archive the time-stamped
+            event trace.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A10   Pump write path and feedback   [Open]
+    Test    Use the released pump-control firmware and a pump emulator. Request approved start,
+            speed change and stop cases, then stale or absent feedback while commands are inhibited
+            by the simulator.
+    Pass    Addressed commands, acknowledgements, actual-speed feedback and fault handling match
+            the released protocol and timing requirements. Save commanded and independently
+            observed states.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A11   Argon and oxygen flow setpoint execution   [Open]
+    Test    On a process-isolated simulator command a distinct permitted setpoint on each physical
+            line. Try zero, limits, rejected values, a swapped identity and lost feedback.
+            Commission actual flow separately with a reference.
+    Pass    Only the selected port receives its correct setpoint and units. Feedback and inhibits
+            meet signed limits, and rejected values produce no unintended delivery. Save one
+            command/readback and fault record per gas.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A12   Live pressure regulation   [Open]
+    Test    Use a simulated process first. Apply target changes and disturbances with the released
+            live controller. Compare measured pressure, proposed/issued flow and limit handling
+            with independent reference traces.
+    Pass    Stability, settling time, error, actuator bounds and loss-of-feedback response meet
+            released requirements. Archive target and measured pressure versus time. Offline replay
+            covers only the proposal algorithm.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A13   Concurrent instrument operation under shipping firmware   [Open]
+    Test    If simultaneous pump, gauge, gas and matcher operation is claimed, run all with the
+            same shipping host image and independently timestamp traffic during
+            disconnect/reconnect of each endpoint.
+    Pass    Every claimed endpoint remains fresh at its approved rate. A fault on one path cannot
+            masquerade as valid data on another. Separate sputter_host and matcher_host runs
+            establish only individual paths.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] A14   Installed tool process performance   [Commissioning]
+    Test    If the delivered product includes a complete RF sputtering tool, reference its separate
+            witnessed chamber acceptance procedure and run record. Include pressure stability,
+            gas-flow references, RF interlock behavior and the contracted deposition metric.
+    Pass    The installed tool meets its signed process limits with identified instruments, recipe
+            and witnesses. Keep the chamber record linked to the electronics serials. Mark N/A with
+            scope if supplying boards only.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: MOTION, HWC, STAGE, FW, SPUTTER, REPLAY
+
+E / ENCLOSURE, INSTALLATION AND SERVICE ACCESS
+
+The published PETG and acrylic enclosures model the motion configuration. Run the case-specific row
+only for a fitted or claimed enclosure. A sputtering enclosure requires its own fit record if
+supplied.
+
+[ ] E01   Printed PETG case and four card keepers   [Unit / option]
+    Test    Use the insert coupon and actual parts. Assemble base, four standoffs, washers, keyed
+            keepers, gates and lid. Seat motion in J1 and splitter in J3.
+    Pass    Correct boards seat evenly and stand square. Inserts hold, keepers retain without
+            flexing the PCB, and screw ends clear copper. Record case revision, first-article
+            dimensions and assembly photographs.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] E02   Laser-cut acrylic case   [Unit / option]
+    Test    Test the coupon with the actual stock and kerf. Assemble the twelve panels, corner
+            blocks, standoffs, keepers, washers, gates and feet. Fasten the lid with harnesses
+            installed.
+    Pass    Tabs, screws, gland and keeper bars fit without stress or cracks. Board and harness
+            clear the lid, screw heads clear the bench, and cards seat fully. Save stock thickness,
+            dimensions and photos.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] E03   DC strain relief, tool and encoder harnesses   [Unit / option]
+    Test    Fit the actual DC jacket in its gland. Route sleeved tool and encoder bundles into
+            their separate gates with ties. Close the case and apply the product's approved
+            cable-retention check.
+    Pass    External cable load is taken by the gland/ties. No board plug moves, wire pinches or
+            insulation damage. Tool bundle fits 17 mm cradle, encoder bundle 13 mm. Record measured
+            sizes and pull/inspection results.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] E04   Service access and USB plug seating   [Unit / option]
+    Test    With real cables, insert the host J7 and recessed motion J18 plugs fully. Check
+            BOOT/RESET and SWD service access per the assembly sequence. Remove and reseat each
+            unplugged card with power off.
+    Pass    Each controller enumerates in the assembled case, retainers release, and cards can be
+            serviced without forcing connectors or disturbing unrelated wiring. Save enumeration
+            and fit observations.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] E05   Closed-case thermal and electrical stability   [Qualification]
+    Test    Run each claimed enclosed configuration under the specified ambient, duty and maximum
+            combined load. Monitor hotspots, rails, USB and bus traffic with the lid fitted and
+            vents unobstructed.
+    Pass    Temperature, rail drift, communication error rate and resets stay within signed limits
+            for the qualification run. Save ambient, duration, current, temperature curves and any
+            error counters.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: CASE, FIT, MFG, ORIENT
+
+R / SYSTEM RELIABILITY, RESTORATION AND SIGN-OFF
+
+Run the per-unit steps on each applicable unit. Link design-qualification records by design,
+firmware, harness and enclosure revision. Document the observation count, environment, duration and
+accepted limits before using characterization as a production gate.
+
+[ ] R01   Partial power and orderly recovery   [Qualification]
+    Test    With an instrumented fixture, exercise the supported supply/USB connection orders,
+            controlled brownout, independent host/card resets and disconnected peripherals. Observe
+            rails, reset, enable outputs and unique device identity through recovery.
+    Pass    No unintended back-power or output drive. No stale reading accepted as new. The
+            appropriate controller re-enumerates and a clean run passes after recovery. Record
+            worst-case waveform and recovery time against the specification.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] R02   Communications endurance and intermittent connections   [Qualification]
+    Test    Repeat real traffic under representative loading with final harness lengths: motion
+            UART/I²C and all encoders, then sputter ADC, pump, two MFCs and matcher in their proper
+            roles. Log transaction counts, CRC/timeout counts and resets.
+    Pass    Counts and error rate meet the agreed sample size and acceptance limit. Recovery is
+            recorded for each timeout. Save counts by path, firmware role, population and duration.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] R03   External-interface protection and environmental margin   [Qualification]
+    Test    Identify the product's specified USB/contact ESD, transient, temperature and handling
+            environments. Have a qualified lab apply the approved qualification plan to
+            representative assemblies; repeat the affected electrical tests afterward.
+    Pass    No damage, unsafe output or drift beyond the signed criteria. Attach pre/post
+            functional records and the qualification report. A clean USB loopback alone cannot
+            establish ESD or compliance.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] R04   Restore the intended shipping configuration   [Unit]
+    Test    Remove fixtures with power off. Restore the recorded delivery image to each MCU.
+            Reconnect the intended configuration, cold boot, check identity and idle outputs, then
+            save the final record.
+    Pass    Unit and fixture IDs, image hashes, board/slot map, date/time and recovery match the
+            traveler. No surrogate firmware or simulated report is used as shipping evidence.
+    Result __________  Evidence / measured value _____________________________________
+
+[ ] R05   Review coverage and disposition   [Unit / release]
+    Test    List required IDs for this unit, linked qualification reports, results, witness and
+            evidence references. Identify incomplete tests, open product requirements and
+            rework/retests individually.
+    Pass    Release only when all applicable tests pass with physical evidence and release limits
+            are approved. Any applicable FAIL, missing evidence or unresolved open requirement puts
+            the unit on HOLD. N/A needs an option/scope reason.
+    Result __________  Evidence / measured value _____________________________________
+
+Sources: DASH, FW, CURRENT, MFG, VALID
+
+FINAL DISPOSITION
+PASS ___    FAIL ___    OPEN / UNTESTED ___    N/A with reason ___
+Outstanding IDs / owner / next action ________________________________________________
+Linked physical qualification reports _______________________________________________
+Disposition: HOLD / RELEASE for the stated configuration ______________________________
+Reviewer / signature _____________________    Date, time and UTC offset _______________
+
+DESIGN AND PROCEDURE REFERENCES
+
+MFG  Ordered fabrication and assembly files
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/manufacturing/README.md
+DASH  Windows dashboard and fixture records
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/bring-up/dashboard.md
+FW  Firmware roles, build commands and test suites
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/README.md
+SIM  Simulated good and faulty fixture run
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/tests/dashboard_fixture.ps1
+CAD  Rev 1 host design-rule baseline
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/validation.md
+POWER  First power, meter setup and seven probe locations
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/bring-up/README.md
+CURRENT  24 V current estimates and assumptions
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/bring-up/supply-current.md
+HOST  Host power schematic index
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/hardware/backplane/README.md
+MUX  TI TPS2116 rating and mux behavior
+    https://www.ti.com/product/TPS2116
+FLASH  Illustrated PC programming instructions
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/bring-up/flash-and-test.md
+DEBUG  Blink and heartbeat for each MCU
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/bring-up/controller-debug.md
+HOSTPCB  Host PCB pin and indicator mapping
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/hardware/backplane/HackerfabBackplane.kicad_pcb
+MOTION  Motion and splitter bring-up, wiring and scope setup
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/daughterboards/micromanipulator/README.md
+PIN  Per-slot pin definitions
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/connector-pinout.md
+PINS  Machine-readable slot signal contact map
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/connector-pinout.csv
+BUS  SPI ownership and encoder pin assignments
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/daughterboards/micromanipulator/docs/backplane-encoder-bus.md
+CARD  Inter-card communication procedure
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/bring-up/card-links.md
+ARCH  Slot architecture and shared rails
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/architecture.md
+CONN  Motion connector pin list
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/daughterboards/micromanipulator/docs/connectors.csv
+NANOCODE  Motion service and output mapping in firmware
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/firmware/nano_card/app.cpp
+SUITES  Functional suite and numerical acceptance checks
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/functional_test.py
+SCOPE  Tektronix differential scope measurement guidance
+    https://www.tek.com/en/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection
+SPUTTER  Sputtering wiring, calibration and instrument setup
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/daughterboards/sputtering/README.md
+SPUTPCB  Pump/gauge PCB and VBUS protection devices
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/daughterboards/sputtering/hardware/pump-gauge-usb/sputtering-pump-gauge-usb.kicad_pcb
+ALIPCB  Alicat PCB and powered DB9 mapping
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/daughterboards/sputtering/hardware/alicat/sputtering-alicat.kicad_pcb
+EMUL  Independent serial instrument fixture
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/serial_fixture.py
+ADC  TI ADS1115 differential ADC
+    https://www.ti.com/product/ADS1115
+HWC  Default drive configuration
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/firmware/libraries/FabStage/src/hw_config.h
+STAGE  CMU stage firmware port
+    https://github.com/jonahsaunders/fab-computer-hackerfab/tree/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/firmware/libraries/FabStage
+REPLAY  Offline pressure replay implementation
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/tools/bringup/pressure_replay.py
+CASE  PETG and acrylic assembly and fit guide
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/enclosure/README.md
+FIT  Enclosure CAD fit checker
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/hardware/enclosure/check_fit.py
+ORIENT  Which face of each card to insert
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/docs/bring-up/card-orientation.md
+VALID  Sputtering card design review
+    https://github.com/jonahsaunders/fab-computer-hackerfab/blob/5b00fd01aecbeb21b95c272b38a67980b46b21f6/daughterboards/sputtering/docs/validation.md

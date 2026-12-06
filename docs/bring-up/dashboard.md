@@ -6,6 +6,8 @@ The dashboard checks one wired setup at a time. For a first motion-board test, p
 
 ## Start your first run
 
+For production testing, use the [whole-design functional checklist](functional-acceptance-checklist.md) alongside the dashboard. It includes the physical measurements and system tests that need separate records.
+
 1. Complete the first-power checks and flash the firmware for your setup in the table below. Turn off and disconnect 24 V and USB before changing cards or fixture wiring. Leave actuators disconnected. For sputtering checks, use the read-only instrument setup with RF inhibited and process gas isolated. [Bench setup and cable guide](card-links.md)
 2. In Windows Downloads, right-click the kit ZIP, open **Properties**, and choose **Unblock** if Windows offers it and you recognize the download. Select **Extract All**. Open the extracted folder and double-click **Board-test-dashboard.cmd**, beside **START-HERE.txt**. Keep the folder together.
 3. Choose the entry that matches the firmware you just flashed. Close other serial monitors. Plug in the USB **data** cable, click **Refresh**, and choose the COM port that appeared. A COM port is the Windows name for a serial connection, such as **COM4**. The LED observation works without a port selection.
