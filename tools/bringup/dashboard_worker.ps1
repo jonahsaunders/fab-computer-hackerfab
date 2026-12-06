@@ -16,7 +16,7 @@ function Send-Event($Type, $Name, $State, $Detail) {
 
 function Ask-Operator($Question, $Kind = 'confirm') {
     Send-Event 'prompt' '' $Kind $Question
-    $line = [Console]::In.ReadLine()
+    $line = $operatorInput.ReadLine()
     if ($null -eq $line) { throw 'Operator input disconnected.' }
     return $line
 }
@@ -87,6 +87,8 @@ function Invoke-DashboardChecks($Serial, $Mode, [string[]]$Fitted) {
 
 if ($MyInvocation.InvocationName -eq '.') { return }
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+# Windows PowerShell can prefix the redirected input pipe with a BOM.
+$operatorInput = [IO.StreamReader]::new([Console]::OpenStandardInput(), [Text.Encoding]::UTF8, $true)
 $connection = $null
 try {
     if ($Profile -notlike '*Blink' -and $Profile -ne 'XYZ') {
@@ -108,4 +110,5 @@ try {
     exit 1
 } finally {
     if ($connection) { $connection.Dispose() }
+    $operatorInput.Dispose()
 }

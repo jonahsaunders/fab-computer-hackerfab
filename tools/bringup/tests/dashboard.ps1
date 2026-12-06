@@ -2,6 +2,8 @@
 # Run with Windows PowerShell in STA. No physical port is opened by these tests.
 param([string]$Screenshot)
 $ErrorActionPreference = 'Stop'
+# Exercise the UTF-8 signature produced by some Windows console hosts.
+[Console]::InputEncoding = [Text.UTF8Encoding]::new($true)
 . (Join-Path $PSScriptRoot '../board_test_gui.ps1')
 $reportRoot = Join-Path ([IO.Path]::GetTempPath()) ('fab-dashboard-' + [guid]::NewGuid().ToString('N'))
 function Assert($Condition, $Message) { if (!$Condition) { throw $Message } }
@@ -23,7 +25,7 @@ foreach ($answer in $true,$false) {
     Send-Answer $answer
     Wait-For { !$run.active }
     $expected=if ($answer) { 'PASS' } else { 'FAIL' }
-    Assert ($ui.RunStatus.Text -eq $expected) "Unexpected LED outcome: $($ui.RunStatus.Text)"
+    Assert ($ui.RunStatus.Text -eq $expected) "Unexpected LED outcome: $($ui.RunStatus.Text) - $($rows[0].Detail)"
     Assert ($rows[0].Status -eq $expected) 'Missing result row.'
 }
 Start-Run

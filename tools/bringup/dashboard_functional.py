@@ -78,4 +78,6 @@ def main(suite, port):
 
 
 if __name__ == "__main__":
+    # Windows PowerShell may write a UTF-8 signature before the first answer.
+    sys.stdin.reconfigure(encoding="utf-8-sig")
     sys.exit(main(*sys.argv[1:]))
