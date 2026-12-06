@@ -92,6 +92,18 @@ function Test-Splitter($Serial) {
     return 'PASS - each of the three splitter channels tracked only its own magnet with valid sensor frames.'
 }
 
+function Get-AlicatReplyProblem([string]$reply, [string]$gas) {
+    $fields = $reply -split '\s+'
+    if ($fields.Count -lt 5 -or $fields[0] -cne 'MFC' -or $fields[1] -cne 'A' -or $fields[-1] -ine $gas) {
+        return "unexpected instrument ID or gas on the $gas port. Received: $reply"
+    }
+    foreach ($field in $fields[2..($fields.Count-2)]) {
+        $num = 0.0
+        $valid = [double]::TryParse($field, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$num)
+        if (!$valid -or [double]::IsNaN($num) -or [double]::IsInfinity($num)) { return "invalid $gas telemetry." }
+    }
+}
+
 function Test-Alicat($Serial) {
     $issues = @()
     foreach ($gas in 'Ar','O2') {
@@ -101,15 +113,8 @@ function Test-Alicat($Serial) {
             $issues += "$gas has no instrument reply"
             continue
         }
-        $fields = $reply -split '\s+'
-        if ($fields.Count -lt 5 -or $fields[0] -cne 'MFC' -or $fields[1] -cne 'A' -or $fields[-1] -ine $gas) {
-            return "FAIL - unexpected instrument ID or gas on the $gas port. Received: $reply"
-        }
-        foreach ($field in $fields[2..($fields.Count-2)]) {
-            $num = 0.0
-            $valid = [double]::TryParse($field, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$num)
-            if (!$valid -or [double]::IsNaN($num) -or [double]::IsInfinity($num)) { return "FAIL - invalid $gas telemetry." }
-        }
+        $problem = Get-AlicatReplyProblem $reply $gas
+        if ($problem) { return "FAIL - $problem" }
         Write-Host "  $gas port replied: $reply"
     }
     if ($issues.Count) { return "INCONCLUSIVE - $($issues -join ', '). Check both RS-232 fixtures, power and 19200 baud." }

@@ -13,6 +13,9 @@ on:
       - 'tools/bringup/read_serial.ps1'
       - 'tools/bringup/USB-kit-readme.txt'
       - 'tools/bringup/tests/usb_status.ps1'
+      - 'tools/bringup/tests/card_links.ps1'
+      - 'tools/bringup/check_card_links.ps1'
+      - 'tools/bringup/Check-card-links.cmd'
 
 permissions:
   contents: read
@@ -30,18 +33,20 @@ jobs:
           version: 1.2.2
       - name: Check USB test responses
         run: pwsh -NoProfile -File tools/bringup/tests/usb_status.ps1
+      - name: Check card link diagnostics
+        run: pwsh -NoProfile -File tools/bringup/tests/card_links.ps1
       - name: Compile the first-test and controller diagnostic images
-        run: python3 tools/bringup/build_firmware.py --install nano_host nano_card sputter_host backplane_blink backplane_serial motion_blink motion_serial
+        run: python3 tools/bringup/build_firmware.py --install nano_host nano_card sputter_host matcher_host backplane_blink backplane_serial motion_blink motion_serial
       - name: Collect the Windows kit
         working-directory: tools/bringup
         run: |
           mkdir -p kit/diagnostics
-          cp build/{nano_host/nano_host,nano_card/nano_card,sputter_host/sputter_host}.ino.uf2 kit/
+          cp build/{nano_host/nano_host,nano_card/nano_card,sputter_host/sputter_host,matcher_host/matcher_host}.ino.uf2 kit/
           for role in backplane_blink backplane_serial motion_blink motion_serial; do
             cp "build/$role/$role.ino.uf2" kit/diagnostics/
           done
           cp Read-serial.cmd read_serial.ps1 kit/diagnostics/
-          cp Test-a-board.cmd fab_usb_status.ps1 kit/
+          cp Test-a-board.cmd fab_usb_status.ps1 Check-card-links.cmd check_card_links.ps1 kit/
           cp USB-kit-readme.txt kit/START-HERE.txt
           cd kit
           printf 'Firmware and test source commit: %s\nArduino-Pico core: 5.4.3\n\nSHA-256:\n' "$GITHUB_SHA" > BUILD.txt
