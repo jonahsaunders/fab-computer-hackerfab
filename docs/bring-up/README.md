@@ -4,7 +4,7 @@ Start here with the large board that has three long sockets. **Bring-up** means 
 
 [What current should the 24 V supply show?](supply-current.md) · [Which way do I plug in a card?](card-orientation.md) · [Find a problem by its symptom](troubleshooting.md) · [Test communication through the installed cards](card-links.md)
 
-After first power and flashing, you can [run the Windows test dashboard](dashboard.md) to see each result and save a report for your board.
+Use the [board bring-up checklist](functional-acceptance-checklist.md) to record the readings below and choose your next card. After flashing, [run the Windows test dashboard](dashboard.md) to see each result and save a report.
 
 ## 1. Set up your bench
 

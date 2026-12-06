@@ -49,7 +49,7 @@ The motion and encoder cards are four-layer designs with no development modules.
 
 ## Bring-up
 
-Use the [Rev 1 functional acceptance checklist](docs/bring-up/functional-acceptance-checklist.md) to match each board function to its test, pass condition and required evidence.
+Start with the [Rev 1 board bring-up checklist](docs/bring-up/functional-acceptance-checklist.md) to power the bare backplane, then flash and test one plug-in card at a time.
 
 [Start at the bench with an empty backplane](docs/bring-up/README.md). The guide shows the meter sockets, how to wire the supply with its output off, where to put each probe, and when to stop. After the readings pass, run the [controller LED and serial checks](docs/bring-up/controller-debug.md), then follow the instructions for your plug-in cards.
 
