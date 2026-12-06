@@ -19,6 +19,8 @@ The three PH6 sensor ports preserve their original pin order. The old PH8 cable 
 
 ## Bring-up
 
+[Which way to seat the cards](../../docs/bring-up/card-orientation.md) · [Plug-in card problems and fixes](../../docs/bring-up/troubleshooting.md#plug-in-cards)
+
 This procedure is for the **three-motor, MT6835-encoder MicroManipulatorStepper** with an optional rotation/heater/vacuum tool. Install the motion card in **host J1**, nearest the MCU, and the slot-mounted encoder splitter in **J3**. Leave J2 empty. The motion card has its own RP2350B and 16 MiB flash. Its J18 USB-C is a service connection and senses VBUS. Power it through the backplane.
 
 Complete the [bare-backplane resistance and voltage checks](../../docs/bring-up/README.md) first. Use the maps below in order. With the card disconnected and discharged, record settled resistance from each red point to the black reference. Once the unpowered checks pass, install one card and measure the same points in DC volts. Shut down on an unexplained sustained low resistance, wrong polarity, heating or sustained current limiting.

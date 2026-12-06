@@ -23,7 +23,7 @@ A **UF2** is the ready-to-copy program for a board. The **.ino** link in each ro
 
 ![Backplane component side. J7 is at the bottom. SW1 is BOOT, SW2 is RESET, and marker 4 points to D9, the lower of the two adjacent LEDs.](images/flash-backplane.svg)
 
-**Motion controller.** First load `nano_host.ino.uf2` from the kit's top folder onto the bare backplane using the copy steps below. This prepares the host to share its connections with the motion card. Remove USB and 24 V, verify discharge, and complete the [unpowered and powered motion-card checks](../../daughterboards/micromanipulator/README.md#motion-controller-probe-map) with **only motion in host J1**, the socket nearest the host chip. Leave motors, heater, vacuum and sensors unplugged. With power restored through the backplane, connect the PC to **motion J18**. The motion card needs backplane power even while USB is connected.
+**Motion controller.** First load `nano_host.ino.uf2` from the kit's top folder onto the bare backplane using the copy steps below. This prepares the host to share its connections with the motion card. Remove USB and 24 V, verify discharge, and complete the [unpowered and powered motion-card checks](../../daughterboards/micromanipulator/README.md#motion-controller-probe-map) with **only motion in host J1**, the socket nearest the host chip. Face the motion card’s white motor sockets toward the “FAB Backplane” logo. [See the insertion diagram](card-orientation.md). Leave motors, heater, vacuum and sensors unplugged. With power restored through the backplane, connect the PC to **motion J18**. The motion card needs backplane power even while USB is connected.
 
 ![Motion component side. J18 is on the left edge. SW2 is BOOT, SW1 is RESET, and marker 4 points to D3, level with RESET.](images/flash-motion.svg)
 
@@ -55,6 +55,8 @@ Flashing replaces the program on the controller connected to the PC. Connect onl
 Repeat the BOOT/RESET and copy procedure, this time using a UF2 from the **top folder** of the extracted kit. Choose **nano_host.ino.uf2** for the bare backplane or the motion/encoder system, **sputter_host.ino.uf2** for the backplane in the sputtering system, and **nano_card.ino.uf2** for the motion controller. Once each controller in your setup has its intended program, follow [Test one PCB](flash-and-test.md#5-test-one-pcb) and open **Test-a-board.cmd** in the top folder.
 
 ## If the test stops here
+
+[LED and serial problems with fixes and expected results](troubleshooting.md#led-and-serial-tests) · [USB drive and flashing problems](troubleshooting.md#usb-and-flashing)
 
 | What you see | What to try |
 | --- | --- |

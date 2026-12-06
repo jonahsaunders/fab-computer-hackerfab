@@ -47,6 +47,8 @@ The motion and encoder cards are four-layer designs with no development modules.
 
 [Start at the bench with an empty backplane](docs/bring-up/README.md). The guide shows the meter sockets, how to wire the supply with its output off, where to put each probe, and when to stop. After the readings pass, run the [controller LED and serial checks](docs/bring-up/controller-debug.md), then follow the instructions for your plug-in cards.
 
+[How to orient and seat each card](docs/bring-up/card-orientation.md) · [Bring-up problems and fixes](docs/bring-up/troubleshooting.md)
+
 | Assembly | Bench procedure and marked probe locations |
 | --- | --- |
 | Backplane, both systems | [Unpowered checks, first power and rail fault isolation](docs/bring-up/README.md) · [Backplane probe map](docs/bring-up/images/backplane.png) |

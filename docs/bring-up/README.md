@@ -2,6 +2,8 @@
 
 Start here with the large board that has three long sockets. **Bring-up** means checking one part of a new assembly at a time. Your first milestone is a bare board with seven recorded voltage readings. After that, you can [make an LED blink and read a message on your PC](controller-debug.md).
 
+[Which way do I plug in a card?](card-orientation.md) · [Find a problem by its symptom](troubleshooting.md)
+
 ## 1. Set up your bench
 
 Gather the assembled [Rev 1 backplane](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50), a bench supply with an adjustable current limit, a digital multimeter, insulated leads and a fine insulated grabber for small pads. Have someone experienced with the supply show you how to set its limit and turn its output off. Set the board on a clean, nonconductive surface. Leave the PC, plug-in boards and external equipment disconnected. [Parts and instruments](parts/README.md)
@@ -62,7 +64,7 @@ Copy the table into your bench notes. For every point, write its label, settled 
 
 Once all seven rows pass, start the [bare-backplane blink and serial tests](controller-debug.md). If you are adding cards, choose the [motion and encoder guide](../../daughterboards/micromanipulator/README.md#bring-up) or [sputtering guide](../../daughterboards/sputtering/README.md#bring-up) and use its slot and probe maps.
 
-1. Switch off the supply, remove USB and verify discharge. Resistance-screen the new **unplugged** card at the points on its map. Fit only that card with its external loads still unplugged.
+1. Switch off the supply, remove USB and verify discharge. Resistance-screen the new **unplugged** card at the points on its map. Follow the [card insertion diagram](card-orientation.md). Face its components toward the “FAB Backplane” logo and seat the plug evenly. Fit only that card with its external loads still unplugged.
 2. Reapply the host supply. Recheck the host rails, the card's incoming and locally regulated rails, and total idle current. If a rail collapses, switch off, remove the card, repeat the bare-host test and compare the card's rail-to-ground readings. Check slot alignment and the card branch feeding the failed point.
 3. Add the second card only after the first passes. Reconnect instruments and actuators according to the individual system guide. The shared U6 path has a 2.5 A continuous ceiling across host and loads. Check actual load currents during commissioning. [Rev 1 design and order files](../manufacturing/README.md)
 

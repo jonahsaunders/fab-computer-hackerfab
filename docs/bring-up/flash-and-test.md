@@ -10,7 +10,7 @@ Use this guide with the **five ordered Rev 1 PCBs** and a Windows 10 (version 19
 2. Right-click the ZIP, choose **Extract All**, then **Extract**. Keep the files together in the extracted folder. File Explorer may hide extensions such as `.uf2` and `.cmd`. Turn on **View → Show → File name extensions** in Windows 11, or **View → File name extensions** in Windows 10.
 3. Get a USB cable that has transferred files before. A charging-only cable can power a light while leaving the PC unable to see the board.
 
-**Before the first power-up of a new assembly**, have someone familiar with bench supplies complete the [bare-backplane rail checks](README.md) before connecting the host to your PC. Flash the qualified bare host first. When adding a card, follow the [motion and encoder](../../daughterboards/micromanipulator/README.md#bring-up) or [sputtering](../../daughterboards/sputtering/README.md#bring-up) rail checks before testing the installed card over USB. Remove **both USB and external power** before inserting or removing a card or changing a fixture. Leave motors, heaters, pumps and process loads disconnected for the first flash. The Alicat and encoder checks below can use bench fixtures.
+**Before the first power-up of a new assembly**, have someone familiar with bench supplies complete the [bare-backplane rail checks](README.md) before connecting the host to your PC. Flash the qualified bare host first. When adding a card, follow the [motion and encoder](../../daughterboards/micromanipulator/README.md#bring-up) or [sputtering](../../daughterboards/sputtering/README.md#bring-up) rail checks before testing the installed card over USB. Remove **both USB and external power** before inserting or removing a card or changing a fixture. Match the slot and the component face to the [card insertion diagram](card-orientation.md). Leave motors, heaters, pumps and process loads disconnected for the first flash. The Alicat and encoder checks below can use bench fixtures.
 
 | PCB in your hand | Where the PC cable goes | What to flash |
 | --- | --- | --- |
@@ -69,6 +69,8 @@ An example that confirms the **bare backplane** is communicating looks like the 
 ```
 
 ## If something looks different
+
+[Look up USB symptoms](troubleshooting.md#usb-and-flashing) · [Look up a plug-in card or fixture error](troubleshooting.md#plug-in-cards)
 
 | What you see | What to do next |
 | --- | --- |
