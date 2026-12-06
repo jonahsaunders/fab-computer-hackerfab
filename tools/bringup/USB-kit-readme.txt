@@ -6,8 +6,11 @@ Each row shows a result and the reply, reading or next step. For a simple
 first run, leave Additional tests unchecked. The LED profile asks what you
 see. The serial heartbeat profile reads two messages automatically.
 
-Reports folder opens your saved HTML summaries and JSON data. The dashboard
-saves a separate report for each run, including a stopped run. A missing
+For a production fixture run, enter the serial on the board and the ID on the
+fixture before clicking Run tests. Click Reports folder and open the latest
+.txt file. It records local and UTC start and finish times, each check and its
+evidence, and the result for this profile. Matching HTML and JSON files use
+the same filename stem. Stopped runs and retests have their own records. A missing
 required fixture leaves the setup incomplete. A hardware or firmware change
 requires another run. The additional instrumented suites use Python 3.9+
 with pyserial 3.5 (install with py -3 -m pip install pyserial==3.5).

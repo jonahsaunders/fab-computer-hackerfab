@@ -9,9 +9,17 @@ The dashboard checks one wired setup at a time. For a first motion-board test, p
 1. Complete the first-power checks and flash the firmware for your setup in the table below. Turn off and disconnect 24 V and USB before changing cards or fixture wiring. Leave actuators disconnected. For sputtering checks, use the read-only instrument setup with RF inhibited and process gas isolated. [Bench setup and cable guide](card-links.md)
 2. In Windows Downloads, right-click the kit ZIP, open **Properties**, and choose **Unblock** if Windows offers it and you recognize the download. Select **Extract All**. Open the extracted folder and double-click **Board-test-dashboard.cmd**, beside **START-HERE.txt**. Keep the folder together.
 3. Choose the entry that matches the firmware you just flashed. Close other serial monitors. Plug in the USB **data** cable, click **Refresh**, and choose the COM port that appeared. A COM port is the Windows name for a serial connection, such as **COM4**. The LED observation works without a port selection.
-4. Optionally enter a board ID, such as the label on your assembly. Tick the fixtures already wired. For the first motion run with just the two boards, leave the fixtures and **Additional tests** unchecked.
+4. For fixture testing, enter the unit's serial in **Board ID** and the test jig's label in **Fixture ID**. Both fields are optional for bench debugging. Tick the fixtures already wired. For the first motion run with just the two boards, leave the fixtures and **Additional tests** unchecked.
 5. Click **Run tests** once. Watch the result next to each connection. If **Your turn** appears, carry out the action and click the answer or enter the reading in the units shown. **Stop run** ends the sequence and saves the results so far.
-6. Click **Reports folder** after the run. Double-click the latest **.html** file for the color-coded report you can share. The matching **.json** contains the board ID, port, timestamps, fixture selection and individual results. Each run creates a new pair in `%LOCALAPPDATA%\HackerFab\Board tests\Reports`.
+6. Click **Reports folder** and open the latest **.txt** in Notepad. The top of the file shows the unit serial, fixture ID, selected profile and verdict. It records start and finish in station time with the UTC offset and in UTC. Each check includes its UTC recording time and the reply, reading or reason it stopped. The matching **.html** shows the color-coded results and the **.json** contains machine-readable data. Each attempt creates fresh files in `%LOCALAPPDATA%\HackerFab\Board tests\Reports`.
+
+At a production station, **FAIL**, **INCOMPLETE** and **STOPPED** place the unit on hold. A **PASS** covers the selected profile and fixtures. Keep the same unit serial on a retest so both attempts can be traced. A simulated fixture record identifies its data source and marks the physical unit **UNTESTED**.
+
+To try the complete reporting workflow without hardware, run the [fixture simulation](../../tools/bringup/tests/dashboard_fixture.ps1) from a Windows source checkout with Python installed. It checks the host, gauge ADC, pump and both gas endpoints, then repeats with a corrupt pump reply. The first run should pass and the second should fail the pump checksum. To save the passing example beside your checkout, use the following command from the repository root.
+
+```powershell
+powershell.exe -NoProfile -STA -File tools/bringup/tests/dashboard_fixture.ps1 -ExampleDirectory .
+```
 
 ![Windows dashboard with four passing checks, three missing splitter fixtures, and one optional sensor not fitted](images/dashboard.png)
 

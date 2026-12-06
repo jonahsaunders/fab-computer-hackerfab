@@ -38,6 +38,9 @@ jobs:
         run: powershell.exe -NoProfile -STA -File tools/bringup/tests/dashboard.ps1
       - name: Exercise the instrumented test adapter
         run: python tools/bringup/tests/dashboard_functional_test.py
+      - name: Check production fixture records with passing and faulty simulated inputs
+        shell: powershell
+        run: powershell.exe -NoProfile -STA -File tools/bringup/tests/dashboard_fixture.ps1
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30

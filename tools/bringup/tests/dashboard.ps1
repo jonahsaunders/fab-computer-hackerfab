@@ -16,6 +16,7 @@ function Wait-For($Condition) {
     Assert (& $Condition) 'Worker did not reach the expected state.'
 }
 $ui.BoardID.Text='UI test <bench>'
+$ui.FixtureID.Text='FIX-17'
 $ui.ProfileBox.SelectedIndex=[array]::IndexOf(@($profiles.Keys),'HostBlink')
 Assert (!$ui.PortBox.IsEnabled) 'LED observation should run without a COM port.'
 foreach ($answer in $true,$false) {
@@ -37,6 +38,11 @@ Assert ($jsonFiles.Count -eq 3) 'Expected three independent reports.'
 foreach ($file in $jsonFiles) {
     $doc=Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json
     $html=[IO.File]::ReadAllText([IO.Path]::ChangeExtension($file.FullName,'html'))
+    $txt=[IO.File]::ReadAllText([IO.Path]::ChangeExtension($file.FullName,'txt'))
+    Assert ($doc.fixture_id -eq 'FIX-17' -and $txt.Contains('FIX-17')) 'Fixture ID missing.'
+    Assert ($txt.Contains("Profile result    $($doc.outcome)") -and $txt.Contains($doc.checks[0].RecordedUtc)) 'TXT result differs from JSON.'
+    Assert ($txt.Contains($doc.started_utc) -and $txt.Contains($doc.finished_utc)) 'Run timestamps missing.'
+    Assert ($doc.checks[0].RecordedUtc -ge $doc.started_utc -and $doc.checks[0].RecordedUtc -le $doc.finished_utc) 'Result time outside run.'
     Assert ($doc.profile -eq 'HostBlink' -and $doc.checks.Count -eq 1) 'Incorrect report.'
     Assert ($html.Contains('&lt;bench&gt;')) 'Board ID must be escaped in HTML.'
 }
@@ -85,6 +91,8 @@ if ($Screenshot) {
     Get-CardLinkResults $fake Nano @() 6>$null | ForEach-Object { Set-Result $_.link $_.status $_.detail }
     $ui.RunStatus.Text='INCOMPLETE'
     $ui.Footer.Text='Example run with simulated replies'
+    $window.Height=820
+    $window.Content.Background=$window.Background
     $window.Show()
     $window.UpdateLayout()
     $window.Dispatcher.Invoke([Action]{},[Windows.Threading.DispatcherPriority]::ApplicationIdle)

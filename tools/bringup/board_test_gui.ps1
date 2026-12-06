@@ -43,11 +43,12 @@ function Set-Result($Name, $Status, $Detail) {
     $r = $rows | Where-Object Name -CEQ $Name | Select-Object -First 1
     $colors = $palette[$Status]
     if (!$colors) { $colors = @('#E8EDEC','#465951') }
+    $recorded = if ($Status -notin 'QUEUED','RUNNING') { [datetime]::UtcNow.ToString('o') }
     if (!$r) {
-        $r = [pscustomobject]@{ Name=$Name; Status=$Status; Detail=$Detail; Shade=$colors[0]; Ink=$colors[1] }
+        $r = [pscustomobject]@{ Name=$Name; Status=$Status; Detail=$Detail; RecordedUtc=$recorded; Shade=$colors[0]; Ink=$colors[1] }
         $rows.Add($r)
     } else {
-        $r.Status=$Status; $r.Detail=$Detail; $r.Shade=$colors[0]; $r.Ink=$colors[1]
+        $r.Status=$Status; $r.Detail=$Detail; $r.RecordedUtc=$recorded; $r.Shade=$colors[0]; $r.Ink=$colors[1]
         $ui.Results.Items.Refresh()
     }
     if ($run -and $run.active) { $ui.Results.ScrollIntoView($r) }
@@ -210,20 +211,63 @@ function Send-Answer([bool]$Yes) {
 
 function Save-Report($Outcome) {
     $finished = [datetime]::UtcNow
+    $recordType = if ($run.simulated) { 'SIMULATION' } else { 'BENCH RUN' }
+    $disposition = if ($run.simulated) { 'UNTESTED - no physical production unit was connected.' }
+        elseif ($Outcome -eq 'FAIL') { 'HOLD - investigate the failed checks and retest the unit.' }
+        elseif ($Outcome -ne 'PASS') { 'HOLD - complete the selected checks and retest the unit.' }
+        elseif (!$run.board -or !$run.fixtureId) { 'UNASSIGNED - a production record needs a unit serial and fixture ID.' }
+        else { 'Selected profile passed. Apply the remaining acceptance steps for this unit.' }
+    $kitRevision = 'Source checkout'
+    $manifest = Join-Path $base 'BUILD.txt'
+    if (Test-Path -LiteralPath $manifest) {
+        $commitLine = Select-String -LiteralPath $manifest -Pattern '^(?:Dashboard and test|Firmware and test) source commit: ([0-9a-f]{40})$' | Select-Object -First 1
+        $kitRevision = if ($commitLine) { $commitLine.Matches[0].Groups[1].Value } else { 'Version unavailable' }
+    }
     $doc = [ordered]@{
         started_utc=$run.start.ToString('o'); finished_utc=$finished.ToString('o'); outcome=$Outcome
-        board_id=$run.board; profile=$run.mode; port=$run.port; fixtures=@($run.fitted)
-        instrumented_tests=$run.extra; checks=@($rows | Select-Object Name,Status,Detail); functional_traffic=$run.traffic.ToArray()
+        board_id=$run.board; fixture_id=$run.fixtureId; record_type=$recordType; unit_disposition=$disposition
+        test_revision=$kitRevision; profile=$run.mode; port=$run.port; fixtures=@($run.fitted)
+        instrumented_tests=$run.extra; checks=@($rows | Select-Object Name,Status,Detail,RecordedUtc); functional_traffic=$run.traffic.ToArray()
     }
     $null=[IO.Directory]::CreateDirectory($reportRoot)
     $stem=Join-Path $reportRoot ($run.mode+'-'+$run.start.ToString('yyyyMMdd-HHmmss-fff')+'-'+[guid]::NewGuid().ToString('N').Substring(0,8))
     $utf8=[Text.UTF8Encoding]::new($false)
+    $fixtureList = if ($run.fitted.Count) { $run.fitted -join ', ' } else { 'None selected' }
+    $localFormat = 'yyyy-MM-dd HH:mm:ss.fff zzz'
+    $lines = @(
+        'HackerFab | Rev 1 fixture test record'
+        "Record type       $recordType"
+        if ($run.simulated) { 'Evidence source   Modeled serial replies, readings and operator responses.' }
+        "Profile result    $Outcome"
+        "Unit disposition  $disposition"
+        ''
+        "Board serial      $(if ($run.board) { $run.board } else { 'Unassigned' })"
+        "Fixture ID        $(if ($run.fixtureId) { $run.fixtureId } else { 'Unassigned' })"
+        "Test profile      $($profiles[$run.mode][0])"
+        "Port              $(if ($run.port) { $run.port } else { 'No serial port selected' })"
+        "Endpoints         $fixtureList"
+        "Instrumented      $(if ($run.extra) { 'Enabled' } else { 'Off' })"
+        "Test revision     $kitRevision"
+        ''
+        "Time zone         $([TimeZoneInfo]::Local.Id)"
+        "Started locally   $($run.start.ToLocalTime().ToString($localFormat))"
+        "Finished locally  $($finished.ToLocalTime().ToString($localFormat))"
+        "Started UTC       $($doc.started_utc)"
+        "Finished UTC      $($doc.finished_utc)"
+        ''
+        'Checks in test-plan order | result recorded in UTC'
+        foreach ($check in $doc.checks) {
+            "[$($check.Status)] $($check.Name)  |  $($check.RecordedUtc)"
+            "  $($check.Detail)"
+        }
+    )
+    [IO.File]::WriteAllLines($stem+'.txt',[string[]]$lines,$utf8)
     [IO.File]::WriteAllText($stem+'.json',($doc | ConvertTo-Json -Depth 7),$utf8)
     $body=foreach ($row in $rows) {
         '<tr><td style="color:{0};background:{1}"><b>{2}</b></td><td>{3}</td><td>{4}</td></tr>' -f $row.Ink,$row.Shade,
             [Net.WebUtility]::HtmlEncode($row.Status),[Net.WebUtility]::HtmlEncode($row.Name),[Net.WebUtility]::HtmlEncode($row.Detail)
     }
-    $metadata=[Net.WebUtility]::HtmlEncode(("$($run.board)  |  $($run.mode)  |  $($run.port)  |  "+$doc.finished_utc).Trim(' ','|'))
+    $metadata=[Net.WebUtility]::HtmlEncode(("$recordType  |  $($run.board)  |  $($run.fixtureId)  |  $($run.mode)  |  $($run.port)  |  "+$doc.finished_utc).Trim(' ','|'))
     $html="<!doctype html><html lang='en'><meta charset='utf-8'><title>HackerFab board test report</title><style>body{font:16px 'Segoe UI',sans-serif;max-width:1050px;margin:3em auto;padding:0 1em;color:#173d36}table{width:100%;border-collapse:collapse}td,th{padding:.65em;border-bottom:1px solid #ced9d2;text-align:left}th{background:#edf3ef}</style><h1>Board tests &middot; $Outcome</h1><p>$metadata</p><table><tr><th>Result</th><th>Test</th><th>Evidence / next step</th></tr>$($body -join '')</table></html>"
     [IO.File]::WriteAllText($stem+'.html',$html,$utf8)
 }
@@ -240,7 +284,7 @@ function Finish-Run([switch]$Stopped) {
     $ui.RunStatus.Text=$outcome
     $ui.AskBox.Visibility='Collapsed'
     $ui.Stop.IsEnabled=$false; $ui.Start.IsEnabled=$true; $ui.Settings.IsEnabled=$true
-    try { Save-Report $outcome; $ui.Footer.Text='Saved HTML and JSON reports.' }
+    try { Save-Report $outcome; $ui.Footer.Text='Saved TXT, HTML and JSON reports.' }
     catch { $ui.Footer.Text="Report save failed. $($_.Exception.GetBaseException().Message)" }
 }
 
@@ -289,7 +333,7 @@ function Start-Run {
     }
     Show-Plan
     $fitted=@($ui.Fixtures.Children | Where-Object IsChecked | ForEach-Object Tag)
-    $script:run=@{active=$true; mode=$mode; port=$portName; board=$ui.BoardID.Text; fitted=$fitted
+    $script:run=@{active=$true; mode=$mode; port=$portName; board=$ui.BoardID.Text.Trim(); fixtureId=$ui.FixtureID.Text.Trim(); fitted=$fitted
         extra=[bool]$ui.Advanced.IsChecked; ready=$false; start=[datetime]::UtcNow; traffic=[Collections.Generic.List[object]]::new()}
     $ui.Settings.IsEnabled=$false; $ui.Start.IsEnabled=$false; $ui.Stop.IsEnabled=$true
     $ui.RunStatus.Text='Testing'; $ui.Footer.Text=''

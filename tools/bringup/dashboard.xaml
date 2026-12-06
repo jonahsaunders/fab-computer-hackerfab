@@ -43,6 +43,8 @@
             <TextBlock Name="PortHelp" TextWrapping="Wrap" Foreground="#52675F" FontSize="12" Margin="0,5,0,0"/>
             <TextBlock Style="{StaticResource Label}" Text="Board ID (optional)"/>
             <TextBox Name="BoardID" MaxLength="100" Padding="5" AutomationProperties.Name="Board ID"/>
+            <TextBlock Style="{StaticResource Label}" Text="Fixture ID (optional)"/>
+            <TextBox Name="FixtureID" MaxLength="100" Padding="5" AutomationProperties.Name="Fixture ID"/>
             <TextBlock Name="FixtureLabel" Style="{StaticResource Label}" Text="Fixtures connected"/>
             <StackPanel Name="Fixtures"/>
             <TextBlock Name="ExtraLabel" Style="{StaticResource Label}" Text="Additional tests"/>
