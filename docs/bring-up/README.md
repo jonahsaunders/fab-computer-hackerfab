@@ -4,6 +4,8 @@ Start here with the large board that has three long sockets. **Bring-up** means 
 
 [What current should the 24 V supply show?](supply-current.md) · [Which way do I plug in a card?](card-orientation.md) · [Find a problem by its symptom](troubleshooting.md) · [Test communication through the installed cards](card-links.md)
 
+Use the [board bring-up checklist](functional-acceptance-checklist.md) to record the readings below and choose your next card. After flashing, [run the Windows test dashboard](dashboard.md) to see each result and save a report.
+
 ## 1. Set up your bench
 
 Gather the assembled [Rev 1 backplane](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/b026dd1613977d3e2c2fa096ce1b872e2afbed50), a bench supply with an adjustable current limit, a digital multimeter, insulated leads and a fine insulated grabber for small pads. Have someone experienced with the supply show you how to set its limit and turn its output off. Set the board on a clean, nonconductive surface. Leave the PC, plug-in boards and external equipment disconnected. [Parts and instruments](parts/README.md)

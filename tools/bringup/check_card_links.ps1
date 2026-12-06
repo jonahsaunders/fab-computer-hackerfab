@@ -21,7 +21,8 @@ function New-LinkResult($Name, $Status, $Detail) {
     [pscustomobject]@{ link = $Name; status = $Status; detail = $Detail }
 }
 
-function Invoke-LinkCheck($Name, [scriptblock]$Probe, $Blocked, $Missing, [switch]$Optional) {
+function Invoke-LinkCheck($Name, [scriptblock]$Probe, $Blocked, $Missing, [switch]$Optional, [scriptblock]$OnStart) {
+    if (!$Blocked -and !$Missing -and $OnStart) { & $OnStart $Name }
     if ($Blocked) { return New-LinkResult $Name 'BLOCKED' $Blocked }
     if ($Missing) {
         $status = if ($Optional) { 'NOT FITTED' } else { 'NEEDS FIXTURE' }
@@ -101,38 +102,38 @@ function Read-MatcherTick($Serial) {
     return $tick
 }
 
-function Get-CardLinkResults($Serial, $Mode, [string[]]$Fitted) {
+function Get-CardLinkResults($Serial, $Mode, [string[]]$Fitted, [scriptblock]$OnStart) {
     $roles = @{ Nano = 'FAB1 NANO_HOST'; Sputter = 'FAB1 SPUTTER'; Matcher = 'FAB1 MATCHER' }
-    $hostCheck = Invoke-LinkCheck 'PC USB -> backplane J7' {
+    $hostCheck = Invoke-LinkCheck -OnStart $OnStart 'PC USB -> backplane J7' {
         Confirm-LinkReply $Serial 'ID' $roles[$Mode]
     }
     $hostCheck
     $hostBlock = if ($hostCheck.status -ne 'PASS') { "Connect J7 and flash the host image for $Mode." }
 
     if ($Mode -eq 'Nano') {
-        $uart = Invoke-LinkCheck 'Host J1 UART -> motion' {
+        $uart = Invoke-LinkCheck -OnStart $OnStart 'Host J1 UART -> motion' {
             Confirm-LinkReply $Serial 'CARD' 'FAB1 NANO_CARD'
         } $hostBlock
         $uart
-        Invoke-LinkCheck 'Host I2C0 -> motion at 0x10' {
+        Invoke-LinkCheck -OnStart $OnStart 'Host I2C0 -> motion at 0x10' {
             Confirm-LinkReply $Serial 'TOOL' 'TOOL 1 3'
         } $hostBlock
         $spiBlock = if ($uart.status -ne 'PASS') { 'Encoder requests need a working J1 UART path to motion.' }
         $missing = if ('Splitter' -notin $Fitted) { 'Fit three independent MT6835 sensor/magnet fixtures on splitter J1-J3.' }
         foreach ($channel in 1..3) {
-            Invoke-LinkCheck "Motion SPI0 -> splitter J$channel" {
+            Invoke-LinkCheck -OnStart $OnStart "Motion SPI0 -> splitter J$channel" {
                 Test-EncoderMovement $Serial $channel (1..3)
             } $spiBlock $missing
         }
         $missing = if ('Rotation' -notin $Fitted) { 'Optional rotation encoder on motion J12.' }
-        Invoke-LinkCheck 'Motion local SPI1 -> rotation sensor J12' {
+        Invoke-LinkCheck -OnStart $OnStart 'Motion local SPI1 -> rotation sensor J12' {
             Test-EncoderMovement $Serial 4 @(4)
         } $spiBlock $missing -Optional
         return
     }
 
     if ($Mode -eq 'Sputter') {
-        Invoke-LinkCheck 'Host I2C0 -> pump/gauge ADC at 0x48' {
+        Invoke-LinkCheck -OnStart $OnStart 'Host I2C0 -> pump/gauge ADC at 0x48' {
             $reply = Get-LinkReply $Serial 'ADC'
             if ($reply -cnotmatch '^ADC (-?[0-9]{1,5})$' -or
                 [int]$Matches[1] -lt -32768 -or [int]$Matches[1] -gt 32767) {
@@ -141,14 +142,14 @@ function Get-CardLinkResults($Serial, $Mode, [string[]]$Fitted) {
             return "$reply (raw counts)"
         } $hostBlock
         $missing = if ('Pump' -notin $Fitted) { 'A read-only TC 110 or RS-485 emulator is needed at pump card J3.' }
-        Invoke-LinkCheck 'Host J1 UART0 + direction -> pump RS-485' {
+        Invoke-LinkCheck -OnStart $OnStart 'Host J1 UART0 + direction -> pump RS-485' {
             Test-PumpReply $Serial
         } $hostBlock $missing
         foreach ($name in 'Argon','Oxygen') {
             $gas = if ($name -eq 'Argon') { 'Ar' } else { 'O2' }
             $path = if ($name -eq 'Argon') { 'UART1 -> Alicat J2' } else { 'PIO serial -> Alicat J3' }
             $missing = if ($name -notin $Fitted) { "A validated $name RS-232 endpoint is needed." }
-            Invoke-LinkCheck "Host J2 $path ($gas RS-232)" {
+            Invoke-LinkCheck -OnStart $OnStart "Host J2 $path ($gas RS-232)" {
                 $reply = Get-LinkReply $Serial $gas.ToUpperInvariant()
                 $problem = Get-AlicatReplyProblem $reply $gas
                 if ($problem) { throw $problem }
@@ -159,7 +160,7 @@ function Get-CardLinkResults($Serial, $Mode, [string[]]$Fitted) {
     }
 
     $missing = if ('Matcher' -notin $Fitted) { 'Connect the RF-disabled matcher or a streaming USB CDC fixture to pump card J4.' }
-    Invoke-LinkCheck 'Host PIO USB -> pump card J4 -> matcher CDC' {
+    Invoke-LinkCheck -OnStart $OnStart 'Host PIO USB -> pump card J4 -> matcher CDC' {
         $first = Read-MatcherTick $Serial
         $second = Read-MatcherTick $Serial
         $delta = ($second - $first + 4294967296L) % 4294967296L

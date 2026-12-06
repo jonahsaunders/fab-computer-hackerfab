@@ -8,6 +8,8 @@ A reusable power and control backplane with plug-in boards for HackerFab tools.
 
 **First board?** Start with the [illustrated first-power checks](docs/bring-up/README.md). Then [blink the onboard LED and read your first USB serial message](docs/bring-up/controller-debug.md). To change the code, [build and flash your own message from a PC](docs/bring-up/controller-debug.md#change-the-program-on-your-pc). Both tests use the [Windows USB kit (ZIP)](downloads/FAB-Rev1-USB-Bringup.zip?raw=1).
 
+**Run the board tests from one window.** Open **Board-test-dashboard.cmd** in the extracted Windows kit, choose your board and click **Run tests**. Each check shows its result, the board reply or the next step. [Dashboard walkthrough and screenshot](docs/bring-up/dashboard.md)
+
 | Where to find a script | Backplane (PC cable in J7) | Motion controller (PC cable in powered J18) |
 | --- | --- | --- |
 | Blink the LED | [backplane_blink.ino](tools/bringup/firmware/backplane_blink/backplane_blink.ino) | [motion_blink.ino](tools/bringup/firmware/motion_blink/motion_blink.ino) |
@@ -46,6 +48,8 @@ These five boards were ordered from the designs at [commit `b026dd1`](https://gi
 The motion and encoder cards are four-layer designs with no development modules. The sputtering cards are two-layer designs controlled by the host.
 
 ## Bring-up
+
+Start with the [Rev 1 board bring-up checklist](docs/bring-up/functional-acceptance-checklist.md) to power the bare backplane, then flash and test one plug-in card at a time.
 
 [Start at the bench with an empty backplane](docs/bring-up/README.md). The guide shows the meter sockets, how to wire the supply with its output off, where to put each probe, and when to stop. After the readings pass, run the [controller LED and serial checks](docs/bring-up/controller-debug.md), then follow the instructions for your plug-in cards.
 
