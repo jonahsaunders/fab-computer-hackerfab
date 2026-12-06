@@ -13,6 +13,8 @@ A reusable power and control backplane with plug-in boards for HackerFab tools.
 | Blink the LED | [backplane_blink.ino](tools/bringup/firmware/backplane_blink/backplane_blink.ino) | [motion_blink.ino](tools/bringup/firmware/motion_blink/motion_blink.ino) |
 | Print over USB serial | [backplane_serial.ino](tools/bringup/firmware/backplane_serial/backplane_serial.ino) | [motion_serial.ino](tools/bringup/firmware/motion_serial/motion_serial.ino) |
 
+To check an assembled stack, open **Check-card-links.cmd** in the extracted kit. It tests each populated data path through host J7 and saves a per-link report. [Card communication guide](docs/bring-up/card-links.md) · [Checker script](tools/bringup/check_card_links.ps1)
+
 To run a sketch, extract the kit and choose its ready-to-copy UF2 from **diagnostics**. For the three cards without a microcontroller and for further checks on either controller, use the [individual board test guide](docs/bring-up/flash-and-test.md).
 
 **[Download the Rev 1 firmware and test scripts (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Computer-Rev1-software-f94e7d8.zip)** · [Setup and firmware builds](tools/bringup/README.md) · [Browse the source](tools/bringup)

@@ -2,7 +2,7 @@
 
 Start here with the large board that has three long sockets. **Bring-up** means checking one part of a new assembly at a time. Your first milestone is a bare board with seven recorded voltage readings. After that, you can [make an LED blink and read a message on your PC](controller-debug.md).
 
-[What current should the 24 V supply show?](supply-current.md) · [Which way do I plug in a card?](card-orientation.md) · [Find a problem by its symptom](troubleshooting.md)
+[What current should the 24 V supply show?](supply-current.md) · [Which way do I plug in a card?](card-orientation.md) · [Find a problem by its symptom](troubleshooting.md) · [Test communication through the installed cards](card-links.md)
 
 ## 1. Set up your bench
 
