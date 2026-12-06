@@ -6,7 +6,14 @@ A reusable power and control backplane with plug-in boards for HackerFab tools.
 
 ## Software
 
-**First board?** [Follow the illustrated USB flashing and per-board test guide](docs/bring-up/flash-and-test.md) or [download the Windows kit with three compiled UF2s and the board checker](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Rev1-USB-Bringup.zip).
+**First board?** Start with the [illustrated first-power checks](docs/bring-up/README.md). Then [blink the onboard LED and read your first USB serial message](docs/bring-up/controller-debug.md). Both tests use the [Windows USB kit (ZIP)](downloads/FAB-Rev1-USB-Bringup.zip?raw=1).
+
+| Where to find a script | Backplane (PC cable in J7) | Motion controller (PC cable in powered J18) |
+| --- | --- | --- |
+| Blink the LED | [backplane_blink.ino](tools/bringup/firmware/backplane_blink/backplane_blink.ino) | [motion_blink.ino](tools/bringup/firmware/motion_blink/motion_blink.ino) |
+| Print over USB serial | [backplane_serial.ino](tools/bringup/firmware/backplane_serial/backplane_serial.ino) | [motion_serial.ino](tools/bringup/firmware/motion_serial/motion_serial.ino) |
+
+To run a sketch, extract the kit and choose its ready-to-copy UF2 from **diagnostics**. For the three cards without a microcontroller and for further checks on either controller, use the [individual board test guide](docs/bring-up/flash-and-test.md).
 
 **[Download the Rev 1 firmware and test scripts (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Computer-Rev1-software-f94e7d8.zip)** · [Setup and firmware builds](tools/bringup/README.md) · [Browse the source](tools/bringup)
 
@@ -38,7 +45,7 @@ The motion and encoder cards are four-layer designs with no development modules.
 
 ## Bring-up
 
-Start with the **bare backplane**, all external loads and USB disconnected. Check for rail-to-ground shorts with power off, then apply current-limited 24 V at J4. The maps identify the exact red probe pad, the black ground reference and the expected voltage for each step.
+[Start at the bench with an empty backplane](docs/bring-up/README.md). The guide shows the meter sockets, how to wire the supply with its output off, where to put each probe, and when to stop. After the readings pass, run the [controller LED and serial checks](docs/bring-up/controller-debug.md), then follow the instructions for your plug-in cards.
 
 | Assembly | Bench procedure and marked probe locations |
 | --- | --- |

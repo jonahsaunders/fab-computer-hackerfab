@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 405" role="img" aria-labelledby="title desc">
+<title id="title">Wire the bare backplane with the supply output off</title><desc id="desc">With empty sockets at the top, J4 is the upper left power terminal. The positive supply connects to J4 pin 1, the upper contact of the pair in this view. The negative connects to J4 pin 2, the lower contact. J5 is a separate output.</desc>
+<style>
+text { font-family: 'Segoe UI',Arial,sans-serif; fill: #183c3d; }
+.h { font-weight:700; font-size:25px } .b { font-size:20px } .s { font-size:16px }
+</style>
+<rect width="900" height="405" rx="15" fill="#f4f8f6"/>
+<text x="28" y="43" class="h">Wire J4 with the output OFF</text>
+<rect x="28" y="81" width="240" height="258" rx="15" fill="#d9e5df" stroke="#436661" stroke-width="2"/>
+<text x="48" y="115" class="b" font-weight="700">DC bench supply</text>
+<rect x="47" y="135" width="202" height="72" rx="6" fill="#244545"/>
+<text x="62" y="162" class="b" style="fill:white">Set 24.0 V</text>
+<text x="62" y="188" class="b" style="fill:white">Limit 0.10 A</text>
+<text x="53" y="240" class="s">Output OFF</text>
+<circle cx="226" cy="255" r="14" fill="#ad3826"/><text x="226" y="261" text-anchor="middle" class="b" style="fill:white">+</text>
+<circle cx="226" cy="307" r="14" fill="#263334"/><text x="226" y="313" text-anchor="middle" class="b" style="fill:white">−</text>
+<rect x="545" y="71" width="325" height="290" rx="13" fill="#29534e"/>
+<g fill="#394744" stroke="#b7c9b7" stroke-width="2"><rect x="575" y="93" width="260" height="17" rx="3"/><rect x="575" y="123" width="260" height="17" rx="3"/><rect x="575" y="153" width="260" height="17" rx="3"/></g>
+<text x="575" y="203" class="s" style="fill:white">Three empty card sockets</text>
+<rect x="551" y="223" width="53" height="64" rx="3" fill="#a6bbac"/>
+<circle cx="577" cy="239" r="7" fill="#f2e0ae"/><circle cx="577" cy="271" r="7" fill="#f2e0ae"/>
+<path d="M240 255 H320 L353 239 H571" fill="none" stroke="#ad3826" stroke-width="6"/>
+<path d="M240 307 H331 L375 271 H571" fill="none" stroke="#283536" stroke-width="6"/>
+<text x="313" y="219" class="s">Positive (+)</text><text x="342" y="317" class="s">Return (−)</text>
+<text x="622" y="246" class="b" style="fill:white">J4 pin 1   +24 V</text>
+<text x="622" y="278" class="b" style="fill:white">J4 pin 2   GND</text>
+<rect x="551" y="307" width="53" height="35" rx="3" fill="#96aaa0"/><text x="622" y="331" class="s" style="fill:white">J5   leave empty</text>
+<text x="28" y="387" class="s">Simplified component-side view. Match J4 and its markings on your own board before enabling the output.</text>
+</svg>

@@ -4,13 +4,13 @@ Use this guide with the **five ordered Rev 1 PCBs** and a Windows 10 (version 19
 
 ## 1. Get the kit and identify your board
 
-**[Download the Windows USB bring-up kit (ZIP)](https://github.com/jonahsaunders/fab-computer-hackerfab/raw/refs/heads/main/downloads/FAB-Rev1-USB-Bringup.zip)**. It includes three ready-to-copy firmware files, the board checker, and a double-click launcher. You do not need to install Arduino, Python or a driver package to use the kit on a standard Windows PC.
+**[Download the Windows USB bring-up kit (ZIP)](../../downloads/FAB-Rev1-USB-Bringup.zip?raw=1)**. The top folder contains three first-test firmware files and **Test-a-board.cmd**. The **diagnostics** folder contains four more firmware files and the **Read-serial.cmd** viewer. To see an LED blink and your board print its name before the functional checks, follow the [controller debug guide](controller-debug.md). You do not need to install Arduino, Python or a driver package to use the kit on a standard Windows PC.
 
 1. In **Downloads**, right-click the ZIP and open **Properties**. If Windows shows an **Unblock** checkbox, select it and click **OK** after confirming you downloaded the kit from this repository.
 2. Right-click the ZIP, choose **Extract All**, then **Extract**. Keep the files together in the extracted folder. File Explorer may hide extensions such as `.uf2` and `.cmd`. Turn on **View → Show → File name extensions** in Windows 11, or **View → File name extensions** in Windows 10.
 3. Get a USB cable that has transferred files before. A charging-only cable can power a light while leaving the PC unable to see the board.
 
-**Before the first power-up of a new assembly**, have someone familiar with bench supplies complete the [bare-backplane rail checks](README.md) and the [motion-card](../../daughterboards/micromanipulator/README.md#bring-up) or [sputtering-card](../../daughterboards/sputtering/README.md#bring-up) checks before you connect your PC. Remove **both USB and external power** before inserting or removing a card or changing a fixture. Leave motors, heaters, pumps and process loads disconnected for the first flash. The Alicat and encoder checks below can use bench fixtures.
+**Before the first power-up of a new assembly**, have someone familiar with bench supplies complete the [bare-backplane rail checks](README.md) before connecting the host to your PC. Flash the qualified bare host first. When adding a card, follow the [motion and encoder](../../daughterboards/micromanipulator/README.md#bring-up) or [sputtering](../../daughterboards/sputtering/README.md#bring-up) rail checks before testing the installed card over USB. Remove **both USB and external power** before inserting or removing a card or changing a fixture. Leave motors, heaters, pumps and process loads disconnected for the first flash. The Alicat and encoder checks below can use bench fixtures.
 
 | PCB in your hand | Where the PC cable goes | What to flash |
 | --- | --- | --- |
