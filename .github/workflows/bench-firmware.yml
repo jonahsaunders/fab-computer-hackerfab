@@ -9,6 +9,8 @@ on:
       - 'tools/bringup/firmware/**'
       - 'tools/bringup/fab_usb_status.ps1'
       - 'tools/bringup/Test-a-board.cmd'
+      - 'tools/bringup/Read-serial.cmd'
+      - 'tools/bringup/read_serial.ps1'
       - 'tools/bringup/USB-kit-readme.txt'
       - 'tools/bringup/tests/usb_status.ps1'
 
@@ -28,18 +30,22 @@ jobs:
           version: 1.2.2
       - name: Check USB test responses
         run: pwsh -NoProfile -File tools/bringup/tests/usb_status.ps1
-      - name: Compile the three first-test images
-        run: python3 tools/bringup/build_firmware.py --install nano_host nano_card sputter_host
+      - name: Compile the first-test and controller diagnostic images
+        run: python3 tools/bringup/build_firmware.py --install nano_host nano_card sputter_host backplane_blink backplane_serial motion_blink motion_serial
       - name: Collect the Windows kit
         working-directory: tools/bringup
         run: |
-          mkdir kit
+          mkdir -p kit/diagnostics
           cp build/{nano_host/nano_host,nano_card/nano_card,sputter_host/sputter_host}.ino.uf2 kit/
+          for role in backplane_blink backplane_serial motion_blink motion_serial; do
+            cp "build/$role/$role.ino.uf2" kit/diagnostics/
+          done
+          cp Read-serial.cmd read_serial.ps1 kit/diagnostics/
           cp Test-a-board.cmd fab_usb_status.ps1 kit/
           cp USB-kit-readme.txt kit/START-HERE.txt
           cd kit
           printf 'Firmware and test source commit: %s\nArduino-Pico core: 5.4.3\n\nSHA-256:\n' "$GITHUB_SHA" > BUILD.txt
-          sha256sum *.uf2 *.cmd *.ps1 START-HERE.txt >> BUILD.txt
+          sha256sum *.uf2 *.cmd *.ps1 START-HERE.txt diagnostics/* >> BUILD.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: FAB-Rev1-USB-Bringup

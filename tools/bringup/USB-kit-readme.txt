@@ -10,7 +10,15 @@ Backplane for motion/encoders: nano_host.ino.uf2
 Backplane for pump/gauge or Alicat: sputter_host.ino.uf2
 Motion board only, in a powered backplane: nano_card.ino.uf2
 
-After flashing, disconnect the PC data cable, double-click Test-a-board.cmd,
+For a first LED or USB serial test, open the diagnostics folder.
+Choose backplane_blink or backplane_serial for J7, or motion_blink or
+motion_serial for powered J18. Copy only the selected .ino.uf2 to RP2350.
+The blink image flashes D9 on the backplane or D3 on the motion board.
+For the serial image, run Read-serial.cmd in the diagnostics folder.
+Restore the matching first-test image above before using Test-a-board.cmd.
+Illustrated steps: https://github.com/jonahsaunders/fab-computer-hackerfab/blob/main/docs/bring-up/controller-debug.md
+
+After flashing the matching first-test image, disconnect the PC data cable, double-click Test-a-board.cmd,
 choose a board and plug the cable into the port it names.
 The script uses Windows PowerShell. Keep it beside the launcher.
 Build information and file checksums are in BUILD.txt.

@@ -5,7 +5,10 @@ import shutil
 import subprocess
 
 ROOT=Path(__file__).resolve().parent
-ROLES=("sputter_host","nano_host","nano_card","matcher_host","xyz_bridge","cmu_xyz")
+ROLES = (
+    "sputter_host", "nano_host", "nano_card", "matcher_host", "xyz_bridge", "cmu_xyz",
+    "backplane_blink", "backplane_serial", "motion_blink", "motion_serial",
+)
 INDEX="https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json"
 CORE="rp2040:rp2040@5.4.3"
 
