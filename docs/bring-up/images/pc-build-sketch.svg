@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 420" role="img" aria-labelledby="title desc">
+<title id="title">Edit the backplane sketch and build a new UF2 on Windows</title>
+<desc id="desc">Edit the message in backplane_serial.ino and save. In PowerShell opened in tools/bringup, run the build helper. Copy the resulting file from build/backplane_serial to the RP2350 drive.</desc>
+<style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#1a393b}.title{font-size:25px;font-weight:bold}.label{font-size:19px;font-weight:bold}.body{font-size:17px}.cmd{font-family:Consolas,'Courier New',monospace;font-size:18px}.light{fill:#eff8f5}.green{fill:#a2e9cd}</style>
+<rect x="1" y="1" width="946" height="418" rx="14" fill="#f5f8f6" stroke="#c7d8d1"/>
+<text x="29" y="42" class="title">Make a program with your own message</text>
+<text x="30" y="74" class="body">Backplane example  ·  start in the extracted repository’s tools/bringup folder</text>
+<rect x="27" y="97" width="892" height="103" rx="8" fill="#fff" stroke="#a8bfb6"/>
+<text x="45" y="127" class="label">1. Notepad  ·  backplane_serial.ino</text>
+<rect x="42" y="142" width="683" height="35" rx="4" fill="#e4f1e9"/>
+<text x="53" y="166" class="cmd">Serial.print("FAB backplane J7 | hello from my PC ");</text>
+<text x="772" y="167" class="body">Ctrl+S to save</text>
+<rect x="27" y="217" width="892" height="108" rx="8" fill="#243c3c"/>
+<text x="45" y="249" class="label light">2. PowerShell  ·  compile the saved sketch</text>
+<text x="46" y="292" class="cmd green">py -3 build_firmware.py --install backplane_serial</text>
+<text x="30" y="358" class="label">3. Copy the file you just built onto RP2350</text>
+<text x="30" y="391" class="cmd">build\backplane_serial\backplane_serial.ino.uf2</text>
+</svg>

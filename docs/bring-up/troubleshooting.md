@@ -1,0 +1,50 @@
+# Rev 1 bring-up troubleshooting
+
+Start at the **first thing that went wrong**. If the bare backplane fails a power check, resolve that before trying USB or adding a card. A **rail** is one of the board’s supply voltages. A **fixture** is test equipment that stands in for the equipment the board normally connects to.
+
+[Power and meter readings](#power-and-meter-readings) · [USB and flashing](#usb-and-flashing) · [LED and serial tests](#led-and-serial-tests) · [Plug-in cards](#plug-in-cards)
+
+## Power and meter readings
+
+**Switch the supply output off immediately** if the input reads negative, the supply stays in current limit, voltage jumps unexpectedly, or a part heats rapidly. Disconnect 24 V, USB and externally powered equipment. Check that the rails have discharged in DC volts before changing wiring, moving a fine clip, removing a card or selecting resistance (Ω). Keep power off while a short, damaged part or wrong polarity remains unexplained. [Board and probe map](README.md#find-the-probes) · [Meter instructions](https://assets.fluke.com/manuals/15b17b__umeng0300.pdf)
+
+| What you see | What to check or fix | How to tell it worked |
+| --- | --- | --- |
+| A rail beeps in continuity mode | With all power removed and the rails discharged, touch the leads together in Ω mode and record the reading. Then measure the rail to ground and let the number settle. A capacitor can give a brief low reading. If it stays near the shorted-lead value, have the board checked before applying power. | You have a settled resistance and an explanation for any low reading. There is no single passing resistance for every rail. |
+| TP10 reads zero or negative | With the output off, check supply **+ → J4 pin 1** and **− → J4 pin 2**. Check meter black in **COM** and clipped to J4 pin 2, red in **V/Ω** at TP10, and select DC volts. Correct the lead or connection that was wrong. | During the bare-host power trial, TP10 reads about **+24 V**. |
+| The supply stays in **CC** (current limit) or the board gets hot | Disconnect power. Remove plug-in cards, USB and loads. Inspect for loose strands at J4 or solder joining adjacent pads. Repeat the unpowered rail checks. Keep the bare-host trial limit at **0.10 A** while investigating. | After the fault is resolved, the bare host holds the set voltage without sustained CC or unexpected heating. |
+| TP10 is near 24 V but TP11 is near zero | The input reaches J4. With all power removed, measure directly across the two ends of fuse **F1**. An open reading warrants inspection of the fuse and the fault that caused it. If F1 conducts, have the input protection stage **Q1** checked. Keep F1 in circuit. | TP11 is close to TP10 at idle. |
+| 12 V or 5 V is missing, or the PC sees the board only with USB connected | Disconnect USB for the supply test. Start at TP11. If it is good, measure **J5 pin 1** for 12 V and **C37 pad 1** for 5 V. If C37 is good and **TP9** is low, the first failure is at the 5 V selection stage or its load. Keep power off for component inspection. | J5 pin 1 reads **11.4–12.6 V** and both 5 V points read **4.75–5.25 V** using the external supply alone. |
+| TP9 is good but the controller seems dead | Measure **TP5** next. If it is low, inspect the 3.3 V supply and its load. If it is good, check **TP8** before troubleshooting firmware. Use the marked pads on the map. | TP5 reads **3.14–3.47 V** and TP8 is about **1.1 V** at the default core setting. |
+
+## USB and flashing
+
+| What you see | What to check or fix | How to tell it worked |
+| --- | --- | --- |
+| No **diagnostics** folder, or Windows blocks the launcher | Download the [USB kit](../../downloads/FAB-Rev1-USB-Bringup.zip?raw=1). Check its source, use **Properties → Unblock** if offered, then **Extract All** into a fresh folder. Follow your organization’s script policy on a managed PC. | The extracted top folder contains **Test-a-board.cmd**. Inside **diagnostics** you can see four UF2 files and **Read-serial.cmd**. |
+| A light is on, but no **RP2350** drive appears | Try a USB cable known to transfer files. Use backplane **J7**, or **J18** on motion with the card powered through the backplane. Keep the PC away from pump/gauge **J4**, an instrument USB output. On the target controller, hold **BOOT**, tap and release **RESET**, then release **BOOT**. The switch numbers differ between boards. [Button maps](flash-and-test.md#2-find-the-two-buttons) | In **File Explorer → This PC**, the new drive opens and contains **INFO_UF2.TXT**. |
+| The RP2350 drive disappears after you copy a file | This is the usual restart. Leave power connected and look for the result of the UF2 you copied. If the drive keeps returning, release BOOT fully and repeat with the exact UF2 for that controller. | The blink image flashes the marked LED, or the serial image produces a heartbeat. |
+| The checker keeps saying **NO NEW MATCHING USB DEVICE** or **BOOTSEL** | For the first message, unplug the PC data cable, select the board in **Test-a-board.cmd**, wait for **Watching USB**, then reconnect. For **BOOTSEL**, copy the board’s first-test UF2 to the visible drive and let it restart. | The checker sees the new device and prints a result for the selected test. |
+
+## LED and serial tests
+
+| What you see | What to check or fix | How to tell it worked |
+| --- | --- | --- |
+| An LED is steady or dark after the blink flash | Check the tiny label. Backplane uses **D9**, just below D10. Motion uses **D3**. Match the socket and flash **backplane_blink.ino.uf2** on J7 or **motion_blink.ino.uf2** on powered J18. If blink still fails, try the serial image on that board to check whether the chip runs. [LED locations and script links](controller-debug.md) | The target LED is on for half a second and off for half a second. A working serial heartbeat with a dark target LED helps isolate the LED circuit. |
+| **No COM ports found**, **No line yet**, or a busy port | Flash the matching **serial** UF2. In **Device Manager → Ports (COM & LPT)** watch which COM entry disappears and returns as you reconnect the PC cable. Close other serial windows and the board checker, then open **diagnostics/Read-serial.cmd** and enter that COM number. | The correct board name appears with two increasing heartbeat numbers about a second apart. |
+| The heartbeat names the other board | The program prints the name compiled into its file. Trace the cable, connect only the target’s USB port, and recopy the matching serial UF2. | A backplane on J7 prints **FAB backplane J7**. Motion on J18 prints **FAB motion J18**. |
+| Blink or serial worked, but the board checker reports **SETUP** or an unrecognized identity | Close the reader. Restore the first-test UF2 from the **top folder** of the kit. Use **nano_host** for a bare or motion-system host, **sputter_host** for a sputtering host, or **nano_card** for motion. [Restore and test](controller-debug.md#5-restore-the-program-for-your-setup) | The board checker recognizes the selected controller. A plug-in card can then proceed to its own test. |
+
+## Plug-in cards
+
+Before handling a card, remove all power and verify discharge. The [insertion diagram and slot table](card-orientation.md) show which face points toward the logo. Change one thing at a time and keep external loads disconnected during the first rail checks.
+
+| What you see | What to check or fix | How to tell it worked |
+| --- | --- | --- |
+| The plug catches, one end sits high, or a rail drops as soon as the card is fitted | Switch off. Lift the card straight out. Check for an offset plug, wrong slot, bent pin or obstruction. Repeat the bare-host check, then the unplugged card’s resistance checks. Only refit it when the fault is understood. | The card sits upright and evenly seated. The host rails remain in range after insertion, and the card passes its own rail checks. |
+| Motion answers on J18, but the host cannot find it | With the supplied firmware, use motion in **host J1**. Restore **nano_host** on host J7 and **nano_card** on motion J18. Return the cable to **host J7** to test through the slot. [Motion procedure](../../daughterboards/micromanipulator/README.md#bring-up) | The host’s identity check reports both the nanopositioner backplane and motion card. |
+| Encoder test says **NEEDS FIXTURE**, reports a sensor error, or the wrong channel moves | Use motion in host J1 and splitter in host J3. Fit three known-good MT6835 sensors with independently movable magnets. Match the numbered leads, follow the splitter cable pinout, and turn only the requested magnet. Leave the test pending if the fixture is unavailable. [Encoder wiring and probe map](../../daughterboards/micromanipulator/README.md#encoder-splitter-probe-map) | All three channels return valid readings, and each responds when its own magnet moves. |
+| Pump/gauge test says the ADC did not return a conversion | The ADC is the chip that reads gauge voltage. Use **sputter_host** on backplane J7 and the pump/gauge card in **host J1**. Check its 5 V input and local 3.3 V rail. The pump, matcher and gauge can stay unplugged for this test. [Pump/gauge probe map](../../daughterboards/sputtering/README.md#pump-gauge-and-usb-card-probe-map) | **PumpGauge** passes and reports raw counts. Gauge calibration is a separate check. |
+| Alicat test says **INCONCLUSIVE**, wrong gas or wrong unit ID | Use **sputter_host** on the backplane and Alicat in **host J2**. The checker needs two verified RS-232 test endpoints at **19200 baud**, both unit **A**. Match argon to **card J2** and oxygen to **card J3**. The DB9 ports carry 24 V on pin 7. Use the documented breakout wiring, with gas isolated. [Alicat fixture wiring](../../daughterboards/sputtering/README.md#wire-the-instruments) | Both ports return numerical readings with the expected gas labels. With missing endpoints, record the test as incomplete. |
+
+If the same step still fails, record the board revision, card and host slot, USB socket, UF2 filename, exact message, and the last good and first bad readings. Include the probe labels, units, and supply current. Those details let the next person repeat the same check.

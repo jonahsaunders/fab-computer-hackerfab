@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 415" role="img" aria-labelledby="title desc">
+<title id="title">Copy the backplane serial firmware from Windows to RP2350</title><desc id="desc">Two File Explorer windows. Select backplane_serial.ino.uf2 in the extracted kit's diagnostics folder, copy it, open the RP2350 drive containing INFO_UF2.TXT and paste. The drive disappears when the board restarts.</desc>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif;fill:#183c40}
+.title{font-size:25px;font-weight:700}.sub{font-size:17px}.label{font-size:18px;font-weight:650}.small{font-size:15.5px}.mono{font-family:Consolas,'Courier New',monospace;font-size:18px}.dark{fill:#f5faf8}.green{fill:#a4efd0}.num{font-family:Consolas,'Courier New',monospace;font-size:36px;fill:#c1f3d1}
+</style>
+<rect x="1" y="1" width="946" height="413" rx="15" fill="#f5f8f6" stroke="#cfddd8"/>
+<text x="30" y="44" class="title">Copy one program to the board</text><text x="30" y="74" class="sub">File Explorer example for the backplane on J7</text>
+<g transform="translate(28,98)">
+<rect width="416" height="216" rx="9" fill="#fff" stroke="#acbeb8"/><path d="M1 48h414" stroke="#acbeb8"/>
+<text x="17" y="30" class="label">Extracted USB kit  ›  diagnostics</text>
+<text x="18" y="82" class="small">backplane_blink.ino.uf2</text>
+<rect x="10" y="93" width="396" height="35" rx="4" fill="#dcefe7"/><text x="18" y="117" class="label">backplane_serial.ino.uf2</text>
+<text x="18" y="152" class="small">motion_blink.ino.uf2</text><text x="18" y="181" class="small">motion_serial.ino.uf2</text>
+</g>
+<path d="M455 198h33" stroke="#28685b" stroke-width="4"/><path d="M492 198l-10 -7v14z" fill="#28685b"/>
+<g transform="translate(504,98)">
+<rect width="416" height="216" rx="9" fill="#fff" stroke="#acbeb8"/><path d="M1 48h414" stroke="#acbeb8"/>
+<text x="17" y="30" class="label">This PC  ›  RP2350 (E:)</text>
+<text x="18" y="82" class="label">INFO_UF2.TXT</text>
+<text x="18" y="119" class="small">This file identifies the board’s boot drive.</text>
+<text x="18" y="164" class="small">Your drive letter can be different.</text>
+</g>
+<text x="31" y="350" class="label">1. Select the UF2. Press Ctrl+C.</text><text x="505" y="350" class="label">2. Open RP2350. Press Ctrl+V.</text>
+<text x="31" y="387" class="small">Leave USB and power connected. When the copy finishes, the drive disappears and the program starts.</text>
+</svg>

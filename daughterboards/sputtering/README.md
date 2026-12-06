@@ -33,6 +33,8 @@ Slot names below refer to the host: use **J1 for pump + gauge + USB** and **J2 f
 
 ## Bring-up
 
+[Which way to seat the cards](../../docs/bring-up/card-orientation.md) · [Plug-in card problems and fixes](../../docs/bring-up/troubleshooting.md#plug-in-cards)
+
 **Build the host first.** The pump/gauge/USB card belongs in **host J1**, nearest the MCU. The Alicat card belongs in **host J2**, the middle socket. Both plug-in cards call their own DIN connector J1. Their RP2350B is on the host. Keep RF inhibited and process gas isolated throughout the electronics tests. Place the TC 110 under local lab control before connecting a live communications cable.
 
 Complete the [bare-backplane resistance and voltage checks](../../docs/bring-up/README.md) first. Use the maps below in order. With the card disconnected and discharged, record settled resistance from each red point to the black reference. Once the unpowered checks pass, install one card and measure the same points in DC volts. Shut down on an unexplained sustained low resistance, wrong polarity, heating or sustained current limiting.

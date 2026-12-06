@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 520" role="img" aria-labelledby="title desc">
-<title id="title">Motion controller flashing controls</title><desc id="desc">Put the long backplane plug at the top. Numbered callouts locate BOOT, RESET and USB-C.</desc>
+<title id="title">Motion controller flashing controls</title><desc id="desc">Put the long backplane plug at the top. Numbered callouts locate BOOT, RESET, USB-C and the blink test LED.</desc>
 <g font-family="Segoe UI, Arial, sans-serif"><rect x="0" y="0" width="950" height="520" rx="14" fill="#f6f8f7" stroke="none" stroke-width="1"/>
 <text x="32" y="43" font-size="32" fill="#163436" font-weight="700">Motion controller</text>
 <text x="32" y="74" font-size="19" fill="#163436">Put the long backplane plug at the top.</text>
@@ -131,4 +131,12 @@
 <circle cx="537" cy="361" r="14" fill="#993d57" stroke="white" stroke-width="2"/><text x="537" y="366.5" text-anchor="middle" font-weight="700" font-size="16" fill="white">3</text>
 <text x="566" y="369" font-size="23" fill="#163436" font-weight="700">J18  ·  USB-C service</text>
 <text x="566" y="398" font-size="16" fill="#163436">Connect to the PC. Power comes from J1.</text>
-<text x="32" y="507" font-size="14" fill="#415e59">Rev 1  /  component side  /  connector and switch positions from the PCB placement file</text></g></svg>
+<rect x="283.5" y="213.20000000000002" width="5" height="3.2" fill="#e8df9c"/>
+<path d="M286 214.8 L334 193" stroke="white" stroke-width="4" fill="none"/>
+<path d="M286 214.8 L334 193" stroke="#623e87" stroke-width="2" fill="none"/>
+<circle cx="286" cy="214.8" r="2.4" fill="#623e87" stroke="white" stroke-width="1"/>
+<circle cx="334" cy="193" r="14" fill="#623e87" stroke="white" stroke-width="2"/><text x="334" y="198.5" text-anchor="middle" font-weight="700" font-size="16" fill="white">4</text>
+<circle cx="537" cy="435" r="14" fill="#623e87" stroke="white" stroke-width="2"/><text x="537" y="440.5" text-anchor="middle" font-weight="700" font-size="16" fill="white">4</text>
+<text x="566" y="443" font-size="23" fill="#163436" font-weight="700">D3  ·  blink test LED</text>
+<text x="566" y="471" font-size="16" fill="#163436">Look level with RESET, to its right.</text>
+<text x="32" y="507" font-size="14" fill="#415e59">Rev 1  /  component side  /  connector, switch and LED positions from the PCB placement file</text></g></svg>

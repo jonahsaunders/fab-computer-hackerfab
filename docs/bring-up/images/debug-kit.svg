@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" role="img" aria-labelledby="title desc">
+<title id="title">Find the diagnostic files in the extracted Windows kit</title>
+<desc id="desc">Open diagnostics in the extracted folder. Choose the matching UF2 for blink or serial. For the serial test, open Read-serial.cmd on the PC after copying the UF2 to the board.</desc>
+<defs>
+  <g id="folder"><path d="M0 4h10l3 4h15v17H0z" fill="#e3ab3b" stroke="#896d35"/><path d="M0 10h28v15H0z" fill="#f3c96c"/></g>
+  <g id="file"><path d="M2 1h12l6 6v17H2z" fill="#fff" stroke="#56716a" stroke-width="1.3"/><path d="M14 1v6h6" fill="none" stroke="#56716a"/></g>
+</defs>
+<style>text {font-family:'Segoe UI',Arial,sans-serif; fill:#1c393b} .head {font-size:22px;font-weight:bold} .name {font-size:17px} .note {font-size:16px;fill:#3b5753}</style>
+<rect x="1" y="1" width="898" height="383" rx="14" fill="#f5f8f6" stroke="#ccdcd2"/>
+<path d="M395 28v329" stroke="#c0d0c9"/>
+<text x="26" y="45" class="head">1. Open the extracted kit</text>
+<rect x="22" y="71" width="346" height="37" rx="5" fill="#dbeee6"/>
+<use href="#folder" x="33" y="75"/><text x="76" y="96" class="name" font-weight="bold">diagnostics</text>
+<use href="#file" x="36" y="124"/><text x="76" y="142" class="name">nano_host.ino.uf2</text>
+<use href="#file" x="36" y="165"/><text x="76" y="183" class="name">nano_card.ino.uf2</text>
+<use href="#file" x="36" y="206"/><text x="76" y="224" class="name">sputter_host.ino.uf2</text>
+<use href="#file" x="36" y="247"/><text x="76" y="265" class="name">Test-a-board.cmd</text>
+<text x="28" y="326" class="note">These top-level UF2s restore the</text><text x="28" y="348" class="note">firmware used by the board checker.</text>
+<text x="414" y="45" class="head">2. Inside diagnostics</text>
+<g class="name">
+<use href="#file" x="426" y="77"/><text x="463" y="96">backplane_blink.ino.uf2</text>
+<use href="#file" x="426" y="115"/><text x="463" y="134">backplane_serial.ino.uf2</text>
+<use href="#file" x="426" y="153"/><text x="463" y="172">motion_blink.ino.uf2</text>
+<use href="#file" x="426" y="191"/><text x="463" y="210">motion_serial.ino.uf2</text>
+<rect x="415" y="234" width="450" height="39" rx="5" fill="#e1eaf3"/>
+<use href="#file" x="426" y="241"/><text x="463" y="260" font-weight="bold">Read-serial.cmd</text>
+<use href="#file" x="426" y="283"/><text x="463" y="302">read_serial.ps1</text>
+</g>
+<text x="415" y="348" class="note">Copy one UF2 to the board. Run the reader on the PC.</text>
+</svg>

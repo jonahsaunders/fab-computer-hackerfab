@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 342" role="img" aria-labelledby="title desc">
+<title id="title">Preset and actual current on the bench supply</title><desc id="desc">The output-off preset is 24.0 volts and 0.100 amps. After enabling, an illustrative bare host in constant-voltage mode reads 24.0 volts and 0.025 amps of actual current.</desc>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif;fill:#183c40}
+.title{font-size:25px;font-weight:700}.sub{font-size:17px}.label{font-size:18px;font-weight:650}.small{font-size:15.5px}.mono{font-family:Consolas,'Courier New',monospace;font-size:18px}.dark{fill:#f5faf8}.green{fill:#a4efd0}.num{font-family:Consolas,'Courier New',monospace;font-size:36px;fill:#c1f3d1}
+</style>
+<rect x="1" y="1" width="898" height="340" rx="15" fill="#f5f8f6" stroke="#cfddd8"/>
+<text x="31" y="44" class="title">Read the preset first, then the actual output</text>
+<text x="31" y="77" class="sub">Example display for the bare backplane with USB disconnected.</text>
+<g transform="translate(30,106)"><rect width="403" height="129" rx="10" fill="#254648"/>
+<text x="20" y="33" class="label dark">OUTPUT OFF  ·  SET VALUES</text>
+<text x="19" y="94" class="num">24.0 V</text><text x="186" y="94" class="num">0.100 A</text></g>
+<g transform="translate(465,106)"><rect width="403" height="129" rx="10" fill="#254648"/>
+<text x="20" y="33" class="label dark">OUTPUT ON  ·  ACTUAL  ·  CV</text>
+<text x="19" y="94" class="num">24.0 V</text><text x="186" y="94" class="num">0.025 A</text></g>
+<text x="31" y="271" class="label">100 mA is the first-trial limit.</text><text x="31" y="299" class="small">Set it before connecting the bare board.</text>
+<text x="465" y="271" class="label">25 mA is an example reading.</text><text x="465" y="299" class="small">Record the actual current on your own supply.</text>
+</svg>

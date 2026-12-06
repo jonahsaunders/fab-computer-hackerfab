@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+<title id="title">Prepare the multimeter</title><desc id="desc">Black lead in COM, red lead in V/Ω. DC volts measures rail voltage. Use ohms only after all power is disconnected and the rails have discharged.</desc>
+<style>
+text { font-family: 'Segoe UI',Arial,sans-serif; fill: #183c3d; }
+.h { font-weight:700; font-size:25px } .b { font-size:20px } .s { font-size:16px }
+</style>
+<rect width="900" height="370" rx="15" fill="#f4f8f6"/>
+<g transform="translate(30 20)">
+  <rect x="35" width="220" height="293" rx="25" fill="#315452" stroke="#193b3c" stroke-width="3"/>
+  <rect x="58" y="24" width="174" height="66" rx="6" fill="#dfebe1"/>
+  <text x="145" y="66" text-anchor="middle" class="b">DC V</text>
+  <circle cx="145" cy="153" r="42" fill="#172f30"/>
+  <path d="M145 150 l-20 -24" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  <text x="81" y="116" class="b" style="fill:white">V⎓</text><text x="189" y="121" class="b" style="fill:white">Ω</text>
+  <text x="77" y="221" text-anchor="middle" class="s" style="fill:white">A</text>
+  <text x="144" y="221" text-anchor="middle" class="s" style="fill:white">COM</text>
+  <text x="211" y="221" text-anchor="middle" class="s" style="fill:white">V/Ω</text>
+  <circle cx="77" cy="247" r="13" fill="#101d1d" stroke="#9daead" stroke-width="3"/>
+  <circle cx="144" cy="247" r="13" fill="#1e2829" stroke="#f4f8f6" stroke-width="3"/>
+  <circle cx="211" cy="247" r="13" fill="#b7311d" stroke="#fff0eb" stroke-width="3"/>
+  <path d="M144 247 v40 q0 24 -30 35" fill="none" stroke="#202d30" stroke-width="9" stroke-linecap="round"/>
+  <path d="M211 247 v40 q0 24 30 35" fill="none" stroke="#b7311d" stroke-width="9" stroke-linecap="round"/>
+</g>
+<text x="325" y="57" class="h">Plug in the two leads</text>
+<text x="325" y="92" class="b">Black → COM</text><text x="325" y="123" class="b">Red → V/Ω</text>
+<path d="M325 149 H855" stroke="#c4d5d0"/>
+<text x="325" y="190" class="h">Choose what to measure</text>
+<text x="325" y="226" class="b">V⎓   DC volts</text>
+<text x="325" y="253" class="s">Check for discharge or measure a powered rail.</text>
+<text x="325" y="294" class="b">Ω   Resistance (ohms)</text>
+<text x="325" y="321" class="s">Disconnect all power and check for about 0 V first.</text>
+</svg>

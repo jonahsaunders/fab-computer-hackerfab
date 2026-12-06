@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 492" role="img" aria-labelledby="title desc">
+<title id="title">Rev 1 plug-in card orientation</title>
+<desc id="desc">Top view with J7 nearest the reader, J4 on the left, J1 nearest J7, J2 in the middle, and J3 beside the FAB Backplane logo. Side view shows a card extending straight up from J1, its plug pointing down and its parts facing the logo. J2 and J3 use the same orientation.</desc>
+<style>text {font-family:'Segoe UI',Arial,sans-serif;fill:#1b3738} .title {font-size:25px;font-weight:700} .label {font-size:18px;font-weight:650} .small {font-size:15.5px} .white {fill:#fff} .teal {fill:#11634e}</style>
+<defs><g id="socket"><rect width="208" height="26" rx="4" fill="#ede8dc" stroke="#233b36" stroke-width="2"/><path d="M13 7h182 M13 13h182 M13 19h182" stroke="#627369" stroke-width="3" stroke-dasharray="3 4"/></g></defs>
+<rect x="1" y="1" width="998" height="490" rx="15" fill="#f5f8f6" stroke="#c4d0c9"/>
+<path d="M450 26v437" stroke="#c8d6cf"/>
+<text x="25" y="44" class="title">1. Find the host slot</text><text x="25" y="73" class="small">Look down on the backplane. Put J7 nearest you.</text>
+<rect x="68" y="92" width="302" height="342" rx="12" fill="#28554c"/>
+<text x="220" y="121" text-anchor="middle" class="label white">FAB Backplane</text>
+<use href="#socket" x="106" y="140"/><text x="325" y="160" class="label white">J3</text>
+<use href="#socket" x="106" y="202"/><text x="325" y="222" class="label white">J2</text>
+<use href="#socket" x="106" y="264"/><text x="325" y="284" class="label white">J1</text>
+<text x="104" y="312" class="small white">1</text><text x="294" y="312" class="small white">32</text>
+<rect x="68" y="329" width="27" height="42" rx="3" fill="#a6c6a7" stroke="#223b36"/><text x="104" y="355" class="label white">J4 · power input</text>
+<rect x="250" y="342" width="28" height="28" fill="#273434" stroke="#bed5c3"/><text x="286" y="363" class="small white">MCU</text>
+<rect x="241" y="417" width="38" height="16" rx="3" fill="#d9dfe1"/><text x="222" y="400" class="label white">J7 · USB</text>
+<text x="73" y="464" class="small">Column 1 is at the J4 end of each socket.</text>
+<text x="473" y="44" class="title">2. Lower the card straight down</text>
+<text x="474" y="73" class="small">Side view along the socket. Motion in J1 is shown.</text>
+<rect x="622" y="141" width="9" height="141" rx="2" fill="#31705d" stroke="#193b32" stroke-width="2"/>
+<g fill="#44535b" stroke="#2a3839"><rect x="631" y="156" width="23" height="24" rx="2"/><rect x="631" y="195" width="16" height="13" rx="2"/></g>
+<rect x="630" y="223" width="22" height="22" rx="3" fill="#dedccf" stroke="#657b70"/>
+<path d="M666 175h72" stroke="#11634e" stroke-width="5"/><path d="M743 175l-13 -8v16z" fill="#11634e"/>
+<text x="760" y="167" class="label teal">Parts face the</text><text x="760" y="192" class="label teal">logo edge</text>
+<rect x="617" y="273" width="41" height="19" rx="3" fill="#eadfcc" stroke="#516258" stroke-width="2"/>
+<path d="M626 292v8 M637 292v8 M648 292v8" stroke="#7c7156" stroke-width="3"/>
+<text x="517" y="251" class="small">Card plug</text><path d="M555 258l60 23" stroke="#536a60" fill="none"/>
+<path d="M637 309v32" stroke="#276d98" stroke-width="5"/><path d="M637 348l-8 -12h16z" fill="#276d98"/>
+<rect x="488" y="374" width="463" height="10" rx="3" fill="#28554c"/>
+<rect x="496" y="356" width="26" height="18" rx="3" fill="#c7d1ce" stroke="#536a60"/>
+<g fill="#e6e1d4" stroke="#536a60" stroke-width="2"><rect x="611" y="351" width="52" height="23" rx="3"/><rect x="729" y="351" width="52" height="23" rx="3"/><rect x="847" y="351" width="52" height="23" rx="3"/></g>
+<text x="495" y="411" class="label">J7</text><text x="625" y="411" class="label">J1</text><text x="743" y="411" class="label">J2</text><text x="861" y="411" class="label">J3</text><text x="905" y="411" class="small">Logo</text>
+<text x="474" y="464" class="small">The card stands at a right angle to the backplane.</text>
+</svg>
