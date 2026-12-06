@@ -1,0 +1,22 @@
+name: Prepare verified public kit for the documentation branch
+on:
+  push:
+    branches: ['docs/first-bringup-diagnostics']
+    paths: ['.github/workflows/transfer-debug-kit.yml']
+permissions:
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the compiled public firmware artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/jonahsaunders/fab-computer-hackerfab/actions/artifacts/15995809465/zip > kit.zip
+          echo '2f38af9904be0415279a87d64df8766039854ae8b34ec62b291aacfd8623ab50  kit.zip' | sha256sum -c -
+          unzip -t kit.zip
+          unzip -p kit.zip BUILD.txt
+          echo KIT_ARCHIVE_BEGIN
+          base64 -w 960 kit.zip
+          echo KIT_ARCHIVE_END
