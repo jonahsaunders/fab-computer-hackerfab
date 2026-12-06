@@ -8,6 +8,7 @@ These tools target the [ordered Rev 1 design at b026dd1](https://github.com/jona
 
 | What you want to do | Source in this folder | What a first-time user opens |
 | --- | --- | --- |
+| Run the tests in one window and save a visual report | [Launcher](Board-test-dashboard.cmd) · [GUI](board_test_gui.ps1) · [Board runner](dashboard_worker.ps1) · [Fixture suite adapter](dashboard_functional.py) | Double-click **Board-test-dashboard.cmd** in the kit's top folder. [Illustrated walkthrough](../../docs/bring-up/dashboard.md) |
 | Blink a board LED | [Backplane](firmware/backplane_blink/backplane_blink.ino) · [Motion](firmware/motion_blink/motion_blink.ino) | Matching `*_blink.ino.uf2` in the USB kit's **diagnostics** folder |
 | Print a heartbeat over USB | [Backplane](firmware/backplane_serial/backplane_serial.ino) · [Motion](firmware/motion_serial/motion_serial.ino) | Matching `*_serial.ino.uf2`, then **diagnostics/Read-serial.cmd** |
 | Read those messages on Windows | [Read-serial.cmd](Read-serial.cmd) · [read_serial.ps1](read_serial.ps1) | Double-click the launcher after flashing the serial image |

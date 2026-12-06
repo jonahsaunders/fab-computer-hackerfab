@@ -8,6 +8,8 @@ A reusable power and control backplane with plug-in boards for HackerFab tools.
 
 **First board?** Start with the [illustrated first-power checks](docs/bring-up/README.md). Then [blink the onboard LED and read your first USB serial message](docs/bring-up/controller-debug.md). To change the code, [build and flash your own message from a PC](docs/bring-up/controller-debug.md#change-the-program-on-your-pc). Both tests use the [Windows USB kit (ZIP)](downloads/FAB-Rev1-USB-Bringup.zip?raw=1).
 
+**Run the board tests from one window.** Open **Board-test-dashboard.cmd** in the extracted Windows kit, choose your board and click **Run tests**. Each check shows its result, the board reply or the next step. [Dashboard walkthrough and screenshot](docs/bring-up/dashboard.md)
+
 | Where to find a script | Backplane (PC cable in J7) | Motion controller (PC cable in powered J18) |
 | --- | --- | --- |
 | Blink the LED | [backplane_blink.ino](tools/bringup/firmware/backplane_blink/backplane_blink.ino) | [motion_blink.ino](tools/bringup/firmware/motion_blink/motion_blink.ino) |
