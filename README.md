@@ -6,7 +6,7 @@ A reusable power and control backplane with plug-in boards for HackerFab tools.
 
 ## Software
 
-**First board?** Start with the [illustrated first-power checks](docs/bring-up/README.md). Then [blink the onboard LED and read your first USB serial message](docs/bring-up/controller-debug.md). Both tests use the [Windows USB kit (ZIP)](downloads/FAB-Rev1-USB-Bringup.zip?raw=1).
+**First board?** Start with the [illustrated first-power checks](docs/bring-up/README.md). Then [blink the onboard LED and read your first USB serial message](docs/bring-up/controller-debug.md). To change the code, [build and flash your own message from a PC](docs/bring-up/controller-debug.md#change-the-program-on-your-pc). Both tests use the [Windows USB kit (ZIP)](downloads/FAB-Rev1-USB-Bringup.zip?raw=1).
 
 | Where to find a script | Backplane (PC cable in J7) | Motion controller (PC cable in powered J18) |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ The motion and encoder cards are four-layer designs with no development modules.
 
 [Start at the bench with an empty backplane](docs/bring-up/README.md). The guide shows the meter sockets, how to wire the supply with its output off, where to put each probe, and when to stop. After the readings pass, run the [controller LED and serial checks](docs/bring-up/controller-debug.md), then follow the instructions for your plug-in cards.
 
-[How to orient and seat each card](docs/bring-up/card-orientation.md) · [Bring-up problems and fixes](docs/bring-up/troubleshooting.md)
+[24 V current limits and expected readings](docs/bring-up/supply-current.md) · [How to orient and seat each card](docs/bring-up/card-orientation.md) · [Bring-up problems and fixes](docs/bring-up/troubleshooting.md)
 
 | Assembly | Bench procedure and marked probe locations |
 | --- | --- |

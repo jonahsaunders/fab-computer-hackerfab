@@ -2,6 +2,8 @@
 
 Use this guide with the **five ordered Rev 1 PCBs** and a Windows 10 (version 1903 or later) or Windows 11 PC. You will copy a small program onto a board, then plug in a USB cable to check its reply. The backplane and the motion controller store programs. The other three plug-in boards use a controller on the backplane or motion board.
 
+For a worked PC example, [copy the serial image and watch the board answer](controller-debug.md#4-flash-the-serial-program-and-read-it-on-windows), or [edit and compile your own program on Windows](controller-debug.md#change-the-program-on-your-pc).
+
 ## 1. Get the kit and identify your board
 
 **[Download the Windows USB bring-up kit (ZIP)](../../downloads/FAB-Rev1-USB-Bringup.zip?raw=1)**. The top folder contains three first-test firmware files and **Test-a-board.cmd**. The **diagnostics** folder contains four more firmware files and the **Read-serial.cmd** viewer. To see an LED blink and your board print its name before the functional checks, follow the [controller debug guide](controller-debug.md). You do not need to install Arduino, Python or a driver package to use the kit on a standard Windows PC.

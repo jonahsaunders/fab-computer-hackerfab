@@ -2,6 +2,8 @@
 
 You can answer two questions before adding any equipment. Does the chip run a program? Its LED will blink. Can it send data to your computer? Its name and a rising count will appear on screen. Try the **backplane first**. The motion controller is the only other Rev 1 board with its own microcontroller.
 
+**Using a Windows PC?** Start with the ready-made files below. If you want to change the program yourself, first get the stock serial message working, then [edit, build and flash your own message](#change-the-program-on-your-pc).
+
 ## 1. Get the files
 
 [Download the Windows USB bring-up kit (ZIP)](../../downloads/FAB-Rev1-USB-Bringup.zip?raw=1). In Downloads, right-click the ZIP, choose **Properties**, and select **Unblock** if Windows offers it and you recognize the download. Choose **Extract All**, then open the extracted folder. Open **diagnostics** inside it. If you see only three firmware files and no diagnostics folder, download and extract the linked kit into a fresh folder.
@@ -39,9 +41,14 @@ Flashing replaces the program on the controller connected to the PC. Connect onl
 
 ## 4. Flash the serial program and read it on Windows
 
-1. Repeat the BOOT/RESET sequence on the **same controller**. This time copy its **serial** UF2. Wait for the RP2350 drive to disappear.
+1. Repeat the BOOT/RESET sequence on the **same controller**. In a second File Explorer window open the extracted **diagnostics** folder. Select **backplane_serial.ino.uf2** for J7 or **motion_serial.ino.uf2** for powered J18. Press **Ctrl+C**, open the **RP2350** drive that contains **INFO_UF2.TXT**, and press **Ctrl+V**. Wait for the copy to finish and the drive to disappear.
+
+   ![File Explorer shows the backplane serial UF2 selected in diagnostics, and the RP2350 drive open in a second window.](images/pc-flash-serial.svg)
+
 2. Right-click **Start → Device Manager**. Expand **Ports (COM & LPT)**. To identify the board, unplug just its PC data cable, see which COM entry disappears, and plug the cable back into the same socket. Read the returning port name, for example **COM4**.
 3. In **diagnostics**, double-click **Read-serial.cmd**. At the prompt, type your port name and press **Enter**. Keep the window open. Expect a new line about once a second. Your first number may differ.
+
+   ![Device Manager shows an example COM4 entry. Read-serial.cmd on that port displays increasing backplane heartbeat lines.](images/pc-serial-reader.svg)
 
 | Backplane on J7 | Motion controller on J18 |
 | --- | --- |
@@ -49,6 +56,30 @@ Flashing replaces the program on the controller connected to the PC. Connect onl
 | `FAB backplane J7 \| heartbeat 2` | `FAB motion J18 \| heartbeat 2` |
 
 4. Once you see the correct board name and two increasing numbers, close the reader. This checks the controller and its USB connection. Use the rail measurements and board-specific tests to check the rest of the assembly.
+
+## Change the program on your PC
+
+Try this after the stock heartbeat works. You will change one line of the backplane program, compile it on Windows, then see your own words arrive over USB. The same steps work for the motion controller with the filenames in the table.
+
+![Backplane edit-and-build example showing the message in Notepad, the PowerShell build command and the new UF2 filename.](images/pc-build-sketch.svg)
+
+1. Download and extract the [repository source ZIP that includes these sketches](https://github.com/jonahsaunders/fab-computer-hackerfab/archive/1555f043f906bbc837c93067c29227213cb63d8c.zip). The small USB kit contains the compiled programs and the reader. Keep that kit handy. Install [Python 3.9 or newer for Windows](https://www.python.org/downloads/windows/) and [Arduino CLI for Windows](https://arduino.github.io/arduino-cli/latest/installation/). The first build downloads the RP2350 board support package.
+2. In the extracted **source**, open **tools → bringup**. You should see **build_firmware.py** next to the **firmware** folder. Click File Explorer’s address bar, type `powershell`, and press **Enter**. In that window run `py -3 --version` and `arduino-cli version`. Each should print a version. If Python is installed as `python` on your PC, check `python --version` and use `python` in place of `py -3` below. If the CLI cannot be found, finish its PATH setup and reopen PowerShell.
+3. For the bare host, enter `notepad .\firmware\backplane_serial\backplane_serial.ino`. In the line below, change **heartbeat** to **hello from my PC**. Keep the quotation marks and the space before the closing quote. Press **Ctrl+S**.
+
+   ```cpp
+   Serial.print("FAB backplane J7 | hello from my PC ");
+   ```
+
+4. In the same PowerShell window, run the build command for your board. Wait for it to finish and print the UF2 path. The helper selects the project’s RP2350B, flash size and USB settings.
+
+   | Board | Sketch in `firmware` | Build command from `tools\bringup` | New UF2 in `tools\bringup` |
+   | --- | --- | --- | --- |
+   | Backplane | [backplane_serial.ino](../../tools/bringup/firmware/backplane_serial/backplane_serial.ino) | `py -3 build_firmware.py --install backplane_serial` | `build\backplane_serial\backplane_serial.ino.uf2` |
+   | Motion | [motion_serial.ino](../../tools/bringup/firmware/motion_serial/motion_serial.ino) | `py -3 build_firmware.py --install motion_serial` | `build\motion_serial\motion_serial.ino.uf2` |
+
+5. Close the serial reader. Use the target board’s [BOOT and RESET buttons](#2-find-your-usb-socket-buttons-and-led) to bring back the **RP2350** drive. Copy the **new UF2 from the build folder** onto the drive. The file in the downloaded USB kit still contains the original program.
+6. When the board restarts, reopen **diagnostics/Read-serial.cmd** from the USB kit. For the backplane example you should see **FAB backplane J7 | hello from my PC 1**, followed by a higher count. For motion, retain the sketch’s **FAB motion J18** prefix when editing. Restore the board’s first-test firmware below once you finish.
 
 ## 5. Restore the program for your setup
 

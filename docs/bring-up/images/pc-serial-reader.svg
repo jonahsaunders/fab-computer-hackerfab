@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 379" role="img" aria-labelledby="title desc">
+<title id="title">Find the board's COM port and read the serial program</title><desc id="desc">Device Manager shows an example COM4 under Ports. The Read-serial Windows launcher opens a console where typing COM4 shows two increasing lines from backplane J7.</desc>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif;fill:#183c40}
+.title{font-size:25px;font-weight:700}.sub{font-size:17px}.label{font-size:18px;font-weight:650}.small{font-size:15.5px}.mono{font-family:Consolas,'Courier New',monospace;font-size:18px}.dark{fill:#f5faf8}.green{fill:#a4efd0}.num{font-family:Consolas,'Courier New',monospace;font-size:36px;fill:#c1f3d1}
+</style>
+<rect x="1" y="1" width="946" height="377" rx="15" fill="#f5f8f6" stroke="#cfddd8"/>
+<text x="28" y="45" class="title">Confirm that the new program is running</text><text x="28" y="75" class="sub">Windows example after flashing backplane_serial.ino.uf2</text>
+<g transform="translate(28,99)"><rect width="375" height="172" rx="9" fill="white" stroke="#acc1b8"/>
+<text x="18" y="34" class="label">Device Manager</text><path d="M1 48h373" stroke="#cad8d3"/>
+<text x="18" y="83" class="sub">▾ Ports (COM &amp; LPT)</text><rect x="32" y="99" width="323" height="37" rx="4" fill="#dcedf4"/>
+<text x="42" y="124" class="sub">USB Serial Device (COM4)</text></g>
+<g transform="translate(425,99)"><rect width="495" height="172" rx="9" fill="#203637"/>
+<text x="17" y="34" class="label dark">Read-serial.cmd</text><path d="M1 48h493" stroke="#58716c"/>
+<text x="17" y="80" class="mono dark">Listening on COM4.</text>
+<text x="17" y="111" class="mono green">FAB backplane J7 | heartbeat 1</text>
+<text x="17" y="141" class="mono green">FAB backplane J7 | heartbeat 2</text></g>
+<text x="28" y="309" class="label">1. Find the returning port.</text><text x="425" y="309" class="label">2. Type its name in the reader.</text>
+<text x="28" y="344" class="small">Your COM number may differ.</text><text x="425" y="344" class="small">A rising count means a new message arrived.</text>
+</svg>

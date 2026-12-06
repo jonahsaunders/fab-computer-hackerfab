@@ -2,7 +2,7 @@
 
 Start here with the large board that has three long sockets. **Bring-up** means checking one part of a new assembly at a time. Your first milestone is a bare board with seven recorded voltage readings. After that, you can [make an LED blink and read a message on your PC](controller-debug.md).
 
-[Which way do I plug in a card?](card-orientation.md) · [Find a problem by its symptom](troubleshooting.md)
+[What current should the 24 V supply show?](supply-current.md) · [Which way do I plug in a card?](card-orientation.md) · [Find a problem by its symptom](troubleshooting.md)
 
 ## 1. Set up your bench
 
@@ -39,7 +39,7 @@ Leave the current sockets marked **A** or **mA** empty. If your meter has manual
 
 ![Bench supply wiring. With output off, connect positive to J4 pin 1 and return to J4 pin 2. Leave cards and USB disconnected.](images/first-power.svg)
 
-1. Switch the meter back to **DC volts**. With the board disconnected, set the supply to **24.0 V** and its current limit to **0.10 A (100 mA)** using the supply's instructions. Disable its output before connecting anything. The limit is the starting setting for this bare-board trial.
+1. Switch the meter back to **DC volts**. With the board disconnected, set the supply to **24.0 V** and its current limit to **0.10 A (100 mA)** using the supply's instructions. Disable its output before connecting anything. The limit is the starting setting for this bare-board trial. The estimated **settled draw is 15–40 mA (0.015–0.040 A)** with USB unplugged. Read the supply’s actual current once the voltage settles. [Example supply display and estimates for each card](supply-current.md)
 2. Wire the supply **+** to **J4 pin 1** and **−** to **J4 pin 2**. Compare the printed labels with the diagram. Keep J5 and J6 empty. With the output still off, clip the meter's black lead to **J4 pin 2** and place the red lead on **TP10**.
 3. Enable the output. Record the supply's actual voltage and current. The meter at TP10 should read close to **+24 V**. If the sign is negative, the voltage is unstable, something heats unexpectedly, or the supply stays in current limit (**CC**), switch the output off. Check the wiring, ground clip and unpowered readings before trying again. [How a bench supply indicates current limiting](https://www.keysight.com/blogs/en/tech/educ/2023/bench-power-supply)
 4. Continue down the table in order. Keep black on J4 pin 2. For small pads such as **C37 pad 1**, turn the output off, disconnect the supply and verify discharge before moving the insulated grabber. Reconnect power to read volts. Record the first point outside its range and switch off before investigating.
