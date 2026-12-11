@@ -15,6 +15,26 @@ Open the STEP assembly in [FreeCAD](https://github.com/FreeCAD/FreeCAD/releases/
 
 [Cable routing](#cable-routing) · [Rev 03 fit check](#rev-03-fit-check) · [Rebuild the CAD](#rebuild-from-the-repository) · [Board firmware and tests](../../README.md#software)
 
+## Controller configurations
+
+The cutaways show the [sputtering controller](../../daughterboards/sputtering/README.md) on the left and the [nanopositioner controller](../../daughterboards/micromanipulator/README.md) on the right. All four views use the same orthographic camera and scale. The lids, removable card keepers and wiring are hidden, and the two near walls are sectioned to expose the boards.
+
+### 3D-printed PETG
+
+[![3D-printed PETG cutaways with the pump, gauge and USB card in J1 and the Alicat interface in J2 on the left, and the motion controller in J1 and encoder splitter in J3 on the right.](figures/printed-petg-configurations.png)](figures/printed-petg-configurations.pdf)
+
+[Publication PDF](figures/printed-petg-configurations.pdf) · [600 dpi PNG](figures/printed-petg-configurations.png)
+
+### Laser-cut acrylic
+
+[![Cutaways of the 3 mm acrylic enclosure, showing the same two card configurations and the threaded blocks joining the flat panels.](figures/laser-cut-acrylic-configurations.png)](figures/laser-cut-acrylic-configurations.pdf)
+
+[Publication PDF](figures/laser-cut-acrylic-configurations.pdf) · [600 dpi PNG](figures/laser-cut-acrylic-configurations.png)
+
+**Sputtering lid clearance.** At the nominal DIN96 mating position, the top of the Alicat PCB sits 112.26 mm above the enclosure datum. The underside of each closed Rev 03 lid is at 110.00 mm over the card. The resulting 2.26 mm interference prevents either lid from closing with the card seated. Panel (a) therefore shows an open-lid layout. The [Rev 03 fit check](#rev-03-fit-check) covers the nanopositioner configuration in panel (b).
+
+The figures use the [Rev 03 enclosure assemblies](../../hardware/enclosure) and [KiCad board sources at the figure revision](https://github.com/jonahsaunders/fab-computer-hackerfab/tree/0ce0ccca81fabea2d34017795cd34bf5f3b052b8). Both PDFs are 180 mm wide with vector labels. The PNGs are 4252 × 2462 pixels.
+
 ## Printed PETG case
 
 ### CAD and print parts
